@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA - Sistema de monitoramento emocional para tripulações em ambientes espaciais">
+    <title>AURA - Monitoramento Emocional Espacial</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>AURA</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+            <li><a href="faq.html" class="nav-link">FAQ</a></li>
+            <li><a href="integrantes.html" class="nav-link">Integrantes</a></li>
+            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Sentir o invisível antes que vire crise.</h2>
+                <p>AURA: Sistema de monitoramento emocional contínuo para tripulações em ambientes espaciais extremos.</p>
+                <div class="cta-buttons">
+                    <a href="dashboard.html" class="btn btn-primary">Ver Dashboard</a>
+                    <a href="sobre.html" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Camadas de Resposta -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">As 4 Camadas de Resposta do AURA</h2>
+                <p class="section-subtitle">Como o sistema atua para manter o equilíbrio emocional da tripulação</p>
+            </div>
+
+            <div class="container">
+                <div class="grid grid-4">
+                    <!-- Camada 1 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Redução de Estímulos</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Diminui ruídos, ajusta iluminação e reduz comunicações não-essenciais para criar um ambiente mais calmo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Camada 2 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Reorganização Cognitiva</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Oferece técnicas de mindfulness, exercícios respiratórios e reorienta o foco mental do tripulante.</p>
+                        </div>
+                    </div>
+
+                    <!-- Camada 3 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="6" y1="7" x2="18" y2="7" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="6" y1="17" x2="12" y2="17" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Intervenção Comunicacional</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Facilita diálogo estruturado entre membros da tripulação e oferece acesso a suporte psicológico remoto.</p>
+                        </div>
+                    </div>
+
+                    <!-- Camada 4 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 16.2L4.8 12m-1.4 1.4L9 19M19 4L9.5 13.5" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Recuperação</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Monitora a recuperação emocional e ajusta o protocolo de intervenção conforme o tripulante se estabiliza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Benefícios -->
+        <section class="section section-benefits">
+            <div class="section-header">
+                <h2 class="section-title">Por Que AURA?</h2>
+                <p class="section-subtitle">Proteção emocional em ambientes extremos</p>
+            </div>
+
+            <div class="container">
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-number">01</div>
+                        <h3>Monitoramento Passivo</h3>
+                        <p>Analisa frequência cardíaca, cortisol, sono e estresse sem interferir nas operações.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">02</div>
+                        <h3>Detecção Precoce</h3>
+                        <p>Identifica riscos emocionais antes que se tornem crises que comprometam a missão.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">03</div>
+                        <h3>Índice Coletivo</h3>
+                        <p>Calcula o bem-estar emocional do grupo para manter coesão e confiança da tripulação.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">04</div>
+                        <h3>Adaptação Inteligente</h3>
+                        <p>Sistema se ajusta a cada membro da tripulação com respostas personalizadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section section-cta">
+            <div class="container">
+                <div class="cta-box">
+                    <h2>Pronto para explorar o AURA?</h2>
+                    <p>Conheça nosso dashboard de monitoramento em tempo real e saiba como mantemos a saúde mental da tripulação.</p>
+                    <a href="dashboard.html" class="btn btn-primary">Acessar Dashboard</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 AURA. Todos os direitos reservados.</p>
+            <p>Desenvolvido com dedicação para missões espaciais.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
