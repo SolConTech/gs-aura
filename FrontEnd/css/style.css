@@ -873,6 +873,30 @@ a:hover {
 
 /* Tablet (768px) */
 @media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition-base);
+    }
+
+    .nav.active {
+        max-height: 400px;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: var(--spacing-md);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
     .team-grid {
         grid-template-columns: 1fr;
         gap: var(--spacing-lg);
@@ -885,142 +909,7 @@ a:hover {
     .team-name {
         font-size: var(--font-size-base);
     }
-}
 
-/* Mobile (480px) */
-@media (max-width: 480px) {
-    .team-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .team-card {
-        border-radius: var(--border-radius-md);
-    }
-
-    .team-image {
-        height: 250px;
-    }
-
-    .team-info {
-        padding: var(--spacing-md);
-    }
-
-    .team-name {
-        font-size: var(--font-size-sm);
-        margin-bottom: var(--spacing-sm);
-    }
-
-    .team-meta {
-        padding: var(--spacing-sm);
-        margin-bottom: var(--spacing-sm);
-    }
-
-    .team-meta p {
-        font-size: 12px;
-        margin: 2px 0;
-    }
-
-    .team-role {
-        font-size: 11px;
-        margin-bottom: var(--spacing-sm);
-    }
-
-    .social-link {
-        width: 40px;
-        height: 40px;
-    }
-
-    .social-link svg {
-        width: 18px;
-        height: 18px;
-    }
-}
-
-    .biometric-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--spacing-md);
-    }
-
-    .ods-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-lg);
-    }
-
-    .tech-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--spacing-md);
-    }
-
-    .feature-list li {
-        padding-left: var(--spacing-md);
-    }
-}
-
-/* Mobile (480px) */
-@media (max-width: 480px) {
-    .process-steps {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .step-number {
-        width: 40px;
-        height: 40px;
-        font-size: var(--font-size-lg);
-    }
-
-    .biometric-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .ods-card {
-        padding: var(--spacing-md);
-    }
-
-    .ods-number {
-        width: 60px;
-        height: 60px;
-        font-size: var(--font-size-2xl);
-    }
-
-    .tech-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .tech-card {
-        padding: var(--spacing-md);
-    }
-
-    .feature-list li {
-        padding: var(--spacing-sm) 0;
-        font-size: var(--font-size-sm);
-    }
-}
-
-/* ========== CARD ICONS ========== */
-.card-icon {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto var(--spacing-md);
-    color: var(--color-highlight);
-}
-
-.card-icon svg {
-    width: 100%;
-    height: 100%;
-}
-
-.card-header {
-    text-align: center;
-}
-
-/* ========== RESPONSIVIDADE ========== */
-
-/* Tablet (768px) */
-@media (max-width: 768px) {
     .benefits-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: var(--spacing-lg);
@@ -1041,26 +930,29 @@ a:hover {
     .cta-box p {
         font-size: var(--font-size-base);
     }
-}
 
-    .nav {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height var(--transition-base);
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
     }
 
-    .nav.active {
-        max-height: 400px;
+    .biometric-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
     }
 
-    .nav-list {
-        flex-direction: column;
-        gap: 0;
+    .ods-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
     }
 
-    .nav-link {
-        padding: var(--spacing-md);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .feature-list li {
+        padding-left: var(--spacing-md);
     }
 
     .hero-content h2 {
@@ -1131,6 +1023,53 @@ a:hover {
         gap: 0;
     }
 
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .team-card {
+        border-radius: var(--border-radius-md);
+    }
+
+    .team-image {
+        height: 250px;
+    }
+
+    .team-info {
+        padding: var(--spacing-md);
+    }
+
+    .team-name {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .team-meta {
+        padding: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .team-meta p {
+        font-size: 12px;
+        margin: 2px 0;
+    }
+
+    .team-role {
+        font-size: 11px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+    }
+
+    .social-link svg {
+        width: 18px;
+        height: 18px;
+    }
+
     .benefits-grid {
         grid-template-columns: 1fr;
         gap: var(--spacing-md);
@@ -1147,4 +1086,61 @@ a:hover {
     .cta-box p {
         font-size: var(--font-size-sm);
     }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: var(--font-size-lg);
+    }
+
+    .biometric-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .ods-card {
+        padding: var(--spacing-md);
+    }
+
+    .ods-number {
+        width: 60px;
+        height: 60px;
+        font-size: var(--font-size-2xl);
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .tech-card {
+        padding: var(--spacing-md);
+    }
+
+    .feature-list li {
+        padding: var(--spacing-sm) 0;
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ========== CARD ICONS ========== */
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--spacing-md);
+    color: var(--color-highlight);
+}
+
+.card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card-header {
+    text-align: center;
 }
