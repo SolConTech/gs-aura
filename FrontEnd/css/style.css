@@ -60,6 +60,14 @@
     --border-radius-lg: 12px;
     --border-radius-full: 50%;
     
+    /* Superfície de card "vidro espacial" — combina com fundo de galáxia */
+    --surface-card: rgba(22, 33, 62, 0.55);
+    --surface-card-hover: rgba(15, 52, 96, 0.65);
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --surface-border-hover: rgba(233, 69, 96, 0.45);
+    --text-on-dark: rgba(255, 255, 255, 0.92);
+    --text-on-dark-muted: rgba(255, 255, 255, 0.75);
+
     /* Transições */
     --transition-fast: 150ms ease-in-out;
     --transition-base: 250ms ease-in-out;
@@ -88,12 +96,58 @@ html {
 
 body {
     font-family: var(--font-primary);
-    background-color: var(--color-light-gray);
     color: var(--color-dark-gray);
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(118, 74, 188, 0.18) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 70%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #0a0a1f 0%, #050510 100%);
+    background-attachment: fixed;
+}
+
+/* Campo de estrelas fixo cobrindo toda a tela em todas as páginas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        /* Camada 1: poeira estelar (tile 437x397) */
+        radial-gradient(0.5px 0.5px at 23px 47px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(0.5px 0.5px at 191px 83px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(0.5px 0.5px at 312px 19px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 87px 211px, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(0.5px 0.5px at 256px 167px, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 401px 289px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(0.5px 0.5px at 143px 351px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 359px 113px, rgba(255, 255, 255, 0.8), transparent),
+        /* Camada 2: estrelas médias (tile 311x563) */
+        radial-gradient(1.2px 1.2px at 41px 92px, #ffffff, transparent),
+        radial-gradient(1px 1px at 217px 311px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 134px 487px, #ffffff, transparent),
+        radial-gradient(1px 1px at 281px 71px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 67px 419px, #ffffff, transparent),
+        /* Camada 3: estrelas grandes com leve halo (tile 691x523) */
+        radial-gradient(2px 2px at 121px 89px, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(1.8px 1.8px at 537px 271px, #ffffff, transparent 65%),
+        radial-gradient(2.2px 2.2px at 289px 449px, rgba(255, 240, 220, 0.95), transparent 70%),
+        radial-gradient(1.8px 1.8px at 619px 67px, rgba(220, 235, 255, 0.95), transparent 60%),
+        /* Camada 4: estrelas brilhantes com tom colorido (tile 829x617) */
+        radial-gradient(2.5px 2.5px at 207px 153px, rgba(255, 255, 255, 1), transparent 55%),
+        radial-gradient(2.5px 2.5px at 671px 401px, rgba(255, 220, 230, 1), transparent 55%),
+        radial-gradient(3px 3px at 412px 509px, rgba(210, 230, 255, 1), transparent 50%);
+    background-size:
+        437px 397px, 437px 397px, 437px 397px, 437px 397px,
+        437px 397px, 437px 397px, 437px 397px, 437px 397px,
+        311px 563px, 311px 563px, 311px 563px, 311px 563px, 311px 563px,
+        691px 523px, 691px 523px, 691px 523px, 691px 523px,
+        829px 617px, 829px 617px, 829px 617px;
+    background-repeat: repeat;
+    animation: stars-twinkle 4s ease-in-out infinite alternate;
 }
 
 /* ========== LAYOUT GLOBAL ========== */
@@ -205,28 +259,144 @@ main {
     padding: var(--spacing-2xl) var(--spacing-md);
 }
 
-/* ========== HERO SECTION ========== */
+/* ========== HERO SECTION (GALÁXIA) ========== */
 .hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     color: var(--color-white);
-    padding: var(--spacing-3xl) var(--spacing-md);
+    padding: calc(var(--spacing-3xl) * 1.4) var(--spacing-md);
     border-radius: var(--border-radius-lg);
     text-align: center;
     margin-bottom: var(--spacing-2xl);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-xl);
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(233, 69, 96, 0.35) 0%, transparent 45%),
+        radial-gradient(ellipse at 70% 60%, rgba(118, 74, 188, 0.45) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #16213e 0%, #0a0a1f 70%, #050510 100%);
+}
+
+/* Nebulosa girando lentamente */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(96, 165, 250, 0.35) 0%, transparent 25%),
+        radial-gradient(circle at 80% 20%, rgba(233, 69, 96, 0.30) 0%, transparent 30%),
+        radial-gradient(circle at 70% 80%, rgba(168, 85, 247, 0.32) 0%, transparent 28%),
+        radial-gradient(circle at 30% 75%, rgba(45, 212, 191, 0.20) 0%, transparent 25%);
+    filter: blur(40px);
+    animation: nebula-rotate 60s linear infinite;
+}
+
+/* Campo de estrelas em 4 camadas com tiles dessincronizados (parecem aleatórias) */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        /* Camada 1: estrelas pequenas e fracas (tile 437x397) */
+        radial-gradient(0.5px 0.5px at 23px 47px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(0.5px 0.5px at 191px 83px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(0.5px 0.5px at 312px 19px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 87px 211px, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(0.5px 0.5px at 256px 167px, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 401px 289px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(0.5px 0.5px at 143px 351px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 359px 113px, rgba(255, 255, 255, 0.8), transparent),
+        /* Camada 2: estrelas médias (tile 311x563) */
+        radial-gradient(1.2px 1.2px at 41px 92px, #ffffff, transparent),
+        radial-gradient(1px 1px at 217px 311px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 134px 487px, #ffffff, transparent),
+        radial-gradient(1px 1px at 281px 71px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 67px 419px, #ffffff, transparent),
+        /* Camada 3: estrelas grandes com leve glow (tile 691x523) */
+        radial-gradient(2px 2px at 121px 89px, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(1.8px 1.8px at 537px 271px, #ffffff, transparent 65%),
+        radial-gradient(2.2px 2.2px at 289px 449px, rgba(255, 240, 220, 0.95), transparent 70%),
+        radial-gradient(1.8px 1.8px at 619px 67px, rgba(220, 235, 255, 0.95), transparent 60%),
+        /* Camada 4: poucas estrelas brilhantes com halo colorido (tile 829x617) */
+        radial-gradient(2.5px 2.5px at 207px 153px, rgba(255, 255, 255, 1), transparent 55%),
+        radial-gradient(2.5px 2.5px at 671px 401px, rgba(255, 220, 230, 1), transparent 55%),
+        radial-gradient(3px 3px at 412px 509px, rgba(210, 230, 255, 1), transparent 50%);
+    background-size:
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        437px 397px,
+        311px 563px,
+        311px 563px,
+        311px 563px,
+        311px 563px,
+        311px 563px,
+        691px 523px,
+        691px 523px,
+        691px 523px,
+        691px 523px,
+        829px 617px,
+        829px 617px,
+        829px 617px;
+    background-repeat: repeat;
+    animation: stars-twinkle 4s ease-in-out infinite alternate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content h2 {
     font-size: var(--font-size-3xl);
     margin-bottom: var(--spacing-md);
     font-weight: var(--font-weight-bold);
-    color: var(--color-highlight);
+    color: var(--color-white);
+    text-shadow: 0 0 30px rgba(233, 69, 96, 0.6), 0 2px 12px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.5px;
+}
+
+.hero-content h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    margin: var(--spacing-md) auto 0;
+    background: linear-gradient(90deg, transparent, var(--color-highlight), transparent);
+    border-radius: 2px;
 }
 
 .hero-content p {
     font-size: var(--font-size-lg);
     margin-bottom: var(--spacing-2xl);
     opacity: 0.95;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes nebula-rotate {
+    from { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.1); }
+    to   { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes stars-twinkle {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after {
+        animation: none;
+    }
 }
 
 .cta-buttons {
@@ -282,68 +452,68 @@ main {
 
 /* ========== CARDS ========== */
 .card {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-lg);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: var(--transition-base);
+    color: var(--text-on-dark);
 }
 
 .card:hover {
-    box-shadow: var(--shadow-lg);
+    background: var(--surface-card-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transform: translateY(-4px);
 }
 
 .card-header {
     margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--color-medium-gray);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .card-title {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
+    color: var(--color-white);
 }
 
 .card-body {
     margin: var(--spacing-md) 0;
+    color: var(--text-on-dark-muted);
 }
 
 .card-footer {
     margin-top: var(--spacing-md);
     padding-top: var(--spacing-md);
-    border-top: 1px solid var(--color-medium-gray);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* ========== BADGES ========== */
+/* ========== BADGES (HUD futurista) ========== */
 .badge {
     display: inline-block;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--border-radius-full);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid currentColor;
+    text-shadow: 0 0 8px currentColor;
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.08),
+        inset 0 0 8px rgba(0, 0, 0, 0.4);
 }
 
-.badge-success {
-    background-color: #e8f5e9;
-    color: var(--color-success);
-}
-
-.badge-warning {
-    background-color: #fff3e0;
-    color: var(--color-warning);
-}
-
-.badge-danger {
-    background-color: #ffebee;
-    color: var(--color-danger);
-}
-
-.badge-info {
-    background-color: #e3f2fd;
-    color: var(--color-info);
-}
+.badge-success { color: #2ee59d; }
+.badge-warning { color: #ffb84d; }
+.badge-danger  { color: #ff5577; }
+.badge-info    { color: #60a5fa; }
 
 /* ========== FOOTER ========== */
 .footer {
@@ -379,28 +549,88 @@ main {
 .section-title {
     font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
+    color: var(--color-white);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     margin-bottom: var(--spacing-md);
 }
 
 .section-subtitle {
     font-size: var(--font-size-lg);
-    color: var(--color-dark-gray);
-    opacity: 0.8;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
+/* Dentro de seções com fundo branco, os títulos voltam ao tema escuro */
+/* .section-benefits agora é transparente; títulos voltam à regra global */
+
 .page-header {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    position: relative;
     color: var(--color-white);
-    padding: var(--spacing-2xl) var(--spacing-md);
+    padding: var(--spacing-3xl) var(--spacing-md) var(--spacing-xl);
     text-align: center;
-    border-radius: var(--border-radius-lg);
     margin-bottom: var(--spacing-2xl);
+    background: transparent;
+}
+
+/* Brilho radial sutil atrás do título — integra com a galáxia */
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(700px, 90%);
+    height: 280px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center,
+        rgba(233, 69, 96, 0.18) 0%,
+        rgba(118, 74, 188, 0.12) 30%,
+        transparent 70%);
+    filter: blur(20px);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .page-header h2 {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    text-shadow:
+        0 0 30px rgba(233, 69, 96, 0.5),
+        0 2px 12px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-md);
+}
+
+.page-header h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 2px;
+    margin: var(--spacing-md) auto 0;
+    background: linear-gradient(90deg, transparent, var(--color-highlight), transparent);
+    border-radius: 2px;
+}
+
+.page-header p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--font-size-lg);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-lg);
+    }
+
+    .page-header h2 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .page-header p {
+        font-size: var(--font-size-base);
+    }
 }
 
 .content {
@@ -473,7 +703,7 @@ a:hover {
 
 /* ========== SEÇÃO DE BENEFÍCIOS ========== */
 .section-benefits {
-    background-color: var(--color-white);
+    background: transparent;
     margin: var(--spacing-3xl) 0;
     padding: var(--spacing-2xl) 0;
 }
@@ -506,15 +736,47 @@ a:hover {
 }
 
 .benefit-item h3 {
-    color: var(--color-primary);
+    color: var(--color-white);
     margin-bottom: var(--spacing-md);
     font-size: var(--font-size-lg);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .benefit-item p {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.8;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ========== CTA BOX ========== */
+.cta-box {
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-box h2 {
+    color: var(--color-white);
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 0 30px rgba(233, 69, 96, 0.4);
+}
+
+.cta-box p {
+    color: var(--text-on-dark-muted);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-lg);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* ========== CONTEÚDO DE TEXTO ========== */
@@ -522,6 +784,12 @@ a:hover {
     max-width: 900px;
     margin: 0 auto var(--spacing-2xl);
     line-height: 1.8;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.content-text strong {
+    color: var(--color-highlight);
 }
 
 .feature-list {
@@ -534,8 +802,13 @@ a:hover {
     padding: var(--spacing-md) 0;
     padding-left: var(--spacing-lg);
     position: relative;
-    color: var(--color-dark-gray);
+    color: rgba(255, 255, 255, 0.9);
     line-height: 1.8;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.feature-list strong {
+    color: var(--color-highlight);
 }
 
 .feature-list li:before {
@@ -558,16 +831,21 @@ a:hover {
 }
 
 .step {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     padding: var(--spacing-lg);
     border-radius: var(--border-radius-lg);
     text-align: center;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: var(--transition-base);
 }
 
 .step:hover {
-    box-shadow: var(--shadow-lg);
+    background: var(--surface-card-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transform: translateY(-6px);
 }
 
@@ -586,13 +864,13 @@ a:hover {
 }
 
 .step h3 {
-    color: var(--color-primary);
+    color: var(--color-white);
     margin-bottom: var(--spacing-md);
     font-size: var(--font-size-lg);
 }
 
 .step p {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.6;
 }
@@ -608,26 +886,31 @@ a:hover {
 }
 
 .biometric-card {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     padding: var(--spacing-lg);
     border-radius: var(--border-radius-lg);
     border-left: 4px solid var(--color-highlight);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     transition: var(--transition-base);
 }
 
 .biometric-card:hover {
+    background: var(--surface-card-hover);
     transform: translateX(4px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .biometric-card h3 {
-    color: var(--color-primary);
+    color: var(--color-white);
     margin-bottom: var(--spacing-md);
     font-size: var(--font-size-lg);
 }
 
 .biometric-card p {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.6;
     margin: 0;
@@ -644,17 +927,22 @@ a:hover {
 }
 
 .ods-card {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     padding: var(--spacing-lg);
     border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     position: relative;
     overflow: hidden;
     transition: var(--transition-base);
 }
 
 .ods-card:hover {
-    box-shadow: var(--shadow-lg);
+    background: var(--surface-card-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transform: translateY(-6px);
 }
 
@@ -683,13 +971,13 @@ a:hover {
 }
 
 .ods-card h3 {
-    color: var(--color-primary);
+    color: var(--color-white);
     margin-bottom: var(--spacing-md);
     font-size: var(--font-size-xl);
 }
 
 .ods-card p {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.8;
 }
@@ -705,15 +993,20 @@ a:hover {
 }
 
 .tech-card {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     padding: var(--spacing-lg);
     border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: var(--transition-base);
 }
 
 .tech-card:hover {
-    box-shadow: var(--shadow-lg);
+    background: var(--surface-card-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transform: translateY(-4px);
 }
 
@@ -733,13 +1026,13 @@ a:hover {
 
 .tech-card li {
     padding: var(--spacing-sm) 0;
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.6;
 }
 
 .tech-card strong {
-    color: var(--color-primary);
+    color: var(--color-white);
 }
 
 /* ========== TEAM CARDS ========== */
@@ -753,17 +1046,22 @@ a:hover {
 }
 
 .team-card {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     border-radius: var(--border-radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: var(--transition-base);
     display: flex;
     flex-direction: column;
 }
 
 .team-card:hover {
-    box-shadow: var(--shadow-lg);
+    background: var(--surface-card-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transform: translateY(-8px);
 }
 
@@ -795,14 +1093,15 @@ a:hover {
 .team-name {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
+    color: var(--color-white);
     margin: 0 0 var(--spacing-md) 0;
     line-height: 1.3;
     text-align: center;
 }
 
 .team-meta {
-    background-color: var(--color-light-gray);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--surface-border);
     padding: var(--spacing-md);
     border-radius: var(--border-radius-md);
     margin-bottom: var(--spacing-md);
@@ -812,7 +1111,7 @@ a:hover {
 .team-meta p {
     margin: var(--spacing-xs) 0;
     font-size: var(--font-size-sm);
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
 }
 
 .team-meta strong {
@@ -822,7 +1121,7 @@ a:hover {
 .team-role {
     text-align: center;
     font-size: var(--font-size-sm);
-    color: var(--color-accent);
+    color: rgba(96, 165, 250, 0.95);
     font-weight: var(--font-weight-medium);
     margin-bottom: var(--spacing-md);
 }
@@ -1154,9 +1453,12 @@ a:hover {
 }
 
 .metric-card {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     border-radius: var(--border-radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: var(--spacing-lg);
     border-left: 5px solid var(--color-info);
 }
@@ -1176,13 +1478,13 @@ a:hover {
 .metric-label,
 .metric-detail {
     display: block;
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
 }
 
 .metric-value {
     display: block;
-    color: var(--color-primary);
+    color: var(--color-white);
     font-size: var(--font-size-2xl);
     line-height: 1.2;
     margin: var(--spacing-sm) 0;
@@ -1195,10 +1497,18 @@ a:hover {
 }
 
 .monitor-panel {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     border-radius: var(--border-radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: var(--spacing-lg);
+    color: var(--text-on-dark);
+}
+
+.monitor-panel h3 {
+    color: var(--color-white);
 }
 
 .panel-header {
@@ -1225,18 +1535,20 @@ a:hover {
     align-items: center;
     gap: var(--spacing-md);
     padding: var(--spacing-md);
-    border: 1px solid var(--color-medium-gray);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
     border-radius: var(--border-radius-md);
 }
 
 .crew-row h4 {
     margin: 0;
-    color: var(--color-primary);
+    color: var(--color-white);
 }
 
 .crew-row p {
     margin: var(--spacing-xs) 0 0;
     font-size: var(--font-size-sm);
+    color: var(--text-on-dark-muted);
 }
 
 .vital-group {
@@ -1246,35 +1558,92 @@ a:hover {
 }
 
 .vital-group span {
-    background-color: var(--color-light-gray);
+    background: rgba(255, 255, 255, 0.08);
     border-radius: var(--border-radius-sm);
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark);
     font-size: var(--font-size-sm);
     padding: var(--spacing-xs) var(--spacing-sm);
 }
 
+/* Status pills no estilo HUD — indicador pulsante + bordas neon */
 .status-pill {
-    border-radius: var(--border-radius-full);
-    font-size: var(--font-size-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 96px;
+    padding: 6px 14px;
+    font-size: 11px;
     font-weight: var(--font-weight-bold);
-    min-width: 82px;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    text-shadow: 0 0 8px currentColor;
+    box-shadow:
+        0 0 14px rgba(255, 255, 255, 0.06),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.status-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
+    flex-shrink: 0;
 }
 
 .status-stable {
-    background-color: #e8f5e9;
-    color: var(--color-success);
+    color: #2ee59d;
 }
 
 .status-alert {
-    background-color: #fff3e0;
-    color: #b26f00;
+    color: #ffb84d;
+    box-shadow:
+        0 0 18px rgba(255, 184, 77, 0.35),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.status-alert::before {
+    animation: status-pulse-slow 1.8s ease-in-out infinite;
 }
 
 .status-critical {
-    background-color: #ffebee;
-    color: var(--color-danger);
+    color: #ff5577;
+    box-shadow:
+        0 0 22px rgba(255, 85, 119, 0.45),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+    animation: status-flash 2s ease-in-out infinite;
+}
+
+.status-critical::before {
+    animation: status-pulse-fast 0.9s ease-in-out infinite;
+}
+
+@keyframes status-pulse-slow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes status-pulse-fast {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.3; transform: scale(0.6); }
+}
+
+@keyframes status-flash {
+    0%, 100% { box-shadow: 0 0 22px rgba(255, 85, 119, 0.45), inset 0 0 10px rgba(0, 0, 0, 0.5); }
+    50%      { box-shadow: 0 0 32px rgba(255, 85, 119, 0.7), inset 0 0 10px rgba(0, 0, 0, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-pill::before,
+    .status-critical {
+        animation: none;
+    }
 }
 
 .protocol-list {
@@ -1285,7 +1654,11 @@ a:hover {
 }
 
 .protocol-list li {
-    color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.protocol-list strong {
+    color: var(--color-highlight);
 }
 
 .protocol-list strong,
@@ -1294,7 +1667,7 @@ a:hover {
 }
 
 .protocol-list span {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     line-height: 1.6;
     margin-top: var(--spacing-xs);
@@ -1310,14 +1683,23 @@ a:hover {
 
 .contact-info,
 .contact-form {
-    background-color: var(--color-white);
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
     border-radius: var(--border-radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: var(--spacing-xl);
+    color: var(--text-on-dark);
 }
 
 .contact-info h3 {
     margin-top: 0;
+    color: var(--color-white);
+}
+
+.contact-info p {
+    color: var(--text-on-dark-muted);
 }
 
 .contact-methods {
@@ -1328,8 +1710,12 @@ a:hover {
 
 .contact-methods article {
     border-left: 4px solid var(--color-highlight);
-    background-color: var(--color-light-gray);
+    background: rgba(0, 0, 0, 0.25);
     padding: var(--spacing-md);
+}
+
+.contact-methods strong {
+    color: var(--color-white);
 }
 
 .contact-methods strong,
@@ -1338,7 +1724,7 @@ a:hover {
 }
 
 .contact-methods span {
-    color: var(--color-dark-gray);
+    color: var(--text-on-dark-muted);
     font-size: var(--font-size-sm);
     margin-top: var(--spacing-xs);
 }
@@ -1354,14 +1740,15 @@ a:hover {
 }
 
 .form-group label {
-    color: var(--color-primary);
+    color: var(--color-white);
     font-weight: var(--font-weight-bold);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
-    border: 1px solid var(--color-medium-gray);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: var(--border-radius-md);
     color: var(--color-dark-gray);
     font: inherit;
@@ -1440,5 +1827,190 @@ a:hover {
     .monitor-panel,
     .metric-card {
         padding: var(--spacing-md);
+    }
+}
+
+/* ========== FAQ ========== */
+.faq-intro {
+    max-width: 760px;
+    margin: 0 auto var(--spacing-xl);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--font-size-lg);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: rgba(22, 33, 62, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden;
+    transition: var(--transition-base);
+}
+
+.faq-item:hover {
+    border-color: rgba(233, 69, 96, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.faq-item[open] {
+    background: rgba(15, 52, 96, 0.6);
+    border-color: rgba(233, 69, 96, 0.5);
+}
+
+.faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    color: var(--color-white);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    user-select: none;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: -2px;
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--border-radius-full);
+    background: rgba(233, 69, 96, 0.2);
+    border: 1px solid rgba(233, 69, 96, 0.5);
+    position: relative;
+    transition: var(--transition-base);
+}
+
+.faq-icon::before,
+.faq-icon::after {
+    content: "";
+    position: absolute;
+    background: var(--color-highlight);
+    border-radius: 1px;
+    top: 50%;
+    left: 50%;
+}
+
+.faq-icon::before {
+    width: 12px;
+    height: 2px;
+    transform: translate(-50%, -50%);
+}
+
+.faq-icon::after {
+    width: 2px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    transition: var(--transition-base);
+}
+
+.faq-item[open] .faq-icon {
+    background: var(--color-highlight);
+    border-color: var(--color-highlight);
+    transform: rotate(180deg);
+}
+
+.faq-item[open] .faq-icon::before,
+.faq-item[open] .faq-icon::after {
+    background: var(--color-white);
+}
+
+.faq-item[open] .faq-icon::after {
+    transform: translate(-50%, -50%) scaleY(0);
+}
+
+.faq-answer {
+    padding: 0 var(--spacing-lg) var(--spacing-md);
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.7;
+    animation: faq-fade-in 300ms ease-out;
+}
+
+.faq-answer p + p,
+.faq-answer p + ol,
+.faq-answer p + ul {
+    margin-top: var(--spacing-sm);
+}
+
+.faq-answer ol,
+.faq-answer ul {
+    padding-left: var(--spacing-lg);
+}
+
+.faq-answer li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.faq-answer strong {
+    color: var(--color-highlight);
+}
+
+@keyframes faq-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.faq-cta {
+    max-width: 720px;
+    margin: var(--spacing-3xl) auto 0;
+    padding: var(--spacing-xl);
+    text-align: center;
+    background: rgba(22, 33, 62, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-lg);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.faq-cta h3 {
+    color: var(--color-white);
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.faq-cta p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .faq-question {
+        padding: var(--spacing-md);
+        font-size: var(--font-size-base);
+    }
+
+    .faq-answer {
+        padding: 0 var(--spacing-md) var(--spacing-md);
+    }
+
+    .faq-cta {
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 }
