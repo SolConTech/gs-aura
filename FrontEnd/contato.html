@@ -40,7 +40,61 @@
             <h2>Contato</h2>
         </section>
         <section class="content">
-            <p>Formulário de contato será adicionado na Fase 7.</p>
+            <div class="contact-layout">
+                <section class="contact-info" aria-labelledby="contact-info-title">
+                    <h3 id="contact-info-title">Canal da Missão</h3>
+                    <p>Use o formulário para enviar dúvidas sobre o AURA, solicitar uma demonstração do protótipo ou registrar sugestões para a próxima iteração.</p>
+
+                    <div class="contact-methods">
+                        <article>
+                            <strong>E-mail</strong>
+                            <span>solcon.aura@fiap.com.br</span>
+                        </article>
+                        <article>
+                            <strong>Disciplina</strong>
+                            <span>Front-End Design Engineering</span>
+                        </article>
+                        <article>
+                            <strong>Projeto</strong>
+                            <span>Global Solution 2026/1</span>
+                        </article>
+                    </div>
+                </section>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nome completo</label>
+                        <input type="text" id="name" name="name" placeholder="Ex: Sofia Nakamura" required>
+                        <span class="form-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="nome@email.com" required>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Assunto</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Selecione um assunto</option>
+                            <option value="demo">Demonstração do protótipo</option>
+                            <option value="duvida">Dúvida sobre o projeto</option>
+                            <option value="sugestao">Sugestão de melhoria</option>
+                        </select>
+                        <span class="form-error" id="subjectError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Digite sua mensagem" required></textarea>
+                        <span class="form-error" id="messageError"></span>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+                    <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </section>
     </main>
 
