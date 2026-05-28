@@ -40,7 +40,124 @@
             <h2>Dashboard de Monitoramento</h2>
         </section>
         <section class="content">
-            <p>Dashboard será adicionado na Fase 8.</p>
+            <div class="dashboard-summary" aria-label="Resumo operacional da missão">
+                <article class="metric-card metric-card-stable">
+                    <span class="metric-label">Tripulação estável</span>
+                    <strong class="metric-value">60%</strong>
+                    <span class="metric-detail">3 de 5 membros</span>
+                </article>
+                <article class="metric-card metric-card-alert">
+                    <span class="metric-label">Em alerta</span>
+                    <strong class="metric-value">20%</strong>
+                    <span class="metric-detail">1 tripulante</span>
+                </article>
+                <article class="metric-card metric-card-critical">
+                    <span class="metric-label">Estado crítico</span>
+                    <strong class="metric-value">20%</strong>
+                    <span class="metric-detail">1 intervenção</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Leituras coletadas</span>
+                    <strong class="metric-value">128</strong>
+                    <span class="metric-detail">últimas 24 horas</span>
+                </article>
+            </div>
+
+            <div class="dashboard-layout">
+                <section class="monitor-panel" aria-labelledby="status-title">
+                    <div class="panel-header">
+                        <h3 id="status-title">Status da Tripulação</h3>
+                        <span class="badge badge-info">Missão Artemis Habitat</span>
+                    </div>
+
+                    <div class="crew-list">
+                        <article class="crew-row">
+                            <div>
+                                <h4>Sofia Nakamura</h4>
+                                <p>Comandante</p>
+                            </div>
+                            <div class="vital-group" aria-label="Indicadores biométricos de Sofia Nakamura">
+                                <span>FC 78 bpm</span>
+                                <span>Cortisol 15</span>
+                                <span>Sono 82%</span>
+                            </div>
+                            <span class="status-pill status-stable">Estável</span>
+                        </article>
+
+                        <article class="crew-row">
+                            <div>
+                                <h4>Lucas Almeida</h4>
+                                <p>Médico de Bordo</p>
+                            </div>
+                            <div class="vital-group" aria-label="Indicadores biométricos de Lucas Almeida">
+                                <span>FC 95 bpm</span>
+                                <span>Cortisol 19</span>
+                                <span>Sono 74%</span>
+                            </div>
+                            <span class="status-pill status-stable">Estável</span>
+                        </article>
+
+                        <article class="crew-row">
+                            <div>
+                                <h4>Iara Costa</h4>
+                                <p>Engenheira de Sistemas</p>
+                            </div>
+                            <div class="vital-group" aria-label="Indicadores biométricos de Iara Costa">
+                                <span>FC 112 bpm</span>
+                                <span>Cortisol 24</span>
+                                <span>Sono 58%</span>
+                            </div>
+                            <span class="status-pill status-alert">Alerta</span>
+                        </article>
+
+                        <article class="crew-row">
+                            <div>
+                                <h4>Marcos Oliveira</h4>
+                                <p>Especialista em Robótica</p>
+                            </div>
+                            <div class="vital-group" aria-label="Indicadores biométricos de Marcos Oliveira">
+                                <span>FC 88 bpm</span>
+                                <span>Cortisol 17</span>
+                                <span>Sono 71%</span>
+                            </div>
+                            <span class="status-pill status-stable">Estável</span>
+                        </article>
+
+                        <article class="crew-row">
+                            <div>
+                                <h4>Helena Petrov</h4>
+                                <p>Cientista de Missão</p>
+                            </div>
+                            <div class="vital-group" aria-label="Indicadores biométricos de Helena Petrov">
+                                <span>FC 128 bpm</span>
+                                <span>Cortisol 32</span>
+                                <span>Sono 42%</span>
+                            </div>
+                            <span class="status-pill status-critical">Crítico</span>
+                        </article>
+                    </div>
+                </section>
+
+                <aside class="monitor-panel" aria-labelledby="protocol-title">
+                    <div class="panel-header">
+                        <h3 id="protocol-title">Resposta Recomendada</h3>
+                    </div>
+                    <ol class="protocol-list">
+                        <li>
+                            <strong>Redução de estímulos</strong>
+                            <span>Diminuir ruído, notificações e luz intensa no módulo de descanso.</span>
+                        </li>
+                        <li>
+                            <strong>Reorganização cognitiva</strong>
+                            <span>Aplicar exercício guiado de respiração e pausa operacional curta.</span>
+                        </li>
+                        <li>
+                            <strong>Intervenção comunicacional</strong>
+                            <span>Acionar médico de bordo e registrar evolução da tripulante em risco.</span>
+                        </li>
+                    </ol>
+                </aside>
+            </div>
         </section>
     </main>
 
