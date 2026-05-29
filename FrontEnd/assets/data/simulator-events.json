@@ -4,48 +4,48 @@
     "events": [
         {
             "id": "suporte",
-            "title": "Falha no suporte de vida",
-            "description": "Queda temporária na regeneração de oxigênio do módulo técnico.",
+            "title": "Sobrecarga ambiental no habitat",
+            "description": "Ruído, luz e notificações operacionais elevam a carga mental durante uma janela crítica.",
             "members": 3,
             "baseStress": 62,
             "baseHeart": 92,
             "baseSleep": 74,
             "signals": [
                 "Aumento de frequência cardíaca em 2 tripulantes",
-                "Queda de qualidade do sono em ciclos curtos",
+                "Exposição à luz fora da janela circadiana ideal",
                 "Oscilação de tom comunicacional em transmissões internas"
             ],
             "responseLayers": [
-                "Redução de estímulos visuais e sonoros do habitat",
-                "Reorganização cognitiva e protocolos de respiração",
-                "Intervenção comunicacional com médico de bordo",
-                "Acompanhamento de recuperação e ajuste contínuo"
+                "Redução de ruído, iluminação e notificações não essenciais",
+                "Reorganização cognitiva com respiração e pausa programada",
+                "Intervenção comunicacional com suporte estruturado",
+                "Recuperação monitorada e ajuste contínuo de protocolos"
             ]
         },
         {
             "id": "isolamento",
-            "title": "Isolamento de um tripulante",
-            "description": "Padrão de retirada social após ciclos repetidos de sono ruim.",
+            "title": "Desalinhamento circadiano",
+            "description": "Ciclos de sono e vigília começam a se afastar da rotina operacional planejada.",
             "members": 1,
             "baseStress": 58,
             "baseHeart": 83,
             "baseSleep": 62,
             "signals": [
-                "Redução de interações verbais por mais de 12h",
-                "Queda gradual de atividade física monitorada",
-                "Alteração no ritmo circadiano do tripulante"
+                "Queda de qualidade do sono em ciclos curtos",
+                "Redução de atividade física monitorada por actigrafia",
+                "Aumento de fadiga durante tarefas cognitivas"
             ],
             "responseLayers": [
-                "Contato discreto e mensagem privada do conselheiro",
-                "Sugestão de atividade conjunta de baixa pressão",
-                "Acionamento opcional do psicólogo remoto",
-                "Monitoramento de evolução nas próximas 24h"
+                "Ajuste gradual da exposição à luz",
+                "Pausa programada para recuperação fisiológica",
+                "Reorientação da rotina de sono e vigília",
+                "Monitoramento de alinhamento nas próximas 24h"
             ]
         },
         {
             "id": "conflito",
             "title": "Conflito durante decisão crítica",
-            "description": "Divergência operacional aumenta o tom das comunicações e contamina a equipe.",
+            "description": "Divergência operacional aumenta o tom das comunicações e eleva risco emocional coletivo.",
             "members": 4,
             "baseStress": 69,
             "baseHeart": 96,
@@ -56,10 +56,10 @@
                 "Sincronização cardíaca elevada (efeito grupo)"
             ],
             "responseLayers": [
-                "Pausa estruturada de 8 minutos com protocolo respiratório",
-                "Mediação assistida via mission ops",
+                "Pausa estruturada com protocolo respiratório",
+                "Mediação assistida via Mission Control",
                 "Reabertura do canal com agenda revisada",
-                "Registro do incidente e follow-up em 24h"
+                "Registro do incidente e recuperação monitorada"
             ]
         }
     ]

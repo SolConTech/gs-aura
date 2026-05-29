@@ -77,9 +77,30 @@ Os dados são servidos como JSON estático em `FrontEnd/assets/data/`:
 | `assets/data/simulator-events.json` | Cenários do simulador de tensão (título, biometria base, sinais, camadas de resposta) |
 | `assets/data/alerts.json`        | Alertas exibidos no painel lateral                        |
 | `assets/data/suggestions.json`   | Sugestões da IA Adaptativa                                |
-| `assets/data/timeseries.json`    | Séries temporais (Índice coletivo + sinais biométricos)   |
+| `assets/data/timeseries.json`    | **Estado inicial** das séries do Índice coletivo e sinais biométricos |
+| `assets/data/crew.json`          | Tripulação (6 astronautas) com humor, status e vitais base |
 
-Para alterar o comportamento do simulador (novos cenários, alertas, sugestões), edite os JSON — o front recarrega tudo a cada acesso.
+Para alterar o simulador, edite os JSON — o front recarrega tudo a cada acesso.
+
+### Painéis ao vivo (ticks 1 Hz e 5 s)
+
+Os painéis do dashboard **carregam o estado inicial da API** e depois evoluem no client:
+
+**Tick de 1 segundo** — Índice coletivo + Sinais biométricos médios:
+- Cada série faz um *random walk* (ruído + leve gravidade ao alvo) e empurra um novo ponto ao final, descartando o mais antigo (sliding window).
+- O tooltip do Índice coletivo segue o último ponto e mostra `HH:MM · Índice coletivo : X.X`.
+- Os KPIs do topo (Índice, Cardíaca, Estresse) seguem o último valor das séries.
+
+**Tick de 5 segundos** — Estado Circadiano + Ambiente + Tripulação:
+- Estado Circadiano: Sono médio, Recuperação, Exposição à luz, Alinhamento circadiano, Índice de fadiga (badge segue o alinhamento).
+- Ambiente: Oxigênio, Energia, Temperatura, Pressão, Iluminação, Ruído.
+- Tripulação: estresse, qualidade do sono e frequência cardíaca de cada tripulante — cores das barras se recalculam (azul/amarelo/vermelho) conforme as faixas.
+
+**Pausa e simulação**:
+- O botão **Pausar** no cabeçalho do painel coletivo congela os dois ticks.
+- Enquanto uma **simulação de tensão** está rodando, os dois ticks ficam suspensos para que o cenário possa pintar as métricas sem conflito.
+
+> Por que client-side? Como a API é JSON estático em arquivo, ela não muda sozinha entre requisições. A simulação ao vivo roda no front; se no futuro houver um backend Node/Python expondo telemetria de verdade, basta trocar a função `loadJSON` por `fetch` ao endpoint dinâmico ou um WebSocket — nada mais muda.
 
 ### CLI Python (módulo de Computational Thinking)
 

@@ -38,6 +38,52 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// ========== METEOROS DO BACKGROUND ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const layer = document.createElement('div');
+    layer.className = 'meteor-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+
+    const random = (min, max) => Math.random() * (max - min) + min;
+    const maxActiveMeteors = window.innerWidth < 768 ? 2 : 4;
+
+    function spawnMeteor() {
+        if (document.hidden || layer.children.length >= maxActiveMeteors) return;
+
+        const meteor = document.createElement('span');
+        meteor.className = 'meteor';
+        meteor.style.setProperty('--meteor-left', random(54, 118).toFixed(2) + 'vw');
+        meteor.style.setProperty('--meteor-top', random(-8, 68).toFixed(2) + 'vh');
+        meteor.style.setProperty('--meteor-length', random(72, 190).toFixed(0) + 'px');
+        meteor.style.setProperty('--meteor-angle', random(132, 154).toFixed(2) + 'deg');
+        meteor.style.setProperty('--meteor-x', '-' + random(42, 98).toFixed(2) + 'vw');
+        meteor.style.setProperty('--meteor-y', random(24, 76).toFixed(2) + 'vh');
+        meteor.style.setProperty('--meteor-duration', random(900, 2200).toFixed(0) + 'ms');
+        meteor.style.setProperty('--meteor-opacity', random(0.28, 0.76).toFixed(2));
+
+        layer.appendChild(meteor);
+        meteor.addEventListener('animationend', function() {
+            meteor.remove();
+        }, { once: true });
+    }
+
+    function scheduleMeteor() {
+        const delay = random(900, 5200);
+        window.setTimeout(function() {
+            spawnMeteor();
+            scheduleMeteor();
+        }, delay);
+    }
+
+    window.setTimeout(spawnMeteor, random(300, 1600));
+    window.setTimeout(spawnMeteor, random(1800, 4200));
+    scheduleMeteor();
+});
+
 // ========== SMOOTH SCROLL PARA LINKS INTERNOS ==========
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -187,6 +233,35 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // ----- Vídeo do ambiente em sequência -----
+    const envVideo = document.getElementById('envVideo');
+    if (envVideo) {
+        const playlist = (envVideo.dataset.playlist || '')
+            .split('|')
+            .map(src => src.trim())
+            .filter(Boolean);
+        let videoIndex = 0;
+
+        function playEnvVideo(index) {
+            if (!playlist.length) return;
+            videoIndex = index % playlist.length;
+            envVideo.src = playlist[videoIndex];
+            envVideo.load();
+            const playPromise = envVideo.play();
+            if (playPromise) playPromise.catch(() => {});
+        }
+
+        envVideo.addEventListener('ended', function() {
+            playEnvVideo(videoIndex + 1);
+        });
+
+        if (playlist.length > 1) {
+            envVideo.src = playlist[0];
+            const playPromise = envVideo.play();
+            if (playPromise) playPromise.catch(() => {});
+        }
+    }
+
     // ----- API local (assets/data/*.json) -----
     const API_BASE = 'assets/data/';
 
@@ -286,10 +361,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // ----- Slider de intensidade -----
     const intensitySlider = document.getElementById('intensitySlider');
     const intensityValue = document.getElementById('intensityValue');
-    if (intensitySlider && intensityValue) {
-        intensitySlider.addEventListener('input', function() {
-            intensityValue.textContent = intensitySlider.value + '%';
-        });
+    if (intensitySlider) {
+        function updateIntensitySlider() {
+            const min = parseInt(intensitySlider.min, 10) || 0;
+            const max = parseInt(intensitySlider.max, 10) || 100;
+            const value = parseInt(intensitySlider.value, 10) || min;
+            const percent = ((value - min) / (max - min)) * 100;
+            intensitySlider.style.setProperty('--sim-slider-fill', percent + '%');
+            if (intensityValue) intensityValue.textContent = value + '%';
+        }
+
+        updateIntensitySlider();
+        intensitySlider.addEventListener('input', updateIntensitySlider);
     }
 
     // ----- Simulação -----
@@ -530,6 +613,231 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // ----- Tripulação (API) -----
+    const crewGridEl = document.getElementById('crewGrid');
+    const crewCountStable = document.getElementById('crewCountStable');
+    const crewCountWatch = document.getElementById('crewCountWatch');
+    const crewCountCritical = document.getElementById('crewCountCritical');
+
+    function stressBarColor(pct) {
+        if (pct >= 70) return 'crew-bar-red';
+        if (pct >= 50) return 'crew-bar-yellow';
+        return 'crew-bar-blue';
+    }
+
+    function heartBarColor(bpm) {
+        if (bpm >= 90) return 'crew-bar-red';
+        if (bpm >= 75) return 'crew-bar-yellow';
+        return 'crew-bar-blue';
+    }
+
+    function heartBarPct(bpm) {
+        // Normaliza ~30..130 bpm → 0..100%
+        return Math.max(0, Math.min(100, ((bpm - 30) / 100) * 100));
+    }
+
+    let liveCrewState = [];
+
+    function renderCrew(members) {
+        if (!crewGridEl) return;
+        crewGridEl.setAttribute('data-api-state', 'ok');
+        crewGridEl.innerHTML = members.map(m => {
+            const v = m.vitals;
+            const stressColor = stressBarColor(v.stressPct);
+            const hPct = heartBarPct(v.heartBpm).toFixed(0);
+            const hColor = heartBarColor(v.heartBpm);
+            const cid = escapeHtml(m.id);
+            return ''
+                + '<article class="crew-card" data-crew-id="' + cid + '">'
+                +   '<header class="crew-card-head">'
+                +     '<img src="assets/' + escapeHtml(m.avatar) + '" alt="' + escapeHtml(m.name) + '" class="crew-avatar">'
+                +     '<div class="crew-id">'
+                +       '<span class="crew-code">' + escapeHtml(m.id) + '</span>'
+                +       '<h4>' + escapeHtml(m.name) + '</h4>'
+                +       '<p>' + escapeHtml(m.role) + '</p>'
+                +     '</div>'
+                +     '<span class="crew-status crew-status-' + escapeHtml(m.status.level) + '">' + escapeHtml(m.status.label) + '</span>'
+                +   '</header>'
+                +   '<p class="crew-mood"><span class="crew-mood-dot crew-mood-' + escapeHtml(m.mood.level) + '"></span>Humor: <strong>' + escapeHtml(m.mood.label) + '</strong></p>'
+                +   '<div class="crew-metric">'
+                +     '<span class="crew-metric-row"><span>Estresse</span><span data-crew-field="stressLabel">' + v.stressPct + '%</span></span>'
+                +     '<div class="crew-bar"><span class="crew-bar-fill ' + stressColor + '" data-crew-field="stressBar" style="width:' + v.stressPct + '%"></span></div>'
+                +   '</div>'
+                +   '<div class="crew-metric">'
+                +     '<span class="crew-metric-row"><span>Qualidade do sono</span><span data-crew-field="sleepLabel">' + escapeHtml(v.sleepHours) + ' · ' + v.sleepScore + '/100</span></span>'
+                +     '<div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" data-crew-field="sleepBar" style="width:' + v.sleepScore + '%"></span></div>'
+                +   '</div>'
+                +   '<div class="crew-metric">'
+                +     '<span class="crew-metric-row"><span>Frequência cardíaca</span><span data-crew-field="heartLabel">' + v.heartBpm + ' bpm</span></span>'
+                +     '<div class="crew-bar"><span class="crew-bar-fill ' + hColor + '" data-crew-field="heartBar" style="width:' + hPct + '%"></span></div>'
+                +   '</div>'
+                + '</article>';
+        }).join('');
+
+        // Resumo: Estáveis · Em atenção · Críticos
+        let stable = 0, watch = 0, critical = 0;
+        members.forEach(m => {
+            const lvl = m.status.level;
+            if (lvl === 'stable') stable++;
+            else if (lvl === 'critical') critical++;
+            else watch++;
+        });
+        if (crewCountStable) crewCountStable.textContent = stable;
+        if (crewCountWatch) crewCountWatch.textContent = watch;
+        if (crewCountCritical) crewCountCritical.textContent = critical;
+
+        // Snapshot vivo: guarda valores-base e refs para o tick lento
+        liveCrewState = members.map(m => {
+            const card = crewGridEl.querySelector('[data-crew-id="' + m.id + '"]');
+            if (!card) return null;
+            return {
+                id: m.id,
+                baseStress: m.vitals.stressPct,
+                baseHeart: m.vitals.heartBpm,
+                baseSleep: m.vitals.sleepScore,
+                sleepHours: m.vitals.sleepHours,
+                stress: m.vitals.stressPct,
+                heart: m.vitals.heartBpm,
+                sleep: m.vitals.sleepScore,
+                refs: {
+                    stressLabel: card.querySelector('[data-crew-field="stressLabel"]'),
+                    stressBar:   card.querySelector('[data-crew-field="stressBar"]'),
+                    sleepLabel:  card.querySelector('[data-crew-field="sleepLabel"]'),
+                    sleepBar:    card.querySelector('[data-crew-field="sleepBar"]'),
+                    heartLabel:  card.querySelector('[data-crew-field="heartLabel"]'),
+                    heartBar:    card.querySelector('[data-crew-field="heartBar"]')
+                }
+            };
+        }).filter(Boolean);
+    }
+
+    function loadCrew() {
+        if (!crewGridEl) return Promise.resolve();
+        return loadJSON('crew').then(data => {
+            const members = data.members || [];
+            if (!members.length) throw new Error('Sem tripulantes na resposta');
+            renderCrew(members);
+        }).catch(err => {
+            console.error('Falha ao carregar tripulação:', err);
+            crewGridEl.setAttribute('data-api-state', 'error');
+            crewGridEl.innerHTML = '<p class="api-error">⚠ Não foi possível carregar a tripulação da API.' + API_ERROR_HINT + '</p>';
+        });
+    }
+    loadCrew();
+
+    // ===== Tick lento (5s) — Estado Circadiano + Ambiente + Tripulação =====
+    // Cada métrica é uma série com valor atual, alvo (valor inicial) e amplitude do ruído.
+    // O passo usa nextLiveValue (random walk com leve gravidade ao alvo) — já definido para os gráficos.
+
+    const SLOW_TICK_MS = 5000;
+
+    // --- Estado Circadiano (sleep em horas, demais em %) ---
+    const circState = {
+        sleep:   { v: 7 + 2 / 60, target: 7 + 2 / 60, amp: 0.06, min: 6.0, max: 9.0 },
+        rec:     { v: 76, target: 76, amp: 1.8, min: 60, max: 100 },
+        light:   { v: 68, target: 68, amp: 2.2, min: 50, max: 92 },
+        align:   { v: 84, target: 84, amp: 1.3, min: 60, max: 96 },
+        fatigue: { v: 31, target: 31, amp: 2.0, min: 15, max: 60 }
+    };
+    const circIds = {
+        sleep:   ['circSleepValue',   'circSleepBar'],
+        rec:     ['circRecValue',     'circRecBar'],
+        light:   ['circLightValue',   'circLightBar'],
+        align:   ['circAlignValue',   'circAlignBar'],
+        fatigue: ['circFatigueValue', 'circFatigueBar']
+    };
+
+    function tickCircadian() {
+        Object.keys(circState).forEach(k => {
+            const s = circState[k];
+            s.v = nextLiveValue(s.v, s.target, s.amp, s.min, s.max);
+        });
+        // Sono médio: texto "HhMM" + bar mapeada de 5..9h → 0..100%
+        const sH = Math.floor(circState.sleep.v);
+        const sM = Math.floor((circState.sleep.v - sH) * 60);
+        const sleepText = sH + 'h' + (sM < 10 ? '0' : '') + sM;
+        const sleepBarPct = Math.max(0, Math.min(100, ((circState.sleep.v - 5) / 4) * 100));
+        const sleepValueEl = document.getElementById(circIds.sleep[0]);
+        const sleepBarEl = document.getElementById(circIds.sleep[1]);
+        if (sleepValueEl) sleepValueEl.textContent = sleepText;
+        if (sleepBarEl) sleepBarEl.style.width = sleepBarPct.toFixed(0) + '%';
+        // Demais métricas: rótulo "X%" + bar com mesma %
+        ['rec', 'light', 'align', 'fatigue'].forEach(k => {
+            const v = Math.round(circState[k].v);
+            const [vId, bId] = circIds[k];
+            const vEl = document.getElementById(vId);
+            const bEl = document.getElementById(bId);
+            if (vEl) vEl.textContent = v + '%';
+            if (bEl) bEl.style.width = v + '%';
+        });
+        // Badge "Alinhamento XX%"
+        const badge = document.getElementById('circBadge');
+        if (badge) badge.textContent = 'Alinhamento ' + Math.round(circState.align.v) + '%';
+    }
+
+    // --- Ambiente (cada um com formato/precisão própria) ---
+    const envState = {
+        o2:       { v: 98.0,  target: 98.0,  amp: 0.18, min: 96,   max: 100, fmt: v => v.toFixed(0) + ' %' },
+        energy:   { v: 92.0,  target: 92.0,  amp: 0.45, min: 85,   max: 99,  fmt: v => v.toFixed(0) + ' %' },
+        temp:     { v: 22.1,  target: 22.1,  amp: 0.18, min: 20.5, max: 23.5, fmt: v => v.toFixed(1).replace('.', ',') + ' °C' },
+        pressure: { v: 101.0, target: 101.0, amp: 0.3,  min: 99,   max: 103, fmt: v => v.toFixed(0) + ' kPa' },
+        light:    { v: 65,    target: 65,    amp: 2.5,  min: 40,   max: 92,  fmt: v => v.toFixed(0) + ' %' },
+        noise:    { v: 35,    target: 35,    amp: 3.0,  min: 18,   max: 70,  fmt: v => v.toFixed(0) + ' %' }
+    };
+    const envIds = {
+        o2: 'envO2', energy: 'envEnergy', temp: 'envTemp',
+        pressure: 'envPressure', light: 'envLight', noise: 'envNoise'
+    };
+
+    function tickEnv() {
+        Object.keys(envState).forEach(k => {
+            const s = envState[k];
+            s.v = nextLiveValue(s.v, s.target, s.amp, s.min, s.max);
+            const el = document.getElementById(envIds[k]);
+            if (el) el.textContent = s.fmt(s.v);
+        });
+    }
+
+    // --- Tripulação: varia estresse, sono (score) e FC; mantém o texto de horas de sono ---
+    function tickCrewVitals() {
+        liveCrewState.forEach(m => {
+            m.stress = nextLiveValue(m.stress, m.baseStress, 1.8, 5, 100);
+            m.heart  = nextLiveValue(m.heart,  m.baseHeart,  1.8, 45, 130);
+            m.sleep  = nextLiveValue(m.sleep,  m.baseSleep,  0.6, 50, 100);
+
+            const sPct = Math.round(m.stress);
+            const hBpm = Math.round(m.heart);
+            const sleepScore = Math.round(m.sleep);
+
+            if (m.refs.stressLabel) m.refs.stressLabel.textContent = sPct + '%';
+            if (m.refs.stressBar) {
+                m.refs.stressBar.style.width = sPct + '%';
+                m.refs.stressBar.className = 'crew-bar-fill ' + stressBarColor(sPct);
+            }
+            if (m.refs.heartLabel) m.refs.heartLabel.textContent = hBpm + ' bpm';
+            if (m.refs.heartBar) {
+                m.refs.heartBar.style.width = heartBarPct(hBpm).toFixed(0) + '%';
+                m.refs.heartBar.className = 'crew-bar-fill ' + heartBarColor(hBpm);
+            }
+            if (m.refs.sleepLabel) m.refs.sleepLabel.textContent = m.sleepHours + ' · ' + sleepScore + '/100';
+            if (m.refs.sleepBar) m.refs.sleepBar.style.width = sleepScore + '%';
+        });
+    }
+
+    function tickSlowState() {
+        if (clockPaused || simRunning) return;
+        tickCircadian();
+        tickEnv();
+        tickCrewVitals();
+    }
+
+    let slowTickId = null;
+    function startSlowTick() {
+        if (slowTickId) return;
+        slowTickId = setInterval(tickSlowState, SLOW_TICK_MS);
+    }
+    startSlowTick();
+
     // ----- Gráficos SVG -----
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -681,33 +989,143 @@ document.addEventListener('DOMContentLoaded', function() {
         container.appendChild(svg);
     }
 
-    // Gráficos carregados da API (timeseries.json)
+    // ===== Gráficos vivos (carregam da API + tick 1Hz client-side) =====
+    const liveCharts = {
+        index: null, // { container, baseConfig, values, target, amp }
+        bio: null    // { container, baseConfig, seriesValues, seriesColors, targets, amps }
+    };
+
+    function currentHHMM() {
+        const now = new Date();
+        return pad(now.getHours()) + ':' + pad(now.getMinutes());
+    }
+
+    // Random walk com gravidade leve em direção a um valor-alvo (mantém a série "viva" sem explodir)
+    function nextLiveValue(current, target, amp, min, max) {
+        const noise = (Math.random() - 0.5) * amp;
+        const pull = (target - current) * 0.03;
+        return Math.max(min, Math.min(max, current + noise + pull));
+    }
+
+    function drawIndexChart() {
+        if (!liveCharts.index) return;
+        const s = liveCharts.index;
+        const last = s.values[s.values.length - 1];
+        renderLineChart(s.container, {
+            yMin: s.baseConfig.yMin,
+            yMax: s.baseConfig.yMax,
+            yTicks: s.baseConfig.yTicks,
+            xLabels: s.baseConfig.xLabels,
+            series: [{ values: s.values.slice(), color: 'blue', area: true }],
+            tooltip: {
+                index: s.values.length - 1,
+                time: currentHHMM(),
+                label: 'Índice coletivo',
+                value: last.toFixed(1)
+            }
+        });
+    }
+
+    function drawBioChart() {
+        if (!liveCharts.bio) return;
+        const s = liveCharts.bio;
+        renderLineChart(s.container, {
+            yMin: s.baseConfig.yMin,
+            yMax: s.baseConfig.yMax,
+            yTicks: s.baseConfig.yTicks,
+            xLabels: s.baseConfig.xLabels,
+            series: s.seriesValues.map((vals, i) => ({
+                values: vals.slice(), color: s.seriesColors[i], area: false
+            }))
+        });
+    }
+
+    function tickLiveCharts() {
+        // Pausa global: respeita o botão "Pausar" e a simulação em curso
+        if (clockPaused || simRunning) return;
+
+        if (liveCharts.index) {
+            const s = liveCharts.index;
+            const last = s.values[s.values.length - 1];
+            const next = nextLiveValue(last, s.target, s.amp, s.baseConfig.yMin, s.baseConfig.yMax);
+            s.values.shift();
+            s.values.push(next);
+            drawIndexChart();
+        }
+
+        if (liveCharts.bio) {
+            const s = liveCharts.bio;
+            s.seriesValues = s.seriesValues.map((vals, i) => {
+                const last = vals[vals.length - 1];
+                const next = nextLiveValue(last, s.targets[i], s.amps[i], s.baseConfig.yMin, s.baseConfig.yMax);
+                const out = vals.slice(1);
+                out.push(next);
+                return out;
+            });
+            drawBioChart();
+        }
+
+        // Sincroniza KPIs do topo com o último valor das séries
+        if (liveCharts.index) {
+            const last = liveCharts.index.values[liveCharts.index.values.length - 1];
+            if (kpiIndex) kpiIndex.textContent = Math.round(last);
+            if (kpiIndexStatus) {
+                kpiIndexStatus.textContent = last >= 70 ? 'Saudável' : (last >= 50 ? 'Atenção' : 'Crítico');
+            }
+        }
+        if (liveCharts.bio && liveCharts.bio.seriesValues.length >= 2) {
+            const heart = liveCharts.bio.seriesValues[0];
+            const stress = liveCharts.bio.seriesValues[1];
+            if (kpiHeart) kpiHeart.textContent = Math.round(heart[heart.length - 1]);
+            if (kpiStress) kpiStress.textContent = Math.round(stress[stress.length - 1]);
+        }
+    }
+
+    let liveTickId = null;
+    function startLiveTick() {
+        if (liveTickId) return;
+        liveTickId = setInterval(tickLiveCharts, 1000);
+    }
+
     function loadCharts() {
         const indexChart = document.querySelector('[data-chart="index"]');
         const bioChart = document.querySelector('[data-chart="bio"]');
         if (!indexChart && !bioChart) return Promise.resolve();
         return loadJSON('timeseries').then(data => {
             if (indexChart && data.index) {
-                renderLineChart(indexChart, {
-                    yMin: data.index.yMin,
-                    yMax: data.index.yMax,
-                    yTicks: data.index.yTicks,
-                    xLabels: data.index.xLabels,
-                    series: [{ values: data.index.values, color: 'blue', area: true }],
-                    tooltip: data.index.tooltip
-                });
+                liveCharts.index = {
+                    container: indexChart,
+                    baseConfig: {
+                        yMin: data.index.yMin,
+                        yMax: data.index.yMax,
+                        yTicks: data.index.yTicks,
+                        xLabels: data.index.xLabels.slice()
+                    },
+                    values: data.index.values.slice(),
+                    target: 82,
+                    amp: 1.4
+                };
+                drawIndexChart();
             }
             if (bioChart && data.bio) {
-                renderLineChart(bioChart, {
-                    yMin: data.bio.yMin,
-                    yMax: data.bio.yMax,
-                    yTicks: data.bio.yTicks,
-                    xLabels: data.bio.xLabels,
-                    series: (data.bio.series || []).map(s => ({
-                        values: s.values, color: s.color, area: false
-                    }))
-                });
+                const series = data.bio.series || [];
+                liveCharts.bio = {
+                    container: bioChart,
+                    baseConfig: {
+                        yMin: data.bio.yMin,
+                        yMax: data.bio.yMax,
+                        yTicks: data.bio.yTicks,
+                        xLabels: data.bio.xLabels.slice()
+                    },
+                    seriesValues: series.map(s => s.values.slice()),
+                    seriesColors: series.map(s => s.color),
+                    // Alvos: cardíaca tende a ~84 bpm, estresse tende a cair levemente para ~45%
+                    targets: series.map(s => s.color === 'blue' ? 84 : 45),
+                    amps:    series.map(s => 1.2)
+                };
+                drawBioChart();
             }
+            startLiveTick();
         }).catch(err => {
             console.error('Falha ao carregar séries temporais:', err);
             [indexChart, bioChart].forEach(el => {
