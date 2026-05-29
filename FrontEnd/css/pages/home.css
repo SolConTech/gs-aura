@@ -1,0 +1,10 @@
+/* ========== HOME ========== */
+@media (max-width: 900px) {
+    .science-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .science-card-wide {
+        grid-column: auto;
+    }
+}
