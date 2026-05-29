@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(git ls-files *)",
-      "Bash(xargs wc -l)"
+      "Bash(xargs wc -l)",
+      "Bash(node -c \"c:\\\\AURA - Global Solution\\\\gs-aura\\\\FrontEnd\\\\js\\\\script.js\")",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/assets/data/simulator-events.json','utf8'\\)\\); JSON.parse\\(require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/assets/data/alerts.json','utf8'\\)\\); JSON.parse\\(require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/assets/data/suggestions.json','utf8'\\)\\); JSON.parse\\(require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/assets/data/timeseries.json','utf8'\\)\\); console.log\\('OK: 4 JSONs v\\\\341lidos'\\)\")",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/dashboard.html','utf8'\\); const open=\\(s.match\\(/<details/g\\)||[]\\).length; const close=\\(s.match\\(/<\\\\/details>/g\\)||[]\\).length; const sumOpen=\\(s.match\\(/<summary/g\\)||[]\\).length; const sumClose=\\(s.match\\(/<\\\\/summary>/g\\)||[]\\).length; console.log\\('details:', open, '/', close, '| summary:', sumOpen, '/', sumClose, '| X marks:', \\(s.match\\(/✕/g\\)||[]\\).length\\);\")"
     ]
   }
 }
