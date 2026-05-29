@@ -1,181 +1,3 @@
-/*
-    AURA - Arquivo JavaScript Principal
-    Fase 2: Funcionalidades de Interatividade
-*/
-
-// ========== MENU HAMBÚRGUER ==========
-document.addEventListener('DOMContentLoaded', function() {
-    const menuToggle = document.getElementById('menuToggle');
-    const nav = document.getElementById('nav');
-
-    // Verificar se os elementos existem
-    if (menuToggle && nav) {
-        // Toggle do menu ao clicar no botão hambúrguer
-        menuToggle.addEventListener('click', function() {
-            menuToggle.classList.toggle('active');
-            nav.classList.toggle('active');
-        });
-
-        // Fechar menu ao clicar em um link de navegação
-        const navLinks = nav.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                menuToggle.classList.remove('active');
-                nav.classList.remove('active');
-            });
-        });
-
-        // Fechar menu ao clicar fora dele (desktop)
-        document.addEventListener('click', function(event) {
-            const isClickInsideNav = nav.contains(event.target);
-            const isClickOnToggle = menuToggle.contains(event.target);
-
-            if (!isClickInsideNav && !isClickOnToggle && nav.classList.contains('active')) {
-                menuToggle.classList.remove('active');
-                nav.classList.remove('active');
-            }
-        });
-    }
-});
-
-// ========== METEOROS DO BACKGROUND ==========
-document.addEventListener('DOMContentLoaded', function() {
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
-
-    const layer = document.createElement('div');
-    layer.className = 'meteor-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(layer);
-
-    const random = (min, max) => Math.random() * (max - min) + min;
-    const maxActiveMeteors = window.innerWidth < 768 ? 2 : 4;
-
-    function spawnMeteor() {
-        if (document.hidden || layer.children.length >= maxActiveMeteors) return;
-
-        const meteor = document.createElement('span');
-        meteor.className = 'meteor';
-        meteor.style.setProperty('--meteor-left', random(54, 118).toFixed(2) + 'vw');
-        meteor.style.setProperty('--meteor-top', random(-8, 68).toFixed(2) + 'vh');
-        meteor.style.setProperty('--meteor-length', random(72, 190).toFixed(0) + 'px');
-        meteor.style.setProperty('--meteor-angle', random(132, 154).toFixed(2) + 'deg');
-        meteor.style.setProperty('--meteor-x', '-' + random(42, 98).toFixed(2) + 'vw');
-        meteor.style.setProperty('--meteor-y', random(24, 76).toFixed(2) + 'vh');
-        meteor.style.setProperty('--meteor-duration', random(900, 2200).toFixed(0) + 'ms');
-        meteor.style.setProperty('--meteor-opacity', random(0.28, 0.76).toFixed(2));
-
-        layer.appendChild(meteor);
-        meteor.addEventListener('animationend', function() {
-            meteor.remove();
-        }, { once: true });
-    }
-
-    function scheduleMeteor() {
-        const delay = random(900, 5200);
-        window.setTimeout(function() {
-            spawnMeteor();
-            scheduleMeteor();
-        }, delay);
-    }
-
-    window.setTimeout(spawnMeteor, random(300, 1600));
-    window.setTimeout(spawnMeteor, random(1800, 4200));
-    scheduleMeteor();
-});
-
-// ========== SMOOTH SCROLL PARA LINKS INTERNOS ==========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// ========== VALIDAÇÃO DO FORMULÁRIO DE CONTATO ==========
-document.addEventListener('DOMContentLoaded', function() {
-    const contactForm = document.getElementById('contactForm');
-
-    if (!contactForm) {
-        return;
-    }
-
-    const fields = {
-        name: document.getElementById('name'),
-        email: document.getElementById('email'),
-        subject: document.getElementById('subject'),
-        message: document.getElementById('message')
-    };
-
-    const errors = {
-        name: document.getElementById('nameError'),
-        email: document.getElementById('emailError'),
-        subject: document.getElementById('subjectError'),
-        message: document.getElementById('messageError')
-    };
-
-    const feedback = document.getElementById('formFeedback');
-
-    function setError(fieldName, message) {
-        fields[fieldName].classList.add('input-error');
-        errors[fieldName].textContent = message;
-    }
-
-    function clearError(fieldName) {
-        fields[fieldName].classList.remove('input-error');
-        errors[fieldName].textContent = '';
-    }
-
-    function isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    contactForm.addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        let isValid = true;
-        Object.keys(fields).forEach(clearError);
-        feedback.textContent = '';
-        feedback.className = 'form-feedback';
-
-        if (fields.name.value.trim().length < 3) {
-            setError('name', 'Informe um nome com pelo menos 3 caracteres.');
-            isValid = false;
-        }
-
-        if (!isValidEmail(fields.email.value.trim())) {
-            setError('email', 'Informe um e-mail válido.');
-            isValid = false;
-        }
-
-        if (fields.subject.value === '') {
-            setError('subject', 'Selecione um assunto.');
-            isValid = false;
-        }
-
-        if (fields.message.value.trim().length < 10) {
-            setError('message', 'Escreva uma mensagem com pelo menos 10 caracteres.');
-            isValid = false;
-        }
-
-        if (!isValid) {
-            feedback.textContent = 'Revise os campos destacados antes de enviar.';
-            feedback.classList.add('form-feedback-error');
-            return;
-        }
-
-        contactForm.reset();
-        feedback.textContent = 'Mensagem validada com sucesso. Obrigado pelo contato!';
-        feedback.classList.add('form-feedback-success');
-    });
-});
-
 // ========== DASHBOARD ==========
 document.addEventListener('DOMContentLoaded', function() {
     const dashboard = document.querySelector('.dashboard');
@@ -263,21 +85,20 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ----- API local (assets/data/*.json) -----
-    const API_BASE = 'assets/data/';
-
-    function loadJSON(name) {
-        return fetch(API_BASE + name + '.json', { cache: 'no-cache' })
+    const auraApi = window.AuraAPI || {};
+    const loadJSON = auraApi.loadJSON || function(name) {
+        return fetch('assets/data/' + name + '.json', { cache: 'no-cache' })
             .then(res => {
                 if (!res.ok) throw new Error('HTTP ' + res.status + ' em ' + name);
                 return res.json();
             });
-    }
+    };
 
-    function escapeHtml(str) {
+    const escapeHtml = auraApi.escapeHtml || function(str) {
         return String(str).replace(/[&<>"']/g, c => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[c]));
-    }
+    };
 
     const API_ERROR_HINT = ' <small>(rode o site via Live Server — fetch em <code>file://</code> é bloqueado pelo navegador).</small>';
 
@@ -479,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (meterHeartLabel) meterHeartLabel.textContent = heartTarget + ' bpm';
             if (kpiStress) kpiStress.textContent = stressTarget;
             if (kpiHeart) kpiHeart.textContent = heartTarget;
-        }, 700));
+        }, 2500));
 
         // Etapa 2 — resposta
         simTimers.push(setTimeout(() => {
@@ -494,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (kpiIndexStatus) {
                 kpiIndexStatus.textContent = indexTarget >= 70 ? 'Saudável' : (indexTarget >= 50 ? 'Atenção' : 'Crítico');
             }
-        }, 1800));
+        }, 6000));
 
         // Etapa 3 — estabilização
         simTimers.push(setTimeout(() => {
@@ -516,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (responseStateLabel) responseStateLabel.textContent = 'Concluído';
             if (responseHint) responseHint.textContent = 'Cenário finalizado. Ajuste o cenário ou a intensidade e rode novamente.';
             simRunning = false;
-        }, 3200));
+        }, 10000));
     }
 
     if (simStartBtn) {
@@ -650,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return ''
                 + '<article class="crew-card" data-crew-id="' + cid + '">'
                 +   '<header class="crew-card-head">'
-                +     '<img src="assets/' + escapeHtml(m.avatar) + '" alt="' + escapeHtml(m.name) + '" class="crew-avatar">'
+                +     '<img src="assets/media/avatars/' + escapeHtml(m.avatar) + '" alt="' + escapeHtml(m.name) + '" class="crew-avatar">'
                 +     '<div class="crew-id">'
                 +       '<span class="crew-code">' + escapeHtml(m.id) + '</span>'
                 +       '<h4>' + escapeHtml(m.name) + '</h4>'

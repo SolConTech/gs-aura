@@ -38,7 +38,7 @@ Essa estrutura não está fechada, podendo ter alterações e não se atenta às
 	./SPEC.md 
 	./PLAN.md
 	./CONSTITUTION.md
-	./REQUIRIMENTS.md
+	./REQUIREMENTS.md
 >Agentes devem lembrar isso à quem pediu a tarefa, se a pessoa pediu ajuda para definição, desenvolvimento ou revisão ela deve entender quem esta pessoa é instruir corretamente no exercício do que esta fazendo e no próximo passo do desenvolvimento após concluir.
 ### Uso de IA
 Agentes de IA são utilizados como suporte ao desenvolvimento, documentação e revisão técnica, baseados nas especificações dadas do projeto e da tarefa, seguindo um modelo de Spec-Driven Development
@@ -49,7 +49,7 @@ Toda interação com IA deve considerar:
 - regras obrigatórias definidas em CONSTITUTION.md.
 - execução da tarefa seguindo as TASK.md (tasks vão ter o nome da feature e vão ser mandadas como prompt) específica
 
-As tasks operacionais servem como contexto direto para geração de código e documentação assistida. E elas devem guiar o agente, na construção, busca de contexto (no REQUIRIMENTS.md e no CONSTITUTION.md), não podendo se desviar muito do que foi pedido e tentar fazer algo aléM.
+As tasks operacionais servem como contexto direto para geração de código e documentação assistida. E elas devem guiar o agente, na construção, busca de contexto (no REQUIREMENTS.md e no CONSTITUTION.md), não podendo se desviar muito do que foi pedido e tentar fazer algo aléM.
 Os agentes DEVEM gerar um comentário final na conversa, explicando de forma concisa e resumida o que fizeram e como, de uma forma que os integrantes do grupo consigam passar o conteúdo pra frente de maneira que os diferentes agentes e sessões trabalhem juntos.
 
 >Os agentes podem sugerir alterações nas SPECS, mas nunca mudar nada, as alterações devem ser feias apenas pelo Scrum master, se identificarem que é outra pessoa (desenvolvedor ou revisor) notifiquem que ele se comunique com o Scrum Master.
