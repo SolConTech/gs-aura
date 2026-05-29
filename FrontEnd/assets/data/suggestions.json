@@ -6,22 +6,22 @@
             "id": "pausa-coletiva",
             "icon": "pause",
             "accent": "blue",
-            "title": "Sugerir pausa coletiva",
-            "description": "A equipe está há 3h sem pausa."
+            "title": "Sugerir pausa programada",
+            "description": "A equipe apresenta sinais de carga mental acumulada."
         },
         {
             "id": "reduzir-estimulos",
             "icon": "wave",
             "accent": "violet",
-            "title": "Reduzir estímulos visuais",
-            "description": "Ambiente com excesso de estímulos."
+            "title": "Ajustar luz circadiana",
+            "description": "Exposição à luz fora da janela ideal."
         },
         {
             "id": "protocolo-conexao",
             "icon": "link",
             "accent": "blue",
             "title": "Iniciar protocolo de conexão",
-            "description": "Fortalecer vínculos da equipe."
+            "description": "Fortalecer vínculos e reduzir risco de isolamento."
         }
     ]
 }

@@ -6,24 +6,24 @@
             "id": "alert-001",
             "severity": "warning",
             "icon": "wave",
-            "title": "Sinais de tensão",
-            "message": "Detectado aumento de tensão entre 2 membros da equipe.",
+            "title": "Tensão emocional",
+            "message": "Sinais biométricos indicam aumento de tensão em 2 membros da equipe.",
             "time": "07:35"
         },
         {
             "id": "alert-002",
             "severity": "warning",
             "icon": "bolt",
-            "title": "Fadiga cognitiva",
-            "message": "Nível elevado de carga mental em 1 membro da equipe.",
+            "title": "Fadiga circadiana",
+            "message": "Sono e exposição à luz sugerem desalinhamento circadiano em 1 membro.",
             "time": "07:28"
         },
         {
             "id": "alert-003",
             "severity": "critical",
             "icon": "alert",
-            "title": "Isolamento",
-            "message": "Membro da equipe apresenta sinais de isolamento prolongado.",
+            "title": "Isolamento social",
+            "message": "Padrões comportamentais indicam redução de interação e risco de isolamento.",
             "time": "07:15"
         }
     ]
