@@ -1,103 +1,111 @@
-<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<svg width="1280" height="300" viewBox="0 0 1280 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">AURA - Sentir o invisível antes que vire crise</title>
-  <desc id="desc">Banner animado com atmosfera espacial, grade de monitoramento e sinais biométricos.</desc>
+  <desc id="desc">Banner animado do projeto AURA com atmosfera espacial, marca luminosa e telemetria emocional.</desc>
+
   <defs>
-    <radialGradient id="glow" cx="50%" cy="45%" r="70%">
-      <stop offset="0%" stop-color="#183B72"/>
-      <stop offset="45%" stop-color="#101426"/>
-      <stop offset="100%" stop-color="#050713"/>
+    <radialGradient id="spaceGlow" cx="42%" cy="46%" r="82%">
+      <stop offset="0%" stop-color="#17315E"/>
+      <stop offset="42%" stop-color="#0B1225"/>
+      <stop offset="100%" stop-color="#050813"/>
     </radialGradient>
-    <linearGradient id="auraLine" x1="0" y1="0" x2="1" y2="0">
+
+    <linearGradient id="horizon" x1="120" y1="298" x2="1160" y2="88" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#4DE6FF" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#4DE6FF"/>
-      <stop offset="70%" stop-color="#FF5C7C"/>
-      <stop offset="100%" stop-color="#4DE6FF" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#4DE6FF" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#FF5C7C" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FF5C7C" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+
+    <linearGradient id="panelGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.025"/>
     </linearGradient>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M44 0H0V44" stroke="#6ECFF6" stroke-opacity="0.08" stroke-width="1"/>
+
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#7DDFF2" stroke-opacity="0.055" stroke-width="1"/>
     </pattern>
+
+    <clipPath id="clip">
+      <rect width="1280" height="300" rx="28"/>
+    </clipPath>
   </defs>
 
-  <rect width="1280" height="360" rx="28" fill="url(#glow)"/>
-  <rect width="1280" height="360" rx="28" fill="url(#grid)"/>
+  <g clip-path="url(#clip)">
+    <rect width="1280" height="300" rx="28" fill="url(#spaceGlow)"/>
+    <rect width="1280" height="300" rx="28" fill="url(#grid)"/>
 
-  <g opacity="0.72">
-    <circle cx="118" cy="72" r="1.7" fill="#EAF8FF">
-      <animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="246" cy="42" r="1.2" fill="#9FEFFF">
-      <animate attributeName="opacity" values="1;0.2;1" dur="4.6s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="392" cy="92" r="1.5" fill="#FFFFFF">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="1064" cy="78" r="1.4" fill="#FFFFFF">
-      <animate attributeName="opacity" values="1;0.22;1" dur="3.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="1134" cy="228" r="1.6" fill="#9FEFFF">
-      <animate attributeName="opacity" values="0.2;1;0.2" dur="4.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="924" cy="302" r="1.2" fill="#FFFFFF">
-      <animate attributeName="opacity" values="0.9;0.25;0.9" dur="3.4s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <g filter="url(#softGlow)" opacity="0.75">
-    <path d="M-120 290C120 218 280 250 456 190C660 121 785 88 1018 128C1156 151 1236 123 1400 72" stroke="url(#auraLine)" stroke-width="2.5" stroke-linecap="round">
-      <animate attributeName="stroke-dasharray" values="0 1500;320 1180;0 1500" dur="8s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-dashoffset" values="0;-700;-1400" dur="8s" repeatCount="indefinite"/>
+    <path d="M-80 258C126 202 246 238 423 177C646 100 784 92 963 126C1114 154 1216 110 1370 68" stroke="url(#horizon)" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)">
+      <animate attributeName="stroke-dasharray" values="1 1600;360 1240;1 1600" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-dashoffset" values="0;-760;-1520" dur="9s" repeatCount="indefinite"/>
     </path>
-  </g>
 
-  <g opacity="0.62">
-    <path d="M1120 44L1016 340" stroke="#4DE6FF" stroke-opacity="0.08"/>
-    <path d="M1188 44L1084 340" stroke="#4DE6FF" stroke-opacity="0.08"/>
-    <path d="M1256 44L1152 340" stroke="#4DE6FF" stroke-opacity="0.08"/>
-  </g>
+    <g opacity="0.68">
+      <circle cx="96" cy="54" r="1.4" fill="#EAF8FF">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="276" cy="42" r="1.1" fill="#9FEFFF">
+        <animate attributeName="opacity" values="1;0.24;1" dur="5.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="574" cy="62" r="1.3" fill="#FFFFFF">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="4.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="854" cy="246" r="1.2" fill="#FFFFFF">
+        <animate attributeName="opacity" values="1;0.2;1" dur="4.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1122" cy="66" r="1.5" fill="#DDF8FF">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="3.9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
 
-  <g transform="translate(82 72)">
-    <rect x="0" y="0" width="242" height="216" rx="22" fill="url(#glass)" stroke="#7DDFF2" stroke-opacity="0.22"/>
-    <circle cx="121" cy="91" r="55" fill="#07111F" stroke="#7DDFF2" stroke-opacity="0.28"/>
-    <circle cx="121" cy="91" r="31" fill="#0D2440" stroke="#4DE6FF"/>
-    <circle cx="121" cy="91" r="10" fill="#EAF8FF"/>
-    <path d="M121 28V54M121 128V154M58 91H84M158 91H184" stroke="#4DE6FF" stroke-width="4" stroke-linecap="round">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="121" cy="91" r="72" stroke="#FF5C7C" stroke-opacity="0.35" stroke-width="2">
-      <animate attributeName="r" values="58;76;58" dur="3.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.62;0.1;0.62" dur="3.6s" repeatCount="indefinite"/>
-    </circle>
-    <text x="121" y="184" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="8">AURA</text>
-  </g>
+    <g transform="translate(78 54)">
+      <circle cx="96" cy="96" r="86" fill="#07111F" fill-opacity="0.5" stroke="#7DDFF2" stroke-opacity="0.16"/>
+      <circle cx="96" cy="96" r="58" fill="#08182D" stroke="#7DDFF2" stroke-opacity="0.36"/>
+      <circle cx="96" cy="96" r="30" fill="#0E2948" stroke="#4DE6FF"/>
+      <circle cx="96" cy="96" r="9" fill="#F1FBFF"/>
+      <circle cx="96" cy="96" r="68" stroke="#FF5C7C" stroke-opacity="0.28" stroke-width="2">
+        <animate attributeName="r" values="58;73;58" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.72;0.18;0.72" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M96 36V62M96 130V156M36 96H62M130 96H156" stroke="#4DE6FF" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="opacity" values="0.38;1;0.38" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <text x="96" y="196" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="9">AURA</text>
+    </g>
 
-  <g transform="translate(382 88)">
-    <text fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="1">Sentir o invisível</text>
-    <text y="64" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="1">antes que vire crise.</text>
-    <text y="116" fill="#9FEFFF" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4">MONITORAMENTO EMOCIONAL ESPACIAL</text>
-    <text y="158" fill="#E6ECF8" fill-opacity="0.82" font-family="Segoe UI, Arial, sans-serif" font-size="20">Sistema preventivo para tripulações em ambientes isolados,</text>
-    <text y="188" fill="#E6ECF8" fill-opacity="0.82" font-family="Segoe UI, Arial, sans-serif" font-size="20">confinados e extremos.</text>
-  </g>
+    <g transform="translate(286 62)">
+      <text fill="#7DDFF2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="6">GLOBAL SOLUTION 2026/1</text>
+      <text y="58" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="850" letter-spacing="0">Sentir o invisível</text>
+      <text y="112" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="850" letter-spacing="0">antes que vire crise.</text>
+      <text y="158" fill="#DCE8F7" fill-opacity="0.86" font-family="Segoe UI, Arial, sans-serif" font-size="19">Monitoramento emocional contínuo para tripulações em</text>
+      <text y="188" fill="#DCE8F7" fill-opacity="0.86" font-family="Segoe UI, Arial, sans-serif" font-size="19">ambientes espaciais isolados, confinados e extremos.</text>
+    </g>
 
-  <g transform="translate(918 188)">
-    <rect x="0" y="0" width="248" height="96" rx="16" fill="#07111F" fill-opacity="0.72" stroke="#7DDFF2" stroke-opacity="0.22"/>
-    <text x="24" y="34" fill="#9FEFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3">INDICE COLETIVO</text>
-    <text x="24" y="74" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">85%</text>
-    <path d="M102 66H220" stroke="#213047" stroke-width="8" stroke-linecap="round"/>
-    <path d="M102 66H190" stroke="#4DE6FF" stroke-width="8" stroke-linecap="round">
-      <animate attributeName="d" values="M102 66H166;M102 66H205;M102 66H190;M102 66H166" dur="4s" repeatCount="indefinite"/>
-    </path>
-  </g>
+    <g transform="translate(930 68)">
+      <rect width="270" height="164" rx="20" fill="url(#panelGlass)" stroke="#7DDFF2" stroke-opacity="0.22"/>
+      <rect x="1" y="1" width="268" height="162" rx="19" stroke="#FFFFFF" stroke-opacity="0.05"/>
+      <text x="24" y="38" fill="#7DDFF2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="4">TELEMETRIA</text>
+      <text x="24" y="76" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="850">85%</text>
+      <text x="99" y="74" fill="#DCE8F7" fill-opacity="0.75" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">COESÃO</text>
+      <path d="M24 102H226" stroke="#263654" stroke-width="8" stroke-linecap="round"/>
+      <path d="M24 102H188" stroke="#4DE6FF" stroke-width="8" stroke-linecap="round">
+        <animate attributeName="d" values="M24 102H166;M24 102H204;M24 102H188;M24 102H166" dur="4.5s" repeatCount="indefinite"/>
+      </path>
+      <g font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">
+        <text x="24" y="136" fill="#2EE59D">ESTÁVEL</text>
+        <text x="112" y="136" fill="#FFCF5A">FADIGA 24%</text>
+        <text x="205" y="136" fill="#FF5C7C">RISCO 12%</text>
+      </g>
+    </g>
 
-  <rect x="24" y="24" width="1232" height="312" rx="24" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <path d="M1048 36L986 264M1118 36L1056 264M1188 36L1126 264" stroke="#7DDFF2" stroke-opacity="0.07"/>
+    <rect x="18" y="18" width="1244" height="264" rx="26" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  </g>
 </svg>

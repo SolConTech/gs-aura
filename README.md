@@ -5,10 +5,6 @@
 </p>
 
 <p align="center">
-  <strong>Sentir o invisível antes que vire crise.</strong>
-</p>
-
-<p align="center">
   <a href="#visao-geral">Visão geral</a> |
   <a href="#experiencia-web">Experiência web</a> |
   <a href="#dashboard">Dashboard</a> |
