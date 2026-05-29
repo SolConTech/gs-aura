@@ -49,15 +49,37 @@ Em [docs/specs/](docs/specs/) estão os documentos que guiam o projeto e os agen
 
 Não há build — é HTML estático.
 
-1. Abra [FrontEnd/index.html](FrontEnd/index.html) direto no navegador, **ou**
-2. Sirva a pasta localmente (recomendado para evitar problemas com paths relativos):
+> ⚠ **Importante:** o dashboard consome endpoints JSON locais via `fetch()` (`assets/data/*.json`), e o navegador bloqueia `fetch()` em `file://`. Por isso, para o **Dashboard** funcionar é obrigatório servir a pasta por HTTP — abrir o arquivo direto faz a tela mostrar os cards de "API não disponível". As outras páginas funcionam abrindo o `.html` direto.
+
+**Opções para servir:**
 
 ```bash
-# Python 3
+# Opção 1 — Python 3 (sem instalação extra)
 cd FrontEnd
 python -m http.server 8000
-# acesse http://localhost:8000
+# acesse http://localhost:8000/dashboard.html
 ```
+
+```bash
+# Opção 2 — Node (npx, sem instalar global)
+cd FrontEnd
+npx serve -p 8000
+```
+
+Ou, no VS Code, instale a extensão **Live Server** e clique em "Go Live" com qualquer `.html` aberto.
+
+### Endpoints locais consumidos pelo Dashboard
+
+Os dados são servidos como JSON estático em `FrontEnd/assets/data/`:
+
+| Endpoint                         | Conteúdo                                                  |
+|----------------------------------|-----------------------------------------------------------|
+| `assets/data/simulator-events.json` | Cenários do simulador de tensão (título, biometria base, sinais, camadas de resposta) |
+| `assets/data/alerts.json`        | Alertas exibidos no painel lateral                        |
+| `assets/data/suggestions.json`   | Sugestões da IA Adaptativa                                |
+| `assets/data/timeseries.json`    | Séries temporais (Índice coletivo + sinais biométricos)   |
+
+Para alterar o comportamento do simulador (novos cenários, alertas, sugestões), edite os JSON — o front recarrega tudo a cada acesso.
 
 ### CLI Python (módulo de Computational Thinking)
 

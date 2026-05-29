@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard AURA - Monitoramento de tripulação">
+    <meta name="description" content="Dashboard AURA - Painel coletivo e simulador de tensão da tripulação">
     <title>Dashboard - AURA</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=dashboard-icon-fix">
 </head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="header-container">
-            <div class="logo">
+            <a class="logo logo-link" href="index.html" aria-label="Início AURA">
+                <img src="assets/aura-icon.svg" alt="" class="logo-icon" aria-hidden="true">
                 <h1>AURA</h1>
-            </div>
+            </a>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
                 <span></span>
                 <span></span>
@@ -25,140 +26,501 @@
     <!-- Navigation -->
     <nav class="nav" id="nav">
         <ul class="nav-list">
-            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="index.html" class="nav-link">Início</a></li>
+            <li><a href="dashboard.html" class="nav-link nav-link-active">Dashboard</a></li>
+            <li><a href="missao.html" class="nav-link">Missão</a></li>
+            <li><a href="relatorios.html" class="nav-link">Relatórios</a></li>
             <li><a href="sobre.html" class="nav-link">Sobre</a></li>
-            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="integrantes.html" class="nav-link">Integrantes</a></li>
-            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="contato.html" class="nav-link">Contato</a></li>
         </ul>
     </nav>
 
     <!-- Main Content -->
     <main class="main">
-        <section class="page-header">
-            <h2>Dashboard de Monitoramento</h2>
-        </section>
-        <section class="content">
-            <div class="dashboard-summary" aria-label="Resumo operacional da missão">
-                <article class="metric-card metric-card-stable">
-                    <span class="metric-label">Tripulação estável</span>
-                    <strong class="metric-value">60%</strong>
-                    <span class="metric-detail">3 de 5 membros</span>
-                </article>
-                <article class="metric-card metric-card-alert">
-                    <span class="metric-label">Em alerta</span>
-                    <strong class="metric-value">20%</strong>
-                    <span class="metric-detail">1 tripulante</span>
-                </article>
-                <article class="metric-card metric-card-critical">
-                    <span class="metric-label">Estado crítico</span>
-                    <strong class="metric-value">20%</strong>
-                    <span class="metric-detail">1 intervenção</span>
-                </article>
-                <article class="metric-card">
-                    <span class="metric-label">Leituras coletadas</span>
-                    <strong class="metric-value">128</strong>
-                    <span class="metric-detail">últimas 24 horas</span>
-                </article>
-            </div>
+        <div class="dashboard">
 
-            <div class="dashboard-layout">
-                <section class="monitor-panel" aria-labelledby="status-title">
-                    <div class="panel-header">
-                        <h3 id="status-title">Status da Tripulação</h3>
-                        <span class="badge badge-info">Missão Artemis Habitat</span>
+            <!-- Saudação + Relógio -->
+            <section class="dash-greeting" aria-label="Saudação da tripulação">
+                <div class="dash-greeting-text">
+                    <h2 id="greetingTitle">Bom dia, Comandante.</h2>
+                    <p>Aqui está o estado da estação e da sua tripulação.</p>
+                </div>
+                <div class="dash-clock" aria-live="polite">
+                    <span class="dash-clock-date" id="clockDate">— DE —. DE ——</span>
+                    <strong class="dash-clock-time" id="clockTime">--:--</strong>
+                    <span class="dash-clock-utc" id="clockUtc">UTC --:--</span>
+                </div>
+            </section>
+
+            <!-- Barra do painel coletivo -->
+            <section class="dash-panel-bar" aria-label="Status do painel coletivo">
+                <div class="dash-panel-bar-left">
+                    <span class="dash-panel-title">Painel Coletivo · Habitat Lunar 02</span>
+                </div>
+                <div class="dash-panel-bar-right">
+                    <span class="dash-live" id="liveIndicator">
+                        <span class="dash-live-dot"></span>
+                        AO VIVO · <span id="liveClock">--:--:--</span>
+                    </span>
+                    <button class="btn-ghost" id="livePauseBtn" type="button">Pausar</button>
+                </div>
+            </section>
+
+            <!-- KPIs principais -->
+            <section class="kpi-grid" aria-label="Indicadores coletivos">
+                <article class="kpi-card">
+                    <span class="kpi-label">Índice Coletivo</span>
+                    <strong class="kpi-value" id="kpiIndex">80</strong>
+                    <span class="kpi-status">
+                        <span class="kpi-dot kpi-dot-stable"></span>
+                        <span id="kpiIndexStatus">Saudável</span>
+                    </span>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Cardíaca Média</span>
+                    <strong class="kpi-value"><span id="kpiHeart">78</span> <small>bpm</small></strong>
+                    <span class="kpi-status kpi-status-muted">Tripulação (6)</span>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Estresse Médio</span>
+                    <strong class="kpi-value"><span id="kpiStress">51</span> <small>%</small></strong>
+                    <span class="kpi-status kpi-status-muted">Limiar de alerta: 60%</span>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Sono Médio</span>
+                    <strong class="kpi-value"><span id="kpiSleep">80</span> <small>/100</small></strong>
+                    <span class="kpi-status kpi-status-muted">Janela de 24h</span>
+                </article>
+            </section>
+
+            <!-- Simulador + Sidebar de alertas/sugestões -->
+            <section class="dash-main">
+
+                <!-- Simulador de Tensão -->
+                <section class="sim-panel" aria-labelledby="simTitle">
+                    <header class="sim-header">
+                        <span class="sim-eyebrow">Simulador de Tensão</span>
+                        <span class="sim-state sim-state-idle" id="simStateBadge">
+                            <span class="sim-state-dot"></span>
+                            Aguardando simulação
+                        </span>
+                    </header>
+                    <h3 id="simTitle" class="sim-title">Como o AURA responderia a um momento crítico</h3>
+
+                    <!-- Banner sistema AURA -->
+                    <div class="sim-banner">
+                        <div class="sim-banner-side">
+                            <span class="sim-banner-eyebrow">Sistema AURA</span>
+                            <strong id="simBannerTitle">Pronto para simular um evento de tensão</strong>
+                        </div>
+                        <p class="sim-banner-text" id="simBannerText">
+                            Ao iniciar, o app exibirá alertas, notificações privadas e comandos automáticos em ordem cronológica.
+                        </p>
                     </div>
 
-                    <div class="crew-list">
-                        <article class="crew-row">
-                            <div>
-                                <h4>Sofia Nakamura</h4>
-                                <p>Comandante</p>
-                            </div>
-                            <div class="vital-group" aria-label="Indicadores biométricos de Sofia Nakamura">
-                                <span>FC 78 bpm</span>
-                                <span>Cortisol 15</span>
-                                <span>Sono 82%</span>
-                            </div>
-                            <span class="status-pill status-stable">Estável</span>
-                        </article>
+                    <!-- Grid do simulador: configuração + resposta em tempo real -->
+                    <div class="sim-grid">
 
-                        <article class="crew-row">
-                            <div>
-                                <h4>Lucas Almeida</h4>
-                                <p>Médico de Bordo</p>
-                            </div>
-                            <div class="vital-group" aria-label="Indicadores biométricos de Lucas Almeida">
-                                <span>FC 95 bpm</span>
-                                <span>Cortisol 19</span>
-                                <span>Sono 74%</span>
-                            </div>
-                            <span class="status-pill status-stable">Estável</span>
-                        </article>
+                        <!-- Coluna esquerda: configuração -->
+                        <div class="sim-col sim-col-config">
+                            <details class="sim-card" open>
+                                <summary class="sim-card-header">
+                                    <span class="sim-card-icon sim-bar-icon">≡</span>
+                                    <div>
+                                        <strong>Configuração</strong>
+                                        <span id="selectedEventLabel">Falha no suporte de vida</span>
+                                    </div>
+                                </summary>
 
-                        <article class="crew-row">
-                            <div>
-                                <h4>Iara Costa</h4>
-                                <p>Engenheira de Sistemas</p>
-                            </div>
-                            <div class="vital-group" aria-label="Indicadores biométricos de Iara Costa">
-                                <span>FC 112 bpm</span>
-                                <span>Cortisol 24</span>
-                                <span>Sono 58%</span>
-                            </div>
-                            <span class="status-pill status-alert">Alerta</span>
-                        </article>
+                                <div class="sim-events" id="simEvents" role="radiogroup" aria-label="Cenário de tensão" data-api-state="loading">
+                                    <p class="api-loading">Carregando cenários da API…</p>
+                                </div>
 
-                        <article class="crew-row">
-                            <div>
-                                <h4>Marcos Oliveira</h4>
-                                <p>Especialista em Robótica</p>
-                            </div>
-                            <div class="vital-group" aria-label="Indicadores biométricos de Marcos Oliveira">
-                                <span>FC 88 bpm</span>
-                                <span>Cortisol 17</span>
-                                <span>Sono 71%</span>
-                            </div>
-                            <span class="status-pill status-stable">Estável</span>
-                        </article>
+                                <div class="sim-slider-row">
+                                    <div class="sim-slider-label">
+                                        <span>Intensidade do evento</span>
+                                        <strong id="intensityValue">70%</strong>
+                                    </div>
+                                    <input type="range" id="intensitySlider" class="sim-slider"
+                                        min="0" max="100" step="5" value="70" aria-label="Intensidade do evento">
+                                </div>
 
-                        <article class="crew-row">
-                            <div>
-                                <h4>Helena Petrov</h4>
-                                <p>Cientista de Missão</p>
-                            </div>
-                            <div class="vital-group" aria-label="Indicadores biométricos de Helena Petrov">
-                                <span>FC 128 bpm</span>
-                                <span>Cortisol 32</span>
-                                <span>Sono 42%</span>
-                            </div>
-                            <span class="status-pill status-critical">Crítico</span>
-                        </article>
+                                <button type="button" class="btn-sim-start" id="simStartBtn">Iniciar simulação</button>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Membros envolvidos</strong> <span class="sim-mini" id="membersCount">3 pessoas</span></summary>
+                                <p>Tripulantes monitorados durante o ciclo: estresse, frequência cardíaca e sono cruzados em tempo real.</p>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Sinais detectados</strong> <span class="sim-mini" id="signalsLabel">Aguardando</span></summary>
+                                <p id="signalsBody">A simulação revelará variações biométricas, gatilhos comunicacionais e oscilações de sono.</p>
+                            </details>
+                        </div>
+
+                        <!-- Coluna direita: resposta em tempo real -->
+                        <div class="sim-col sim-col-response">
+                            <details class="sim-card" open>
+                                <summary class="sim-card-header">
+                                    <span class="sim-card-icon sim-bar-icon">≡</span>
+                                    <div>
+                                        <strong>Resposta em tempo real</strong>
+                                        <span id="responseStateLabel">Sem alertas</span>
+                                    </div>
+                                </summary>
+
+                                <div class="sim-console" aria-live="polite">
+                                    <div class="sim-console-head">
+                                        <span>AURA Mission Ops</span>
+                                        <span id="consoleClock">--:--:--</span>
+                                    </div>
+                                    <div class="sim-console-body">
+                                        <span class="sim-console-tag" id="consoleTag">Sem alertas ativos</span>
+                                        <strong id="consoleTitle">Monitoramento nominal</strong>
+                                        <p id="consoleMessage">O app está aguardando um evento para iniciar a resposta operacional.</p>
+                                    </div>
+                                </div>
+
+                                <div class="sim-index">
+                                    <div class="sim-index-value">
+                                        <span class="sim-index-label">Índice atual</span>
+                                        <strong id="responseIndex">80</strong>
+                                    </div>
+                                    <p class="sim-index-hint" id="responseHint">
+                                        Clique em iniciar simulação para ver o app detectar sinais, alterar indicadores e acionar as camadas de resposta.
+                                    </p>
+                                </div>
+
+                                <div class="sim-meter">
+                                    <div class="sim-meter-row">
+                                        <span>Estresse monitorado</span>
+                                        <span id="meterStressLabel">51%</span>
+                                    </div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterStress" style="width:51%"></span></div>
+                                </div>
+                                <div class="sim-meter">
+                                    <div class="sim-meter-row">
+                                        <span>Cardíaca média</span>
+                                        <span id="meterHeartLabel">78 bpm</span>
+                                    </div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterHeart" style="width:55%"></span></div>
+                                </div>
+                                <div class="sim-meter">
+                                    <div class="sim-meter-row">
+                                        <span>Sono/recuperação</span>
+                                        <span id="meterSleepLabel">83/100</span>
+                                    </div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterSleep" style="width:83%"></span></div>
+                                </div>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Camadas de resposta</strong> <span class="sim-mini" id="responseLayersCount">4 etapas</span></summary>
+                                <ol class="sim-list" id="responseLayersList">
+                                    <li>Carregando…</li>
+                                </ol>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Ações automáticas</strong> <span class="sim-mini">Comandos do app</span></summary>
+                                <p>Ajuste de iluminação, atenuação de notificações operacionais e abertura de canal privado com a tripulação.</p>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Sistema</strong> <span class="sim-mini">Monitoramento</span></summary>
+                                <p>Telemetria contínua de oxigênio, energia, temperatura, pressão, iluminação e ruído do habitat.</p>
+                            </details>
+                        </div>
                     </div>
                 </section>
 
-                <aside class="monitor-panel" aria-labelledby="protocol-title">
-                    <div class="panel-header">
-                        <h3 id="protocol-title">Resposta Recomendada</h3>
-                    </div>
-                    <ol class="protocol-list">
-                        <li>
-                            <strong>Redução de estímulos</strong>
-                            <span>Diminuir ruído, notificações e luz intensa no módulo de descanso.</span>
-                        </li>
-                        <li>
-                            <strong>Reorganização cognitiva</strong>
-                            <span>Aplicar exercício guiado de respiração e pausa operacional curta.</span>
-                        </li>
-                        <li>
-                            <strong>Intervenção comunicacional</strong>
-                            <span>Acionar médico de bordo e registrar evolução da tripulante em risco.</span>
-                        </li>
-                    </ol>
+                <!-- Sidebar -->
+                <aside class="dash-sidebar" aria-label="Alertas, sugestões e ambiente">
+
+                    <!-- Alertas -->
+                    <section class="side-card side-card-alerts" aria-labelledby="alertsTitle">
+                        <header class="side-card-header">
+                            <h3 id="alertsTitle">Alertas</h3>
+                            <a href="#alertas" class="side-link">Ver todos</a>
+                        </header>
+                        <ul class="alert-list" id="alertList" data-api-state="loading">
+                            <li class="api-loading">Carregando alertas…</li>
+                        </ul>
+                    </section>
+
+                    <!-- Sugestões da AURA -->
+                    <section class="side-card" aria-labelledby="suggestionsTitle">
+                        <header class="side-card-header">
+                            <h3 id="suggestionsTitle">Sugestões da AURA</h3>
+                            <span class="side-eyebrow">IA Adaptativa</span>
+                        </header>
+                        <ul class="suggest-list" id="suggestList" data-api-state="loading">
+                            <li class="api-loading">Carregando sugestões…</li>
+                        </ul>
+                        <button type="button" class="btn-apply-all" id="applyAllBtn">Aplicar todas</button>
+                    </section>
+
+                    <!-- Ambiente -->
+                    <section class="side-card" aria-labelledby="envTitle">
+                        <header class="side-card-header">
+                            <h3 id="envTitle">Ambiente</h3>
+                            <span class="side-eyebrow">Sistemas</span>
+                        </header>
+                        <div class="env-diagram" aria-hidden="true">
+                            <svg viewBox="0 0 80 80" width="80" height="80">
+                                <rect x="32" y="32" width="16" height="16" fill="none" stroke="#4FC3F7" stroke-width="1.4"/>
+                                <line x1="20" y1="40" x2="32" y2="40" stroke="#4FC3F7" stroke-width="1.2"/>
+                                <line x1="48" y1="40" x2="60" y2="40" stroke="#4FC3F7" stroke-width="1.2"/>
+                                <line x1="40" y1="20" x2="40" y2="32" stroke="#4FC3F7" stroke-width="1.2"/>
+                                <line x1="40" y1="48" x2="40" y2="60" stroke="#4FC3F7" stroke-width="1.2"/>
+                                <circle cx="20" cy="40" r="3" fill="#4FC3F7"/>
+                                <circle cx="60" cy="40" r="3" fill="#4FC3F7"/>
+                                <circle cx="40" cy="20" r="3" fill="#4FC3F7"/>
+                                <circle cx="40" cy="60" r="3" fill="#4FC3F7"/>
+                            </svg>
+                        </div>
+                        <ul class="env-list">
+                            <li><span class="env-icon env-icon-o2">◯</span><span class="env-name">Oxigênio</span><span class="env-value">98 %</span></li>
+                            <li><span class="env-icon env-icon-energy">⚡</span><span class="env-name">Energia</span><span class="env-value">92 %</span></li>
+                            <li><span class="env-icon env-icon-temp">🌡</span><span class="env-name">Temperatura</span><span class="env-value">22,1 °C</span></li>
+                            <li><span class="env-icon env-icon-pressure">◐</span><span class="env-name">Pressão</span><span class="env-value">101 kPa</span></li>
+                            <li><span class="env-icon env-icon-light">💡</span><span class="env-name">Iluminação</span><span class="env-value">65 %</span></li>
+                            <li><span class="env-icon env-icon-noise">∿</span><span class="env-name">Ruído</span><span class="env-value">35 %</span></li>
+                        </ul>
+                    </section>
                 </aside>
-            </div>
-        </section>
+            </section>
+
+            <!-- Tendências (gráficos) -->
+            <section class="chart-row" aria-label="Tendências do índice coletivo e sinais biométricos">
+                <article class="chart-card">
+                    <header class="chart-card-head">
+                        <h3>Índice coletivo</h3>
+                        <span class="chart-eyebrow">0 — 100</span>
+                    </header>
+                    <div class="chart-canvas" data-chart="index" role="img" aria-label="Linha temporal do índice coletivo nas últimas horas"></div>
+                </article>
+
+                <article class="chart-card">
+                    <header class="chart-card-head">
+                        <h3>Sinais biométricos médios</h3>
+                        <span class="chart-eyebrow">Últimas 6h</span>
+                    </header>
+                    <div class="chart-canvas" data-chart="bio" role="img" aria-label="Cardíaca média e estresse médio nas últimas 6 horas"></div>
+                </article>
+            </section>
+
+            <!-- Status operacional + missão + registro -->
+            <section class="status-row" aria-label="Status operacional, missão e registro da AURA">
+                <article class="status-card">
+                    <span class="status-card-eyebrow">Próxima janela de comunicação</span>
+                    <strong class="status-card-title">Marte Hub</strong>
+                    <div class="status-countdown" id="commCountdown" aria-live="polite">
+                        <div class="status-countdown-unit"><strong id="cdHours">01</strong><span>HRS</span></div>
+                        <span class="status-countdown-sep">:</span>
+                        <div class="status-countdown-unit"><strong id="cdMinutes">03</strong><span>MIN</span></div>
+                        <span class="status-countdown-sep">:</span>
+                        <div class="status-countdown-unit"><strong id="cdSeconds">45</strong><span>SEG</span></div>
+                    </div>
+                </article>
+
+                <article class="status-card status-card-mission">
+                    <span class="status-card-eyebrow">Missão atual</span>
+                    <strong class="status-mission-name">Expedição Harmonia</strong>
+                    <span class="status-mission-phase">Fase 3 de 6</span>
+                    <div class="status-progress" aria-label="Progresso da missão: fase 3 de 6">
+                        <span class="status-progress-step is-on"></span>
+                        <span class="status-progress-step is-on"></span>
+                        <span class="status-progress-step is-on"></span>
+                        <span class="status-progress-step"></span>
+                        <span class="status-progress-step"></span>
+                        <span class="status-progress-step"></span>
+                    </div>
+                    <a href="missao.html" class="status-card-link">Ver missão completa →</a>
+                </article>
+
+                <article class="status-card">
+                    <span class="status-card-eyebrow">Registro da AURA</span>
+                    <p class="status-card-text">Tudo operando dentro dos parâmetros normais.</p>
+                    <p class="status-card-log"><strong>07:42</strong> · Ajuste de iluminação no módulo central executado.</p>
+                    <a href="relatorios.html" class="status-card-link">Abrir relatórios →</a>
+                </article>
+            </section>
+
+            <!-- Tripulação -->
+            <section class="crew-section" aria-labelledby="crewTitle">
+                <header class="crew-section-header">
+                    <h2 id="crewTitle">Tripulação</h2>
+                    <span class="crew-summary">
+                        <span><strong>3</strong> Estáveis</span>
+                        <span class="crew-sep">·</span>
+                        <span><strong>3</strong> Em atenção</span>
+                        <span class="crew-sep">·</span>
+                        <span><strong>0</strong> Críticos</span>
+                    </span>
+                </header>
+
+                <div class="crew-grid">
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/elena.png" alt="Elena Volkov" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2041</span>
+                                <h4>Elena Volkov</h4>
+                                <p>Comandante</p>
+                            </div>
+                            <span class="crew-status crew-status-stable">Operacional</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-stable"></span>Humor: <strong>Estável</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>42%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:42%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>7h12 · 100/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:100%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>62 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:45%"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/gabriel.png" alt="Gabriel Nakamura" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2042</span>
+                                <h4>Gabriel Nakamura</h4>
+                                <p>Engenheiro de Sistemas</p>
+                            </div>
+                            <span class="crew-status crew-status-watch">Monitoramento</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-alert"></span>Humor: <strong>Ansioso</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>71%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-red" style="width:71%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>4h51 · 72/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:72%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>85 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:68%"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/maya.png" alt="Maya Thompson" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2043</span>
+                                <h4>Maya Thompson</h4>
+                                <p>Psicóloga de Missão</p>
+                            </div>
+                            <span class="crew-status crew-status-stable">Operacional</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-stable"></span>Humor: <strong>Estável</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>33%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:33%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>7h48 · 95/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:95%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>66 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:48%"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/idris.png" alt="Idris Al-Mansur" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2044</span>
+                                <h4>Idris Al-Mansur</h4>
+                                <p>Cientista Ambiental</p>
+                            </div>
+                            <span class="crew-status crew-status-alert">Atenção</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-alert"></span>Humor: <strong>Isolado</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>64%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:64%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>5h02 · 65/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:65%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>87 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:70%"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/sofia.png" alt="Sofia Álvarez" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2045</span>
+                                <h4>Sofia Álvarez</h4>
+                                <p>Médica de Bordo</p>
+                            </div>
+                            <span class="crew-status crew-status-watch">Observação</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-alert"></span>Humor: <strong>Fadiga leve</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>58%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:58%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>5h40 · 76/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:76%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>96 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-red" style="width:78%"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="crew-card">
+                        <header class="crew-card-head">
+                            <img src="assets/ethan.png" alt="Ethan Brooks" class="crew-avatar">
+                            <div class="crew-id">
+                                <span class="crew-code">SC-2046</span>
+                                <h4>Ethan Brooks</h4>
+                                <p>Especialista em IA</p>
+                            </div>
+                            <span class="crew-status crew-status-stable">Operacional</span>
+                        </header>
+                        <p class="crew-mood"><span class="crew-mood-dot crew-mood-stable"></span>Humor: <strong>Estável</strong></p>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Estresse</span><span>39%</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:39%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Qualidade do sono</span><span>8h01 · 95/100</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" style="width:95%"></span></div>
+                        </div>
+                        <div class="crew-metric">
+                            <span class="crew-metric-row"><span>Frequência cardíaca</span><span>74 bpm</span></span>
+                            <div class="crew-bar"><span class="crew-bar-fill crew-bar-blue" style="width:55%"></span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </div>
     </main>
 
     <!-- Footer -->

@@ -1,0 +1,30 @@
+{
+    "version": "1.0.0",
+    "generatedAt": "2026-05-28T08:49:00-03:00",
+    "alerts": [
+        {
+            "id": "alert-001",
+            "severity": "warning",
+            "icon": "wave",
+            "title": "Sinais de tensão",
+            "message": "Detectado aumento de tensão entre 2 membros da equipe.",
+            "time": "07:35"
+        },
+        {
+            "id": "alert-002",
+            "severity": "warning",
+            "icon": "bolt",
+            "title": "Fadiga cognitiva",
+            "message": "Nível elevado de carga mental em 1 membro da equipe.",
+            "time": "07:28"
+        },
+        {
+            "id": "alert-003",
+            "severity": "critical",
+            "icon": "alert",
+            "title": "Isolamento",
+            "message": "Membro da equipe apresenta sinais de isolamento prolongado.",
+            "time": "07:15"
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "version": "1.0.0",
+    "generatedAt": "2026-05-28T08:49:00-03:00",
+    "events": [
+        {
+            "id": "suporte",
+            "title": "Falha no suporte de vida",
+            "description": "Queda temporária na regeneração de oxigênio do módulo técnico.",
+            "members": 3,
+            "baseStress": 62,
+            "baseHeart": 92,
+            "baseSleep": 74,
+            "signals": [
+                "Aumento de frequência cardíaca em 2 tripulantes",
+                "Queda de qualidade do sono em ciclos curtos",
+                "Oscilação de tom comunicacional em transmissões internas"
+            ],
+            "responseLayers": [
+                "Redução de estímulos visuais e sonoros do habitat",
+                "Reorganização cognitiva e protocolos de respiração",
+                "Intervenção comunicacional com médico de bordo",
+                "Acompanhamento de recuperação e ajuste contínuo"
+            ]
+        },
+        {
+            "id": "isolamento",
+            "title": "Isolamento de um tripulante",
+            "description": "Padrão de retirada social após ciclos repetidos de sono ruim.",
+            "members": 1,
+            "baseStress": 58,
+            "baseHeart": 83,
+            "baseSleep": 62,
+            "signals": [
+                "Redução de interações verbais por mais de 12h",
+                "Queda gradual de atividade física monitorada",
+                "Alteração no ritmo circadiano do tripulante"
+            ],
+            "responseLayers": [
+                "Contato discreto e mensagem privada do conselheiro",
+                "Sugestão de atividade conjunta de baixa pressão",
+                "Acionamento opcional do psicólogo remoto",
+                "Monitoramento de evolução nas próximas 24h"
+            ]
+        },
+        {
+            "id": "conflito",
+            "title": "Conflito durante decisão crítica",
+            "description": "Divergência operacional aumenta o tom das comunicações e contamina a equipe.",
+            "members": 4,
+            "baseStress": 69,
+            "baseHeart": 96,
+            "baseSleep": 68,
+            "signals": [
+                "Pico súbito de cortisol estimado em 2 membros",
+                "Aumento de interrupções em comunicações de comando",
+                "Sincronização cardíaca elevada (efeito grupo)"
+            ],
+            "responseLayers": [
+                "Pausa estruturada de 8 minutos com protocolo respiratório",
+                "Mediação assistida via mission ops",
+                "Reabertura do canal com agenda revisada",
+                "Registro do incidente e follow-up em 24h"
+            ]
+        }
+    ]
+}
