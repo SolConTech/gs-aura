@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 public class Relatorio {
     /* No momento que o relatório é gerado ele deve conter a data atual, uma constante privada,
     porque ela deve ser usada apenas no metodo de detalhes */
-    private final LocalDateTime dataAnaliseRelatorio = LocalDateTime.now();
+    private final LocalDateTime DATA_CRIACAO_RELATORIO = LocalDateTime.now();
     private int qtdeAlertas = 0;
     private String alertas = "";
     public Relatorio() {}
@@ -28,6 +28,6 @@ public class Relatorio {
     public String detalhesRelatorio(){
         DateTimeFormatter dTF = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
         return String.format("Data do relatório: %s\nQtde. de Alertas: %d\nAlertas: %s",
-                dataAnaliseRelatorio.format(dTF), qtdeAlertas, alertas);
+                DATA_CRIACAO_RELATORIO.format(dTF), qtdeAlertas, alertas);
     }
 }

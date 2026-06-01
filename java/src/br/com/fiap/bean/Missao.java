@@ -6,6 +6,7 @@ public class Missao {
     private String nomeMissao;
     private String destino;
     private int duracaoDias;
+    private String modulosEstacao = "";
     public Missao(){}
     public Missao(String nomeMissao, String destino, int duracaoDias) {
         this.nomeMissao = nomeMissao;
@@ -39,9 +40,15 @@ public class Missao {
         }
 
     }
-
+    public String getModulosEstacao() {
+        return modulosEstacao;
+    }
+    public void setModulosEstacao(String modulosEstacao) {
+        //Recebe o nome de diversos módulos de estação
+        this.modulosEstacao = this.modulosEstacao + "\n" + modulosEstacao;
+    }
     public String detalhesMissao(){
-        return String.format("Missão %s\nDestino: %s\nDuração: %d", nomeMissao, destino, duracaoDias);
+        return String.format("Missão %s\nDestino: %s\nDuração: %d\n Módulos: %s", nomeMissao, destino, duracaoDias, modulosEstacao);
     }
     public void analisarTripulante(Relatorio relatorio, Tripulante tripulante){
 
