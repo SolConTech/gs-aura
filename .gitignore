@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 *.pyo
 
+# AURA - dados de runtime gerados pela persistencia (recriados no 1o boot)
+Python/aura_dados.json
+
 # OS
 .DS_Store
 Thumbs.db
