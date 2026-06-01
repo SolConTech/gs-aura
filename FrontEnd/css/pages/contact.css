@@ -119,38 +119,14 @@
 }
 
 @media (max-width: 768px) {
-    .dashboard-summary {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .dashboard-layout,
     .contact-layout {
         grid-template-columns: 1fr;
-    }
-
-    .crew-row {
-        grid-template-columns: 1fr;
-    }
-
-    .status-pill {
-        width: fit-content;
     }
 }
 
 @media (max-width: 480px) {
-    .dashboard-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .panel-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
     .contact-info,
-    .contact-form,
-    .monitor-panel,
-    .metric-card {
+    .contact-form {
         padding: var(--spacing-md);
     }
 }
