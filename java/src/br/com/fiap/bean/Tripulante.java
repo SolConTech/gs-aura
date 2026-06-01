@@ -1,7 +1,5 @@
 package br.com.fiap.bean;
 
-import javax.swing.*;
-
 public class Tripulante {
     private String nome;
     private String id;
@@ -36,15 +34,6 @@ public class Tripulante {
     public void setCargo(String cargo) {
         this.cargo = cargo;
     }
-    public int getQtdeAlerta() {
-        return qtdeAlerta;
-    }
-    public void setQtdeAlerta(int qtdeAlerta) {
-        /*Começa em zero
-          Apenas deve ser natural (inteiros positivos)
-          Porém não tem entradas do usuário.*/
-        this.qtdeAlerta += qtdeAlerta;
-    }
     public String getEstado() {
         return estado;
     }
@@ -61,20 +50,7 @@ public class Tripulante {
         this.sensorRelogio = sensorRelogio;
     }
 
-    public String registrarEstado(int freqCardiaca, int nivelCortisol, int qualidadeSono){
-        //Essa classe que altera o estado do tripulante usando os dads da casse sensor (que irl seia um smart watch de medição)
-        /* Estável  -> freqC 60-100             && cortisol <= 20   && sono >= 70
-           Alerta   -> freqC < 60 ou > 100-120  || cortisol 20-30   || sono 50-70
-           Critico  -> freqC < 50 ou > 120      || cortisol > 30    || sono < 50
-           Se o nível critico não for atingido, ele vai veriicar se é alerta, se não ele mantém o padrão o troca se estivesse outro
-         */
-        if (freqCardiaca < 50 || freqCardiaca > 120 || nivelCortisol > 30 || qualidadeSono < 50) {
-            estado = "Crítico";
-        } else if (freqCardiaca < 60 || freqCardiaca > 100 || nivelCortisol > 20 || qualidadeSono < 60) {
-            estado = "Alerta";
-        } else {
-            estado = "Estável";
-        }
-        return estado;
+    public String detalhesTripulante(){
+        return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s", nome, id, cargo, estado);
     }
 }
