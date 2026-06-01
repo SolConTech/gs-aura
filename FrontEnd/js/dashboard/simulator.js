@@ -1,98 +1,37 @@
-// ========== DASHBOARD ==========
 document.addEventListener('DOMContentLoaded', function() {
     const dashboard = document.querySelector('.dashboard');
     if (!dashboard) return;
 
-    // ----- Saudação dinâmica -----
-    const greetingTitle = document.getElementById('greetingTitle');
-    function updateGreeting() {
-        const hour = new Date().getHours();
-        let label = 'Bom dia';
-        if (hour >= 12 && hour < 18) label = 'Boa tarde';
-        else if (hour >= 18 || hour < 5) label = 'Boa noite';
-        greetingTitle.textContent = label + ', Comandante.';
-    }
+    const dashboardModules = window.AuraDashboard || {};
+    const clockModule = dashboardModules.clock || {};
+    const ticksModule = dashboardModules.ticks || {};
+    const environmentModule = dashboardModules.environment || {};
+    const crewModule = dashboardModules.crew || {};
+    const chartModule = dashboardModules.charts || {};
 
-    // ----- Relógio ao vivo -----
-    const meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
-    const clockDate = document.getElementById('clockDate');
-    const clockTime = document.getElementById('clockTime');
-    const clockUtc = document.getElementById('clockUtc');
-    const liveClock = document.getElementById('liveClock');
-    const consoleClock = document.getElementById('consoleClock');
-    const liveIndicator = document.getElementById('liveIndicator');
-    const livePauseBtn = document.getElementById('livePauseBtn');
-    let clockPaused = false;
+    if (clockModule.init) clockModule.init();
+    if (environmentModule.initVideo) environmentModule.initVideo();
+    if (ticksModule.hydrateDataFills) ticksModule.hydrateDataFills(dashboard);
 
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-    function renderClock() {
-        if (clockPaused) return;
-        const now = new Date();
-        const dateStr = now.getDate() + ' DE ' + meses[now.getMonth()] + '. DE ' + now.getFullYear();
-        const timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes());
-        const utcStr = 'UTC ' + pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes());
-        const fullTime = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
-        if (clockDate) clockDate.textContent = dateStr;
-        if (clockTime) clockTime.textContent = timeStr;
-        if (clockUtc) clockUtc.textContent = utcStr;
-        if (liveClock) liveClock.textContent = fullTime;
-        if (consoleClock) consoleClock.textContent = fullTime;
-    }
-
-    updateGreeting();
-    renderClock();
-    setInterval(function() {
-        renderClock();
-        updateGreeting();
-    }, 1000);
-
-    if (livePauseBtn && liveIndicator) {
-        livePauseBtn.addEventListener('click', function() {
-            clockPaused = !clockPaused;
-            livePauseBtn.textContent = clockPaused ? 'Retomar' : 'Pausar';
-            liveIndicator.classList.toggle('is-paused', clockPaused);
-        });
-    }
-
-    // ----- Vídeo do ambiente em sequência -----
-    const envVideo = document.getElementById('envVideo');
-    if (envVideo) {
-        const playlist = (envVideo.dataset.playlist || '')
-            .split('|')
-            .map(src => src.trim())
-            .filter(Boolean);
-        let videoIndex = 0;
-
-        function playEnvVideo(index) {
-            if (!playlist.length) return;
-            videoIndex = index % playlist.length;
-            envVideo.src = playlist[videoIndex];
-            envVideo.load();
-            const playPromise = envVideo.play();
-            if (playPromise) playPromise.catch(() => {});
-        }
-
-        envVideo.addEventListener('ended', function() {
-            playEnvVideo(videoIndex + 1);
-        });
-
-        if (playlist.length > 1) {
-            envVideo.src = playlist[0];
-            const playPromise = envVideo.play();
-            if (playPromise) playPromise.catch(() => {});
-        }
-    }
+    const pad = clockModule.pad || function(n) { return n < 10 ? '0' + n : '' + n; };
+    const setFill = ticksModule.setFill || function(el, pct) { if (el) el.style.width = pct + '%'; };
+    const nextLiveValue = ticksModule.nextLiveValue || function(current, target, amp, min, max) {
+        const noise = (Math.random() - 0.5) * amp;
+        const pull = (target - current) * 0.03;
+        return Math.max(min, Math.min(max, current + noise + pull));
+    };
+    const isDashboardPaused = function() {
+        return clockModule.isPaused ? clockModule.isPaused() : false;
+    };
 
     // ----- API local (assets/data/*.json) -----
     const auraApi = window.AuraAPI || {};
-    const loadJSON = auraApi.loadJSON || function(name) {
-        return fetch('assets/data/' + name + '.json', { cache: 'no-cache' })
-            .then(res => {
-                if (!res.ok) throw new Error('HTTP ' + res.status + ' em ' + name);
-                return res.json();
-            });
-    };
+    const loadJSON = auraApi.loadJSON;
+    const getAlerts = auraApi.getAlerts || function() { return loadJSON('alerts'); };
+    const getCrew = auraApi.getCrew || function() { return loadJSON('crew'); };
+    const getSimulatorEvents = auraApi.getSimulatorEvents || function() { return loadJSON('simulator-events'); };
+    const getSuggestions = auraApi.getSuggestions || function() { return loadJSON('suggestions'); };
+    const getTimeseries = auraApi.getTimeseries || function() { return loadJSON('timeseries'); };
 
     const escapeHtml = auraApi.escapeHtml || function(str) {
         return String(str).replace(/[&<>"']/g, c => ({
@@ -144,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadEvents() {
         if (!simEventsContainer) return Promise.resolve();
-        return loadJSON('simulator-events').then(data => {
+        return getSimulatorEvents().then(data => {
             eventsData = data.events || [];
             if (!eventsData.length) throw new Error('Sem cenários na resposta da API');
             simEventsContainer.setAttribute('data-api-state', 'ok');
@@ -234,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function setMeter(fillEl, labelEl, percent, unit) {
         if (!fillEl) return;
         const safe = Math.max(0, Math.min(100, percent));
-        fillEl.style.width = safe + '%';
+            setFill(fillEl, safe);
         fillEl.classList.remove('sim-meter-fill-blue', 'sim-meter-fill-yellow', 'sim-meter-fill-red');
         if (safe >= 70) fillEl.classList.add('sim-meter-fill-red');
         else if (safe >= 50) fillEl.classList.add('sim-meter-fill-yellow');
@@ -364,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadAlerts() {
         if (!alertListEl) return Promise.resolve();
-        return loadJSON('alerts').then(data => {
+        return getAlerts().then(data => {
             const alerts = data.alerts || [];
             alertListEl.setAttribute('data-api-state', 'ok');
             alertListEl.innerHTML = alerts.map(a => {
@@ -391,14 +330,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function markSuggestionApplied(btn) {
         btn.textContent = '✓';
-        btn.style.color = '#2ee59d';
-        btn.style.borderColor = 'rgba(46,229,157,0.5)';
-        btn.style.background = 'rgba(46,229,157,0.15)';
+        btn.classList.add('is-applied');
+        btn.setAttribute('aria-label', 'Sugestão aplicada');
     }
 
     function loadSuggestions() {
         if (!suggestListEl) return Promise.resolve();
-        return loadJSON('suggestions').then(data => {
+        return getSuggestions().then(data => {
             const suggestions = data.suggestions || [];
             suggestListEl.setAttribute('data-api-state', 'ok');
             suggestListEl.innerHTML = suggestions.map(s => {
@@ -440,22 +378,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const crewCountWatch = document.getElementById('crewCountWatch');
     const crewCountCritical = document.getElementById('crewCountCritical');
 
-    function stressBarColor(pct) {
+    const stressBarColor = crewModule.stressBarColor || function(pct) {
         if (pct >= 70) return 'crew-bar-red';
         if (pct >= 50) return 'crew-bar-yellow';
         return 'crew-bar-blue';
-    }
+    };
 
-    function heartBarColor(bpm) {
+    const heartBarColor = crewModule.heartBarColor || function(bpm) {
         if (bpm >= 90) return 'crew-bar-red';
         if (bpm >= 75) return 'crew-bar-yellow';
         return 'crew-bar-blue';
-    }
+    };
 
-    function heartBarPct(bpm) {
+    const heartBarPct = crewModule.heartBarPercent || function(bpm) {
         // Normaliza ~30..130 bpm → 0..100%
         return Math.max(0, Math.min(100, ((bpm - 30) / 100) * 100));
-    }
+    };
 
     // Geração determinística de histórico de estresse (24h) por tripulante.
     function seededRandomFactory(seed) {
@@ -565,6 +503,7 @@ document.addEventListener('DOMContentLoaded', function() {
             + '<div class="crew-back-section crew-back-action">'
             +   '<span class="crew-back-eyebrow">Ação recomendada AURA</span>'
             +   '<strong class="crew-back-action-text">' + escapeHtml(action) + '</strong>'
+            +   '<a class="crew-back-link" href="tripulante.html">Abrir perfil biométrico</a>'
             + '</div>';
     }
 
@@ -596,15 +535,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 +       '<p class="crew-mood"><span class="crew-mood-dot crew-mood-' + escapeHtml(m.mood.level) + '"></span>Humor: <strong>' + escapeHtml(m.mood.label) + '</strong></p>'
                 +       '<div class="crew-metric">'
                 +         '<span class="crew-metric-row"><span>Estresse</span><span data-crew-field="stressLabel">' + v.stressPct + '%</span></span>'
-                +         '<div class="crew-bar"><span class="crew-bar-fill ' + stressColor + stressPulse + '" data-crew-field="stressBar" style="width:' + v.stressPct + '%"></span></div>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill ' + stressColor + stressPulse + '" data-crew-field="stressBar" data-fill="' + v.stressPct + '"></span></div>'
                 +       '</div>'
                 +       '<div class="crew-metric">'
                 +         '<span class="crew-metric-row"><span>Qualidade do sono</span><span data-crew-field="sleepLabel">' + escapeHtml(v.sleepHours) + ' · ' + v.sleepScore + '/100</span></span>'
-                +         '<div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" data-crew-field="sleepBar" style="width:' + v.sleepScore + '%"></span></div>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" data-crew-field="sleepBar" data-fill="' + v.sleepScore + '"></span></div>'
                 +       '</div>'
                 +       '<div class="crew-metric">'
                 +         '<span class="crew-metric-row"><span>Frequência cardíaca</span><span data-crew-field="heartLabel">' + v.heartBpm + ' bpm</span></span>'
-                +         '<div class="crew-bar"><span class="crew-bar-fill ' + hColor + '" data-crew-field="heartBar" style="width:' + hPct + '%"></span></div>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill ' + hColor + '" data-crew-field="heartBar" data-fill="' + hPct + '"></span></div>'
                 +       '</div>'
                 +       '<div class="crew-foot">'
                 +         '<span class="crew-foot-status">'
@@ -645,6 +584,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (crewCountStable) crewCountStable.textContent = stable;
         if (crewCountWatch) crewCountWatch.textContent = watch;
         if (crewCountCritical) crewCountCritical.textContent = critical;
+        if (ticksModule.hydrateDataFills) ticksModule.hydrateDataFills(crewGridEl);
 
         // Snapshot vivo: guarda valores-base e refs para o tick lento
         liveCrewState = members.map(m => {
@@ -673,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadCrew() {
         if (!crewGridEl) return Promise.resolve();
-        return loadJSON('crew').then(data => {
+        return getCrew().then(data => {
             const members = data.members || [];
             if (!members.length) throw new Error('Sem tripulantes na resposta');
             renderCrew(members);
@@ -740,7 +680,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const sleepValueEl = document.getElementById(circIds.sleep[0]);
         const sleepBarEl = document.getElementById(circIds.sleep[1]);
         if (sleepValueEl) sleepValueEl.textContent = sleepText;
-        if (sleepBarEl) sleepBarEl.style.width = sleepBarPct.toFixed(0) + '%';
+        setFill(sleepBarEl, sleepBarPct.toFixed(0));
         // Demais métricas: rótulo "X%" + bar com mesma %
         ['rec', 'light', 'align', 'fatigue'].forEach(k => {
             const v = Math.round(circState[k].v);
@@ -748,7 +688,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const vEl = document.getElementById(vId);
             const bEl = document.getElementById(bId);
             if (vEl) vEl.textContent = v + '%';
-            if (bEl) bEl.style.width = v + '%';
+            setFill(bEl, v);
         });
         // Badge "Alinhamento XX%"
         const badge = document.getElementById('circBadge');
@@ -791,22 +731,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (m.refs.stressLabel) m.refs.stressLabel.textContent = sPct + '%';
             if (m.refs.stressBar) {
-                m.refs.stressBar.style.width = sPct + '%';
+                setFill(m.refs.stressBar, sPct);
                 const pulse = sPct > 60 ? ' crew-bar-pulse' : '';
                 m.refs.stressBar.className = 'crew-bar-fill ' + stressBarColor(sPct) + pulse;
             }
             if (m.refs.heartLabel) m.refs.heartLabel.textContent = hBpm + ' bpm';
             if (m.refs.heartBar) {
-                m.refs.heartBar.style.width = heartBarPct(hBpm).toFixed(0) + '%';
+                setFill(m.refs.heartBar, heartBarPct(hBpm).toFixed(0));
                 m.refs.heartBar.className = 'crew-bar-fill ' + heartBarColor(hBpm);
             }
             if (m.refs.sleepLabel) m.refs.sleepLabel.textContent = m.sleepHours + ' · ' + sleepScore + '/100';
-            if (m.refs.sleepBar) m.refs.sleepBar.style.width = sleepScore + '%';
+            setFill(m.refs.sleepBar, sleepScore);
         });
     }
 
     function tickSlowState() {
-        if (clockPaused || simRunning) return;
+        if (isDashboardPaused() || simRunning) return;
         tickCircadian();
         tickEnv();
         tickCrewVitals();
@@ -819,157 +759,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     startSlowTick();
 
-    // ----- Gráficos SVG -----
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-
-    function svgEl(name, attrs) {
-        const el = document.createElementNS(SVG_NS, name);
-        if (attrs) Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
-        return el;
-    }
-
-    function buildAreaPath(points, baseY) {
-        if (!points.length) return '';
-        let d = 'M ' + points[0].x + ' ' + baseY;
-        d += ' L ' + points.map(p => p.x + ' ' + p.y).join(' L ');
-        d += ' L ' + points[points.length - 1].x + ' ' + baseY + ' Z';
-        return d;
-    }
-
-    function buildLinePath(points) {
-        if (!points.length) return '';
-        return 'M ' + points.map(p => p.x + ' ' + p.y).join(' L ');
-    }
-
-    function renderLineChart(container, options) {
-        const W = 600;
-        const H = 240;
-        const padL = 40, padR = 10, padT = 16, padB = 28;
-        const innerW = W - padL - padR;
-        const innerH = H - padT - padB;
-
-        const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none' });
-
-        // Gradientes
-        const defs = svgEl('defs');
-        ['blue', 'yellow'].forEach((color, idx) => {
-            const grad = svgEl('linearGradient', {
-                id: 'chart-area-' + color,
-                x1: '0', y1: '0', x2: '0', y2: '1'
-            });
-            const stops = color === 'blue'
-                ? [['0%', '#60a5fa', '0.35'], ['100%', '#60a5fa', '0']]
-                : [['0%', '#facc15', '0.25'], ['100%', '#facc15', '0']];
-            stops.forEach(s => {
-                grad.appendChild(svgEl('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] }));
-            });
-            defs.appendChild(grad);
-        });
-        svg.appendChild(defs);
-
-        // Eixo Y (linhas + labels)
-        const yMin = options.yMin;
-        const yMax = options.yMax;
-        const yTicks = options.yTicks;
-        yTicks.forEach(t => {
-            const y = padT + innerH - ((t - yMin) / (yMax - yMin)) * innerH;
-            svg.appendChild(svgEl('line', {
-                x1: padL, y1: y, x2: W - padR, y2: y,
-                class: 'chart-grid-line'
-            }));
-            const label = svgEl('text', {
-                x: padL - 8, y: y + 3,
-                class: 'chart-axis-label',
-                'text-anchor': 'end'
-            });
-            label.textContent = t;
-            svg.appendChild(label);
-        });
-
-        // Eixo X (labels)
-        const xLabels = options.xLabels;
-        xLabels.forEach((lbl, i) => {
-            const x = padL + (i / (xLabels.length - 1)) * innerW;
-            const text = svgEl('text', {
-                x: x, y: H - 8,
-                class: 'chart-axis-label',
-                'text-anchor': 'middle'
-            });
-            text.textContent = lbl;
-            svg.appendChild(text);
-        });
-
-        // Mapeia série -> coordenadas
-        function mapSeries(values) {
-            return values.map((v, i) => ({
-                x: padL + (i / (values.length - 1)) * innerW,
-                y: padT + innerH - ((v - yMin) / (yMax - yMin)) * innerH,
-                v: v
-            }));
-        }
-
-        // Séries
-        options.series.forEach(serie => {
-            const pts = mapSeries(serie.values);
-            if (serie.area) {
-                svg.appendChild(svgEl('path', {
-                    d: buildAreaPath(pts, padT + innerH),
-                    class: 'chart-area-' + serie.color
-                }));
-            }
-            svg.appendChild(svgEl('path', {
-                d: buildLinePath(pts),
-                class: 'chart-line chart-line-' + serie.color
-            }));
-        });
-
-        // Tooltip fixo (se fornecido)
-        if (options.tooltip) {
-            const tp = options.tooltip;
-            const primaryPts = mapSeries(options.series[0].values);
-            const idx = Math.min(primaryPts.length - 1, Math.max(0, tp.index));
-            const point = primaryPts[idx];
-
-            svg.appendChild(svgEl('line', {
-                x1: point.x, y1: padT, x2: point.x, y2: padT + innerH,
-                class: 'chart-cursor-line'
-            }));
-
-            // Caixa de tooltip
-            const boxW = 156, boxH = 50;
-            let boxX = point.x - boxW - 12;
-            if (boxX < padL) boxX = point.x + 12;
-            const boxY = Math.max(padT, point.y - boxH / 2);
-
-            svg.appendChild(svgEl('rect', {
-                x: boxX, y: boxY, width: boxW, height: boxH,
-                rx: 6, ry: 6,
-                class: 'chart-tooltip'
-            }));
-            const tTime = svgEl('text', {
-                x: boxX + 14, y: boxY + 20,
-                class: 'chart-tooltip-time'
-            });
-            tTime.textContent = tp.time;
-            svg.appendChild(tTime);
-            const tVal = svgEl('text', {
-                x: boxX + 14, y: boxY + 38,
-                class: 'chart-tooltip-value'
-            });
-            tVal.textContent = tp.label + ' : ' + tp.value;
-            svg.appendChild(tVal);
-
-            // Ponto no cursor
-            svg.appendChild(svgEl('circle', {
-                cx: point.x, cy: point.y, r: 5,
-                class: 'chart-cursor-dot'
-            }));
-        }
-
-        container.innerHTML = '';
-        container.appendChild(svg);
-    }
-
     // ===== Gráficos vivos (carregam da API + tick 1Hz client-side) =====
     const liveCharts = {
         index: null, // { container, baseConfig, values, target, amp }
@@ -981,18 +770,11 @@ document.addEventListener('DOMContentLoaded', function() {
         return pad(now.getHours()) + ':' + pad(now.getMinutes());
     }
 
-    // Random walk com gravidade leve em direção a um valor-alvo (mantém a série "viva" sem explodir)
-    function nextLiveValue(current, target, amp, min, max) {
-        const noise = (Math.random() - 0.5) * amp;
-        const pull = (target - current) * 0.03;
-        return Math.max(min, Math.min(max, current + noise + pull));
-    }
-
     function drawIndexChart() {
         if (!liveCharts.index) return;
         const s = liveCharts.index;
         const last = s.values[s.values.length - 1];
-        renderLineChart(s.container, {
+        chartModule.renderLineChart(s.container, {
             yMin: s.baseConfig.yMin,
             yMax: s.baseConfig.yMax,
             yTicks: s.baseConfig.yTicks,
@@ -1010,7 +792,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function drawBioChart() {
         if (!liveCharts.bio) return;
         const s = liveCharts.bio;
-        renderLineChart(s.container, {
+        chartModule.renderLineChart(s.container, {
             yMin: s.baseConfig.yMin,
             yMax: s.baseConfig.yMax,
             yTicks: s.baseConfig.yTicks,
@@ -1023,7 +805,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function tickLiveCharts() {
         // Pausa global: respeita o botão "Pausar" e a simulação em curso
-        if (clockPaused || simRunning) return;
+        if (isDashboardPaused() || simRunning) return;
 
         if (liveCharts.index) {
             const s = liveCharts.index;
@@ -1072,7 +854,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const indexChart = document.querySelector('[data-chart="index"]');
         const bioChart = document.querySelector('[data-chart="bio"]');
         if (!indexChart && !bioChart) return Promise.resolve();
-        return loadJSON('timeseries').then(data => {
+        return getTimeseries().then(data => {
             if (indexChart && data.index) {
                 liveCharts.index = {
                     container: indexChart,
@@ -1118,24 +900,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     loadCharts();
 
-    // ----- Countdown janela de comunicação -----
-    const cdHours = document.getElementById('cdHours');
-    const cdMinutes = document.getElementById('cdMinutes');
-    const cdSeconds = document.getElementById('cdSeconds');
-    if (cdHours && cdMinutes && cdSeconds) {
-        let cdTotal = (1 * 3600) + (3 * 60) + 45;
-        function renderCountdown() {
-            const h = Math.floor(cdTotal / 3600);
-            const m = Math.floor((cdTotal % 3600) / 60);
-            const s = cdTotal % 60;
-            cdHours.textContent = pad(h);
-            cdMinutes.textContent = pad(m);
-            cdSeconds.textContent = pad(s);
-        }
-        renderCountdown();
-        setInterval(() => {
-            cdTotal = cdTotal > 0 ? cdTotal - 1 : (2 * 3600);
-            renderCountdown();
-        }, 1000);
+    if (ticksModule.startCountdown) {
+        ticksModule.startCountdown({
+            hoursId: 'cdHours',
+            minutesId: 'cdMinutes',
+            secondsId: 'cdSeconds',
+            totalSeconds: (1 * 3600) + (3 * 60) + 45,
+            resetSeconds: 2 * 3600
+        });
     }
 });

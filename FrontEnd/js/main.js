@@ -1,44 +1,44 @@
-/*
-    AURA - Arquivo JavaScript Principal
-    Fase 2: Funcionalidades de Interatividade
-*/
-
-// ========== MENU HAMBÚRGUER ==========
 document.addEventListener('DOMContentLoaded', function() {
     const menuToggle = document.getElementById('menuToggle');
     const nav = document.getElementById('nav');
 
-    // Verificar se os elementos existem
     if (menuToggle && nav) {
-        // Toggle do menu ao clicar no botão hambúrguer
+        function setMenuState(isOpen) {
+            menuToggle.classList.toggle('active', isOpen);
+            nav.classList.toggle('active', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        }
+
         menuToggle.addEventListener('click', function() {
-            menuToggle.classList.toggle('active');
-            nav.classList.toggle('active');
+            setMenuState(!nav.classList.contains('active'));
         });
 
-        // Fechar menu ao clicar em um link de navegação
         const navLinks = nav.querySelectorAll('.nav-link');
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
-                menuToggle.classList.remove('active');
-                nav.classList.remove('active');
+                setMenuState(false);
             });
         });
 
-        // Fechar menu ao clicar fora dele (desktop)
         document.addEventListener('click', function(event) {
             const isClickInsideNav = nav.contains(event.target);
             const isClickOnToggle = menuToggle.contains(event.target);
 
             if (!isClickInsideNav && !isClickOnToggle && nav.classList.contains('active')) {
-                menuToggle.classList.remove('active');
-                nav.classList.remove('active');
+                setMenuState(false);
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && nav.classList.contains('active')) {
+                setMenuState(false);
+                menuToggle.focus();
             }
         });
     }
 });
 
-// ========== METEOROS DO BACKGROUND ==========
 document.addEventListener('DOMContentLoaded', function() {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
@@ -84,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
     scheduleMeteor();
 });
 
-// ========== SMOOTH SCROLL PARA LINKS INTERNOS ==========
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();

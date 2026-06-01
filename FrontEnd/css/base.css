@@ -246,14 +246,6 @@ main {
     text-decoration: none;
 }
 
-.logo-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 8px rgba(79, 195, 247, 0.4));
-}
-
 .logo-image {
     display: block;
     width: 180px;
@@ -446,7 +438,7 @@ main {
     z-index: 1;
 }
 
-.hero-content h2 {
+.hero-content h1 {
     font-size: var(--font-size-3xl);
     margin-bottom: var(--spacing-md);
     font-weight: var(--font-weight-bold);
@@ -455,7 +447,7 @@ main {
     letter-spacing: 0.5px;
 }
 
-.hero-content h2::after {
+.hero-content h1::after {
     content: "";
     display: block;
     width: 80px;
@@ -600,34 +592,6 @@ main {
     color: var(--text-on-dark-muted);
 }
 
-.card-footer {
-    margin-top: var(--spacing-md);
-    padding-top: var(--spacing-md);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* ========== BADGES (HUD futurista) ========== */
-.badge {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 3px;
-    font-size: 11px;
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid currentColor;
-    text-shadow: 0 0 8px currentColor;
-    box-shadow:
-        0 0 12px rgba(255, 255, 255, 0.08),
-        inset 0 0 8px rgba(0, 0, 0, 0.4);
-}
-
-.badge-success { color: #2ee59d; }
-.badge-warning { color: #ffb84d; }
-.badge-danger  { color: #ff5577; }
-.badge-info    { color: #60a5fa; }
-
 /* ========== FOOTER ========== */
 .footer {
     background-color: var(--color-primary);
@@ -703,7 +667,7 @@ main {
     pointer-events: none;
 }
 
-.page-header h2 {
+.page-header h1 {
     font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-bold);
     color: var(--color-white);
@@ -714,7 +678,7 @@ main {
     margin-bottom: var(--spacing-md);
 }
 
-.page-header h2::after {
+.page-header h1::after {
     content: "";
     display: block;
     width: 90px;
@@ -737,7 +701,7 @@ main {
         padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-lg);
     }
 
-    .page-header h2 {
+    .page-header h1 {
         font-size: var(--font-size-2xl);
     }
 
@@ -759,28 +723,12 @@ main {
     margin: var(--spacing-lg) 0;
 }
 
-.grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-}
-
 .grid-3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
 .grid-4 {
     grid-template-columns: repeat(4, 1fr);
-}
-
-.flex-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.flex-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
 /* ========== TIPOGRAFIA ========== */
@@ -973,34 +921,6 @@ a:hover {
 
 .content-text strong {
     color: var(--color-highlight);
-}
-
-.feature-list {
-    list-style: none;
-    margin: var(--spacing-lg) 0;
-    padding: 0;
-}
-
-.feature-list li {
-    padding: var(--spacing-md) 0;
-    padding-left: var(--spacing-lg);
-    position: relative;
-    color: rgba(255, 255, 255, 0.9);
-    line-height: 1.8;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-.feature-list strong {
-    color: var(--color-highlight);
-}
-
-.feature-list li:before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--color-highlight);
-    font-weight: bold;
-    font-size: var(--font-size-lg);
 }
 
 /* ========== SEÇÃO PROBLEMA ========== */
@@ -1348,59 +1268,6 @@ a:hover {
     line-height: 1.8;
 }
 
-/* ========== TECH GRID ========== */
-.tech-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-    max-width: 1200px;
-    margin: var(--spacing-2xl) auto;
-    padding: 0 var(--spacing-md);
-}
-
-.tech-card {
-    background: var(--surface-card);
-    border: 1px solid var(--surface-border);
-    padding: var(--spacing-lg);
-    border-radius: var(--border-radius-lg);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: var(--transition-base);
-}
-
-.tech-card:hover {
-    background: var(--surface-card-hover);
-    border-color: var(--surface-border-hover);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    transform: translateY(-4px);
-}
-
-.tech-card h3 {
-    color: var(--color-highlight);
-    margin-bottom: var(--spacing-md);
-    font-size: var(--font-size-lg);
-    border-bottom: 2px solid var(--color-highlight);
-    padding-bottom: var(--spacing-md);
-}
-
-.tech-card ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.tech-card li {
-    padding: var(--spacing-sm) 0;
-    color: var(--text-on-dark-muted);
-    font-size: var(--font-size-sm);
-    line-height: 1.6;
-}
-
-.tech-card strong {
-    color: var(--color-white);
-}
-
 /* ========== TEAM CARDS ========== */
 .team-grid {
     display: grid;
@@ -1617,16 +1484,7 @@ a:hover {
         gap: var(--spacing-lg);
     }
 
-    .tech-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--spacing-md);
-    }
-
-    .feature-list li {
-        padding-left: var(--spacing-md);
-    }
-
-    .hero-content h2 {
+    .hero-content h1 {
         font-size: var(--font-size-2xl);
     }
 
@@ -1640,10 +1498,6 @@ a:hover {
 
     .grid-3 {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .grid-2 {
-        grid-template-columns: 1fr;
     }
 
     .cta-buttons {
@@ -1669,7 +1523,7 @@ a:hover {
         padding: var(--spacing-xl) var(--spacing-md);
     }
 
-    .hero-content h2 {
+    .hero-content h1 {
         font-size: var(--font-size-xl);
     }
 
@@ -1784,19 +1638,6 @@ a:hover {
         font-size: var(--font-size-2xl);
     }
 
-    .tech-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .tech-card {
-        padding: var(--spacing-md);
-    }
-
-    .feature-list li {
-        padding: var(--spacing-sm) 0;
-        font-size: var(--font-size-sm);
-    }
 }
 
 /* ========== CARD ICONS ========== */

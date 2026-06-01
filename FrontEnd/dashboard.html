@@ -15,7 +15,7 @@
             <a class="logo logo-link" href="index.html" aria-label="Início AURA">
                 <img src="assets/media/logos/logo-aura.png" alt="AURA" class="logo-image">
             </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu de navegação" aria-controls="nav" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -44,7 +44,7 @@
             <!-- Saudação + Relógio -->
             <section class="dash-greeting" aria-label="Saudação da tripulação">
                 <div class="dash-greeting-text">
-                    <h2 id="greetingTitle">Bom dia, Comandante.</h2>
+                    <h1 id="greetingTitle">Bom dia, Comandante.</h1>
                     <p>Sentir o invisível antes que vire crise: estado emocional, circadiano e ambiental da tripulação.</p>
                 </div>
                 <div class="dash-clock" aria-live="polite">
@@ -111,27 +111,27 @@
                     <article class="circadian-metric">
                         <span>Sono médio</span>
                         <strong id="circSleepValue">7h02</strong>
-                        <div class="circadian-bar"><span id="circSleepBar" style="width:82%"></span></div>
+                        <div class="circadian-bar"><span id="circSleepBar" data-fill="82"></span></div>
                     </article>
                     <article class="circadian-metric">
                         <span>Recuperação fisiológica</span>
                         <strong id="circRecValue">76%</strong>
-                        <div class="circadian-bar"><span id="circRecBar" style="width:76%"></span></div>
+                        <div class="circadian-bar"><span id="circRecBar" data-fill="76"></span></div>
                     </article>
                     <article class="circadian-metric">
                         <span>Exposição à luz</span>
                         <strong id="circLightValue">68%</strong>
-                        <div class="circadian-bar circadian-bar-alert"><span id="circLightBar" style="width:68%"></span></div>
+                        <div class="circadian-bar circadian-bar-alert"><span id="circLightBar" data-fill="68"></span></div>
                     </article>
                     <article class="circadian-metric">
                         <span>Alinhamento circadiano</span>
                         <strong id="circAlignValue">84%</strong>
-                        <div class="circadian-bar"><span id="circAlignBar" style="width:84%"></span></div>
+                        <div class="circadian-bar"><span id="circAlignBar" data-fill="84"></span></div>
                     </article>
                     <article class="circadian-metric">
                         <span>Índice de fadiga</span>
                         <strong id="circFatigueValue">31%</strong>
-                        <div class="circadian-bar circadian-bar-fatigue"><span id="circFatigueBar" style="width:31%"></span></div>
+                        <div class="circadian-bar circadian-bar-fatigue"><span id="circFatigueBar" data-fill="31"></span></div>
                     </article>
                 </div>
             </section>
@@ -240,21 +240,21 @@
                                         <span>Estresse monitorado</span>
                                         <span id="meterStressLabel">51%</span>
                                     </div>
-                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterStress" style="width:51%"></span></div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterStress" data-fill="51"></span></div>
                                 </div>
                                 <div class="sim-meter">
                                     <div class="sim-meter-row">
                                         <span>Cardíaca média</span>
                                         <span id="meterHeartLabel">78 bpm</span>
                                     </div>
-                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterHeart" style="width:55%"></span></div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterHeart" data-fill="55"></span></div>
                                 </div>
                                 <div class="sim-meter">
                                     <div class="sim-meter-row">
                                         <span>Sono/recuperação</span>
                                         <span id="meterSleepLabel">83/100</span>
                                     </div>
-                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterSleep" style="width:83%"></span></div>
+                                    <div class="sim-meter-bar"><span class="sim-meter-fill sim-meter-fill-blue" id="meterSleep" data-fill="83"></span></div>
                                 </div>
                             </details>
 
@@ -423,6 +423,7 @@
     <script src="js/api/simulator.js?v=structure-v1"></script>
     <script src="js/api/timeseries.js?v=structure-v1"></script>
     <script src="js/dashboard/clock.js?v=structure-v1"></script>
+    <script src="js/dashboard/environment.js?v=structure-v1"></script>
     <script src="js/dashboard/charts.js?v=structure-v1"></script>
     <script src="js/dashboard/crew.js?v=structure-v1"></script>
     <script src="js/dashboard/ticks.js?v=structure-v1"></script>

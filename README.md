@@ -11,7 +11,7 @@
   <a href="#python">Python</a> |
   <a href="#documentacao">Documentação</a> |
   <a href="#como-rodar">Como rodar</a> |
-  <a href="#time">Time</a>
+  <a href="#time">Autores</a>
 </p>
 
 <p align="center">
@@ -101,6 +101,17 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - simulador de eventos com intensidade ajustável;
 - playlist de vídeos do ambiente lunar;
 - assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos.
+
+### Imagens, Ícones e Mídias
+
+| Recurso | Caminho | Uso |
+|---|---|---|
+| Logo principal | `FrontEnd/assets/media/logos/logo-aura.png` | Identidade visual no cabeçalho das páginas. |
+| Ícone AURA | `FrontEnd/assets/media/logos/aura-icon.svg` | Ícone vetorial do projeto. |
+| Banner do README | `FrontEnd/assets/media/logos/aura-readme-banner.svg` | Imagem de apresentação no GitHub. |
+| Fotos do time | `FrontEnd/assets/media/team/` | Cards da página de integrantes. |
+| Avatares simulados | `FrontEnd/assets/media/avatars/` | Cards da tripulação no dashboard. |
+| Vídeos do ambiente lunar | `FrontEnd/assets/media/videos/` | Playlist visual do painel operacional. |
 
 ---
 
@@ -290,13 +301,13 @@ Na última verificação local, a suíte Python passou com **42 testes**.
 
 ---
 
-## <a id="time"></a>Time
+## <a id="time"></a>Autores e Créditos
 
-| Integrante | RM | Papel |
-|---|---:|---|
-| Carlos Henrique De Melo Franco | 569868 | Desenvolvedor Full Stack |
-| Murilo Almeida Rodrigues de Souza | 573977 | Integrante |
-| Henrique Bonachela de Carvalho Carabante | 573620 | Integrante |
+| Foto | Integrante | RM | Turma | Papel | GitHub | LinkedIn |
+|---|---|---:|---|---|---|---|
+| <img src="FrontEnd/assets/media/team/carlos.jpg" alt="Carlos Henrique De Melo Franco" width="72"> | Carlos Henrique De Melo Franco | 569868 | TDSPH | Desenvolvedor Full Stack | [francosdev](https://github.com/francosdev) | [carlos-franco-devs](https://linkedin.com/in/carlos-franco-devs) |
+| <img src="FrontEnd/assets/media/team/murilo.jpg" alt="Murilo Almeida Rodrigues de Souza" width="72"> | Murilo Almeida Rodrigues de Souza | 573977 | TDSPH | Desenvolvedor Full Stack | [murilo-a-souza](https://github.com/murilo-a-souza) | [murilo-a-souza](https://linkedin.com/in/murilo-a-souza) |
+| <img src="FrontEnd/assets/media/team/henrique.jpg" alt="Henrique Bonachela de Carvalho Carabante" width="72"> | Henrique Bonachela de Carvalho Carabante | 573620 | TDSPH | Desenvolvedor Full Stack | [henriquebonachela](https://github.com/henriquebonachela) | [henrique-bonachela](https://linkedin.com/in/henrique-bonachela) |
 
 ---
 
