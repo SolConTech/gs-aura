@@ -24,7 +24,7 @@ import persistencia
 # -----------------------------------------------------------------------------
 
 LARGURA_MENU   = 60   # telas de formulario e mensagens
-LARGURA_TABELA = 70   # telas com colunas (listagem, relatorio, alertas)
+LARGURA_TABELA = 78   # telas com colunas (listagem, relatorio, busca)
 
 
 def imprimir_titulo(titulo, largura=LARGURA_MENU):
@@ -43,6 +43,54 @@ def pausar_menu():
 
 
 # -----------------------------------------------------------------------------
+# FUNCAO: ler_inteiro_ou_voltar
+# -----------------------------------------------------------------------------
+# Le um inteiro do usuario. Se ele digitar 0, devolve None para sinalizar
+# "voltar ao menu". Repete enquanto a entrada nao for um inteiro valido.
+# Usada nos prompts de ID, onde 0 nunca e um valor valido.
+# -----------------------------------------------------------------------------
+def ler_inteiro_ou_voltar(prompt):
+    while True:
+        entrada = input(prompt).strip()
+        if entrada == "0":
+            return None
+        try:
+            return int(entrada)
+        except ValueError:
+            print("Entrada inválida. Digite um número inteiro (ou 0 para voltar).")
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: ler_texto_ou_voltar
+# -----------------------------------------------------------------------------
+# Le um texto do usuario. Se ele digitar 0, devolve None ("voltar"). Repete
+# enquanto o texto nao tiver pelo menos `minimo` caracteres.
+# -----------------------------------------------------------------------------
+def ler_texto_ou_voltar(prompt, minimo):
+    while True:
+        entrada = input(prompt).strip()
+        if entrada == "0":
+            return None
+        if len(entrada) >= minimo:
+            return entrada
+        print(f"Entrada inválida. Use pelo menos {minimo} caracteres (ou 0 para voltar).")
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: ler_inteiro
+# -----------------------------------------------------------------------------
+# Le um inteiro do usuario. A interface valida somente o tipo; as faixas
+# clinicas dos campos biometricos ficam concentradas em logica.py.
+# -----------------------------------------------------------------------------
+def ler_inteiro(prompt):
+    while True:
+        try:
+            return int(input(prompt).strip())
+        except ValueError:
+            print("Entrada inválida. Digite apenas números inteiros.")
+
+
+# -----------------------------------------------------------------------------
 # FUNCAO: notificar_carregamento
 # -----------------------------------------------------------------------------
 # Mostra ao operador, no boot, de onde vieram os dados. Recebe o codigo de
@@ -51,11 +99,35 @@ def pausar_menu():
 def notificar_carregamento(status):
     match status:
         case "ok":
-            print("\n[AURA] Dados da missao carregados do arquivo.")
+            print("[AURA] Dados da missão carregados do arquivo local.")
         case "novo":
-            print("\n[AURA] Nenhum dado salvo. Iniciando com a tripulacao padrao.")
+            print("[AURA] Nenhum dado salvo. Iniciando com a tripulação padrão.")
         case "erro":
-            print("\n[AURA] Arquivo de dados invalido/corrompido. Usando tripulacao padrao.")
+            print("[AURA] Arquivo de dados inválido/corrompido. Usando tripulação padrão.")
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: notificar_api_ok
+# -----------------------------------------------------------------------------
+# Avisa que a tripulacao veio da API real de astronautas no espaco. Faz a
+# concordancia de numero (1 astronauta / N astronautas).
+# -----------------------------------------------------------------------------
+def notificar_api_ok(quantidade):
+    plural = "astronauta" if quantidade == 1 else "astronautas"
+    print(f"\n[AURA] Tripulação obtida da API: {quantidade} {plural} no espaço agora.")
+    print("[AURA] Função e biometria simuladas para esta missão.")
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: notificar_api_falhou
+# -----------------------------------------------------------------------------
+# Avisa que a API nao respondeu e que o sistema vai usar os dados locais.
+# -----------------------------------------------------------------------------
+def notificar_api_falhou(status):
+    if status == "offline":
+        print("\n[AURA] Sem conexão com a API (offline?). Usando dados locais.")
+    else:
+        print("\n[AURA] A API respondeu em formato inesperado. Usando dados locais.")
 
 
 # -----------------------------------------------------------------------------
@@ -66,7 +138,7 @@ def notificar_carregamento(status):
 # -----------------------------------------------------------------------------
 def avisar_falha_ao_salvar():
     if not persistencia.salvar_dados():
-        print("Aviso: nao foi possivel gravar os dados em disco.")
+        print("Aviso: não foi possível gravar os dados em disco.")
 
 
 # -----------------------------------------------------------------------------
@@ -79,13 +151,13 @@ def exibir_menu():
     print("         MONITORAMENTO ESPACIAL")
     print("=" * 44)
     print("[1] Sobre o AURA")
-    print("[2] Cadastrar leitura biometrica")
-    print("[3] Listar status da tripulacao")
+    print("[2] Cadastrar leitura biométrica")
+    print("[3] Listar status da tripulação")
     print("[4] Analisar tripulante em risco")
-    print("[5] Gerar relatorio da missao")
+    print("[5] Gerar relatório da missão")
     print("[6] Buscar tripulantes por status")
-    print("[7] Historico de alertas da missao")
-    print("[8] Gerenciar tripulacao")
+    print("[7] Histórico de alertas da missão")
+    print("[8] Gerenciar tripulação")
     print("[0] Encerrar sistema")
     print("=" * 44)
 
@@ -99,11 +171,11 @@ def sobre_aura():
     print("                      SOBRE O AURA")
     print("=" * 60)
     # Descricao em ate 5 linhas, conforme exigencia do documento FIAP.
-    print("O AURA e um sistema de monitoramento emocional para tripulacoes")
-    print("em missoes espaciais extremas - estacoes orbitais e habitats")
-    print("lunares. Coleta dados biometricos (frequencia cardiaca, cortisol")
+    print("O AURA é um sistema de monitoramento emocional para tripulações")
+    print("em missões espaciais extremas - estações orbitais e habitats")
+    print("lunares. Coleta dados biométricos (frequência cardíaca, cortisol")
     print("e qualidade do sono), classifica o estado de cada tripulante em")
-    print("estavel, alerta ou critico, e gera relatorios da missao.")
+    print("estável, alerta ou crítico, e gera relatórios da missão.")
     print("=" * 60)
     print("Projeto da disciplina Computational Thinking Using Python")
     print("FIAP - Global Solution 2026/1")
@@ -115,9 +187,9 @@ def sobre_aura():
 # FUNCAO: listar_tripulantes_disponiveis
 # -----------------------------------------------------------------------------
 def listar_tripulantes_disponiveis():
-    print("Tripulantes disponiveis:")
-    for t in dados.tripulantes:
-        print(f"  [{t[0]}] {t[1]} - {t[2]}")
+    print("Tripulantes disponíveis:")
+    for t in logica.obter_tripulantes_ativos():
+        print(f"  [{t['id']}] {t['nome']} - {t['funcao']} ({t['estacao']})")
 
 
 # -----------------------------------------------------------------------------
@@ -126,41 +198,21 @@ def listar_tripulantes_disponiveis():
 def solicitar_cadastro():
     print()
     print("=" * 60)
-    print("           CADASTRO DE LEITURA BIOMETRICA")
+    print("           CADASTRO DE LEITURA BIOMÉTRICA")
     print("=" * 60)
 
     listar_tripulantes_disponiveis()
     print("-" * 60)
 
-    # Loops independentes por campo: um erro no 3o campo nao apaga os
-    # dois primeiros - melhora a usabilidade num formulario longo.
-    while True:
-        try:
-            id_tripulante = int(input("ID do tripulante (ex: 1): "))
-            break
-        except ValueError:
-            print("Entrada invalida. Digite apenas numeros inteiros.")
+    # 0 no ID cancela e volta ao menu. Nos campos de valor abaixo nao usamos
+    # 0 como "voltar" porque 0 e um valor valido para cortisol e sono.
+    id_tripulante = ler_inteiro_ou_voltar("ID do tripulante (ex: 1, ou 0 para voltar): ")
+    if id_tripulante is None:
+        return
 
-    while True:
-        try:
-            frequencia_cardiaca = int(input("Frequencia cardiaca (bpm, ex: 72): "))
-            break
-        except ValueError:
-            print("Entrada invalida. Digite apenas numeros inteiros.")
-
-    while True:
-        try:
-            cortisol = int(input("Cortisol (nmol/L, ex: 18): "))
-            break
-        except ValueError:
-            print("Entrada invalida. Digite apenas numeros inteiros.")
-
-    while True:
-        try:
-            sono = int(input("Qualidade do sono (0-100, ex: 75): "))
-            break
-        except ValueError:
-            print("Entrada invalida. Digite apenas numeros inteiros.")
+    frequencia_cardiaca = ler_inteiro("Frequência cardíaca (bpm, ex: 72): ")
+    cortisol            = ler_inteiro("Cortisol (nmol/L, ex: 18): ")
+    sono                = ler_inteiro("Qualidade do sono (0-100, ex: 75): ")
 
     resultado = logica.cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono)
 
@@ -170,14 +222,17 @@ def solicitar_cadastro():
             print("Leitura cadastrada com sucesso.")
             avisar_falha_ao_salvar()
         case "id_invalido":
-            print(f"Falha no cadastro: o ID {id_tripulante} nao corresponde")
+            print(f"Falha no cadastro: o ID {id_tripulante} não corresponde")
             print("a nenhum tripulante. Confira a lista acima.")
+        case "tripulante_inativo":
+            print(f"Falha no cadastro: o ID {id_tripulante} pertence a um tripulante inativo.")
+            print("O histórico foi preservado, mas novas leituras só entram para tripulantes ativos.")
         case "fc_fora_de_faixa":
-            print(f"Falha no cadastro: frequencia cardiaca ({frequencia_cardiaca} bpm)")
-            print("fora da faixa plausivel (30-220 bpm).")
+            print(f"Falha no cadastro: frequência cardíaca ({frequencia_cardiaca} bpm)")
+            print("fora da faixa plausível (30-220 bpm).")
         case "cortisol_fora_de_faixa":
             print(f"Falha no cadastro: cortisol ({cortisol} nmol/L) fora")
-            print("da faixa plausivel (0-100 nmol/L).")
+            print("da faixa plausível (0-100 nmol/L).")
         case "sono_fora_de_faixa":
             print(f"Falha no cadastro: qualidade do sono ({sono}) fora")
             print("da faixa permitida (0-100).")
@@ -192,16 +247,17 @@ def solicitar_cadastro():
 # -----------------------------------------------------------------------------
 def listar_tripulacao():
     print()
-    print("=" * 70)
-    print("              STATUS ATUAL DA TRIPULACAO")
-    print("=" * 70)
-    print(f"{'ID':<4}{'NOME':<22}{'PAPEL':<26}{'STATUS':<12}")
-    print("-" * 70)
+    print("=" * LARGURA_TABELA)
+    print("STATUS ATUAL DA TRIPULAÇÃO".center(LARGURA_TABELA))
+    print("=" * LARGURA_TABELA)
+    print(f"{'ID':<4}{'NOME':<22}{'ESTAÇÃO':<14}{'FUNÇÃO':<25}{'STATUS':<10}")
+    print("-" * LARGURA_TABELA)
 
-    for t in dados.tripulantes:
-        id_t   = t[0]
-        nome   = t[1]
-        papel  = t[2]
+    for t in logica.obter_tripulantes_ativos():
+        id_t    = t["id"]
+        nome    = t["nome"]
+        funcao  = t["funcao"]
+        estacao = t["estacao"]
 
         leituras = dados.historico.get(id_t, [])
         if len(leituras) == 0:
@@ -217,9 +273,9 @@ def listar_tripulacao():
             status_texto = status.upper()
             icone = dados.ICONES_STATUS[status]
 
-        print(f"{id_t:<4}{nome:<22}{papel:<26}{icone} {status_texto:<10}")
+        print(f"{id_t:<4}{nome:<22}{estacao:<14}{funcao:<25}{icone} {status_texto:<10}")
 
-    print("=" * 70)
+    print("=" * LARGURA_TABELA)
     pausar_menu()
 
 
@@ -229,22 +285,19 @@ def listar_tripulacao():
 def solicitar_analise():
     print()
     print("=" * 60)
-    print("           ANALISE DE TRIPULANTE EM RISCO")
+    print("           ANÁLISE DE TRIPULANTE EM RISCO")
     print("=" * 60)
     listar_tripulantes_disponiveis()
     print("-" * 60)
 
-    while True:
-        try:
-            id_tripulante = int(input("ID do tripulante a analisar: "))
-            break
-        except ValueError:
-            print("Entrada invalida. Digite apenas numeros inteiros.")
+    id_tripulante = ler_inteiro_ou_voltar("ID do tripulante a analisar (ou 0 para voltar): ")
+    if id_tripulante is None:
+        return
 
     analise = logica.analisar_risco(id_tripulante)
 
     if not analise["ok"]:
-        print(f"\nNao foi possivel analisar: {analise['motivo']}.")
+        print(f"\nNão foi possível analisar: {analise['motivo']}.")
         pausar_menu()
         return
 
@@ -252,30 +305,40 @@ def solicitar_analise():
     print()
     print("=" * 60)
     print(f" TRIPULANTE: {analise['nome']}")
-    print(f" PAPEL     : {analise['papel']}")
-    print(f" LEITURAS  : {analise['total_leituras']} no historico")
+    print(f" FUNÇÃO    : {analise['funcao']}")
+    print(f" ESTAÇÃO   : {analise['estacao']}")
+    print(f" LEITURAS  : {analise['total_leituras']} no histórico")
+    ultima_leitura = dados.historico.get(id_tripulante, [{}])[-1]
+    quando = ultima_leitura.get("timestamp", "—")
+    print(f" Última leitura           : {quando}")
     print("-" * 60)
-    print(f" Media de frequencia cardiaca : {analise['media_fc']:.1f} bpm")
-    print(f" Media de cortisol            : {analise['media_cortisol']:.1f} nmol/L")
-    print(f" Media de qualidade do sono   : {analise['media_sono']:.1f} / 100")
+    print(f" Média de frequência cardíaca : {analise['media_fc']:.1f} bpm")
+    print(f" Média de cortisol            : {analise['media_cortisol']:.1f} nmol/L")
+    print(f" Média de qualidade do sono   : {analise['media_sono']:.1f} / 100")
+    indice = logica.calcular_indice(
+        analise["media_fc"],
+        analise["media_cortisol"],
+        analise["media_sono"],
+    )
+    print(f" Índice Emocional AURA    : {indice:.1f} / 100")
     print("-" * 60)
-    print(f" Status atual (ultima leitura): {dados.ICONES_STATUS[analise['status_atual']]} {analise['status_atual'].upper()}")
-    print(f" Status medio (historico)     : {icone} {analise['status_medio'].upper()}")
+    print(f" Status atual (última leitura): {dados.ICONES_STATUS[analise['status_atual']]} {analise['status_atual'].upper()}")
+    print(f" Status médio (histórico)     : {icone} {analise['status_medio'].upper()}")
     # Tendencia compara ultima leitura vs media - ajuda o avaliador a
     # entender se o quadro esta evoluindo ou regredindo.
     tendencias_texto = {
-        "melhorando": "MELHORANDO (quadro melhor que a media)",
-        "piorando":   "PIORANDO (quadro pior que a media)",
-        "estavel":    "ESTAVEL (em linha com a media)",
+        "melhorando": "MELHORANDO (quadro melhor que a média)",
+        "piorando":   "PIORANDO (quadro pior que a média)",
+        "estavel":    "ESTÁVEL (em linha com a média)",
     }
-    print(f" Tendencia (atual vs media)   : {tendencias_texto[analise['tendencia']]}")
+    print(f" Tendência (atual vs média)   : {tendencias_texto[analise['tendencia']]}")
     print("-" * 60)
 
     if len(analise["metricas_alteradas"]) == 0:
-        print(" Metricas alteradas           : nenhuma")
+        print(" Métricas alteradas           : nenhuma")
     else:
         alteradas_str = ", ".join(analise["metricas_alteradas"])
-        print(f" Metricas alteradas           : {alteradas_str}")
+        print(f" Métricas alteradas           : {alteradas_str}")
 
     print("-" * 60)
 
@@ -283,12 +346,22 @@ def solicitar_analise():
         case "stable":
             recomendacao = "Continuar monitoramento de rotina."
         case "alert":
-            recomendacao = "Atencao redobrada - revisar carga de trabalho e sono."
+            recomendacao = "Atenção redobrada - revisar carga de trabalho e sono."
         case "critical":
-            recomendacao = "Intervencao imediata - acionar protocolo medico."
+            recomendacao = "Intervenção imediata - acionar protocolo médico."
         case _:
             recomendacao = "Status desconhecido."
-    print(f" Recomendacao: {recomendacao}")
+    print(f" Recomendação: {recomendacao}")
+    intervencao = logica.recomendar_intervencao(
+        analise["status_medio"],
+        analise["metricas_alteradas"],
+    )
+    print()
+    print(" INTERVENÇÃO AMBIENTAL RECOMENDADA:")
+    print(f"   Protocolo  : {intervencao['protocolo']}")
+    print(f"   Tipo       : {intervencao['tipo']}")
+    print(f"   Intensidade: {intervencao['intensidade']}")
+    print(f"   Ação       : {intervencao['acao']}")
     print("=" * 60)
 
     pausar_menu()
@@ -307,32 +380,34 @@ def imprimir_relatorio(dados_relatorio):
 
     print()
     print("=" * 70)
-    print("              RELATORIO CONSOLIDADO DA MISSAO")
+    print("              RELATÓRIO CONSOLIDADO DA MISSÃO")
     print("=" * 70)
     print(f" Tripulantes ativos     : {dados_relatorio['total_tripulantes']}")
+    print(f" Tripulantes inativos   : {dados_relatorio['total_inativos']}")
     print(f" Leituras coletadas     : {dados_relatorio['total_leituras']}")
-    print(f" Alertas historicos     : {dados_relatorio['total_alertas_historicos']}")
-    print(f" Tripulacao saudavel    : {dados_relatorio['percentual_saudavel']:.1f}%")
-    print(f" Diagnostico da missao  : {dados.ICONES_STATUS[dados_relatorio['diagnostico_status']]} {dados_relatorio['diagnostico']}")
-    print(f" Nivel geral de risco   : {dados_relatorio['nivel_risco']}")
+    print(f" Alertas históricos     : {dados_relatorio['total_alertas_historicos']}")
+    print(f" Tripulação saudável    : {dados_relatorio['percentual_saudavel']:.1f}%")
+    print(f" Diagnóstico da missão  : {dados.ICONES_STATUS[dados_relatorio['diagnostico_status']]} {dados_relatorio['diagnostico']}")
+    print(f" Nível geral de risco   : {dados_relatorio['nivel_risco']}")
     print("-" * 70)
-    print(" Distribuicao por status:")
+    print(" Distribuição por status:")
     print(f"   {dados.ICONES_STATUS['stable']} STABLE   : {contagem['stable']:>2}  ({percentuais['stable']:>5.1f}%)")
     print(f"   {dados.ICONES_STATUS['alert']} ALERT    : {contagem['alert']:>2}  ({percentuais['alert']:>5.1f}%)")
     print(f"   {dados.ICONES_STATUS['critical']} CRITICAL : {contagem['critical']:>2}  ({percentuais['critical']:>5.1f}%)")
     print("-" * 70)
-    print(" Status individual:")
+    print(" Status individual (função):")
     for linha in dados_relatorio["linhas"]:
         print(linha)
     print("-" * 70)
 
     if maior_risco is not None:
         print(" Tripulante de maior risco:")
-        print(f"   {dados.ICONES_STATUS[maior_risco['status']]} {maior_risco['nome']} ({maior_risco['papel']})")
-        print(f"   Status medio: {maior_risco['status'].upper()}")
-        print(f"   Metricas alteradas: {maior_risco['alteradas']}")
+        print(f"   {dados.ICONES_STATUS[maior_risco['status']]} {maior_risco['nome']} ({maior_risco['funcao']})")
+        print(f"   Status médio: {maior_risco['status'].upper()}")
+        print(f"   Métricas alteradas: {maior_risco['alteradas']}")
+        print(f"   Índice Emocional AURA: {maior_risco['indice']:.1f} / 100")
     else:
-        print(" Nao ha dados suficientes para identificar tripulante de maior risco.")
+        print(" Não há dados suficientes para identificar tripulante de maior risco.")
 
     print("=" * 70)
 
@@ -355,15 +430,16 @@ def gerar_relatorio():
 # -----------------------------------------------------------------------------
 def solicitar_busca():
     print()
-    print("=" * 60)
-    print("           BUSCA DE TRIPULANTES POR STATUS")
-    print("=" * 60)
-    print("[1] 🟢 STABLE   - tripulantes estaveis")
+    print("=" * LARGURA_TABELA)
+    print("BUSCA DE TRIPULANTES POR STATUS".center(LARGURA_TABELA))
+    print("=" * LARGURA_TABELA)
+    print("[1] 🟢 STABLE   - tripulantes estáveis")
     print("[2] 🟡 ALERT    - tripulantes em alerta")
-    print("[3] 🔴 CRITICAL - tripulantes em estado critico")
-    print("-" * 60)
+    print("[3] 🔴 CRITICAL - tripulantes em estado crítico")
+    print("[0] Voltar ao menu principal")
+    print("-" * LARGURA_TABELA)
 
-    escolha = input("Escolha o status (1-3): ").strip()
+    escolha = input("Escolha o status (1-3, ou 0 para voltar): ").strip()
 
     match escolha:
         case "1":
@@ -372,30 +448,32 @@ def solicitar_busca():
             status = "alert"
         case "3":
             status = "critical"
+        case "0":
+            return
         case _:
-            print("\nOpcao invalida. Digite 1, 2 ou 3.")
+            print("\nOpção inválida. Digite 1, 2 ou 3.")
             pausar_menu()
             return
 
     resultados = logica.buscar_por_status(status)
 
     print()
-    print("=" * 60)
+    print("=" * LARGURA_TABELA)
     print(f" RESULTADO DA BUSCA: {dados.ICONES_STATUS[status]} {status.upper()}")
-    print("=" * 60)
+    print("=" * LARGURA_TABELA)
 
     if len(resultados) == 0:
         print(f" Nenhum tripulante encontrado com status {status.upper()}.")
     else:
         print(f" {len(resultados)} tripulante(s) encontrado(s):")
-        print("-" * 60)
-        print(f" {'ID':<4}{'NOME':<22}{'PAPEL':<26}{'STATUS':<10}")
-        print("-" * 60)
+        print("-" * LARGURA_TABELA)
+        print(f" {'ID':<4}{'NOME':<22}{'ESTAÇÃO':<14}{'FUNÇÃO':<25}{'STATUS':<10}")
+        print("-" * LARGURA_TABELA)
         for r in resultados:
             icone = dados.ICONES_STATUS[r["status_atual"]]
-            print(f" {r['id']:<4}{r['nome']:<22}{r['papel']:<26}{icone} {r['status_atual'].upper()}")
+            print(f" {r['id']:<4}{r['nome']:<22}{r['estacao']:<14}{r['funcao']:<25}{icone} {r['status_atual'].upper()}")
 
-    print("=" * 60)
+    print("=" * LARGURA_TABELA)
     pausar_menu()
 
 
@@ -406,24 +484,26 @@ def listar_alertas():
     alertas = logica.obter_alertas()
 
     print()
-    print("=" * 70)
-    print("            HISTORICO DE ALERTAS DA MISSAO")
-    print("=" * 70)
+    print("=" * 78)
+    print("            HISTÓRICO DE ALERTAS DA MISSÃO")
+    print("=" * 78)
 
     if len(alertas) == 0:
-        print(" Nenhum alerta registrado na missao ate o momento.")
-        print(" Todas as leituras coletadas estavam em estado estavel.")
+        print(" Nenhum alerta registrado na missão até o momento.")
+        print(" Todas as leituras coletadas estavam em estado estável.")
     else:
         print(f" Total de alertas registrados: {len(alertas)}")
-        print("-" * 70)
-        print(f" {'#':<4}{'TRIPULANTE':<24}{'STATUS':<14}{'LEITURA':<10}")
-        print("-" * 70)
+        print("-" * 78)
+        print(f" {'#':<4}{'TRIPULANTE':<24}{'STATUS':<14}{'LEITURA':<10}{'QUANDO':<18}")
+        print("-" * 78)
         for i, a in enumerate(alertas, start=1):
             icone = dados.ICONES_STATUS[a["status"]]
             status_texto = f"{icone} {a['status'].upper()}"
-            print(f" {i:<4}{a['nome']:<24}{status_texto:<14}#{a['numero_leitura']}")
+            quando = a.get("timestamp", "—")
+            leitura = f"#{a['numero_leitura']}"
+            print(f" {i:<4}{a['nome']:<24}{status_texto:<14}{leitura:<10}{quando:<18}")
 
-    print("=" * 70)
+    print("=" * 78)
     pausar_menu()
 
 
@@ -433,14 +513,14 @@ def listar_alertas():
 def solicitar_gerenciar_tripulacao():
     print()
     print("=" * 60)
-    print("              GERENCIAR TRIPULACAO")
+    print("              GERENCIAR TRIPULAÇÃO")
     print("=" * 60)
     print("[1] Adicionar tripulante")
-    print("[2] Remover tripulante")
+    print("[2] Inativar tripulante")
     print("[0] Voltar ao menu principal")
     print("-" * 60)
 
-    escolha = input("Escolha uma opcao: ").strip()
+    escolha = input("Escolha uma opção: ").strip()
 
     match escolha:
         case "1":
@@ -449,87 +529,84 @@ def solicitar_gerenciar_tripulacao():
             print(" CADASTRO DE NOVO TRIPULANTE")
             imprimir_separador()
 
-            # Loops independentes: erro no papel nao apaga o nome ja
-            # informado. Minimo de 3 caracteres evita dados degenerados
-            # ("a", "x", " ", etc).
-            while True:
-                nome = input("Nome do tripulante: ").strip()
-                if len(nome) >= 3:
-                    break
-                print("Entrada invalida. O nome precisa ter pelo menos 3 caracteres.")
+            # Cada campo aceita 0 para cancelar e voltar ao menu.
+            nome = ler_texto_ou_voltar("Nome do tripulante (ou 0 para voltar): ", 3)
+            if nome is None:
+                return
+            funcao = ler_texto_ou_voltar("Função na missão (ou 0 para voltar): ", 3)
+            if funcao is None:
+                return
+            estacao = ler_texto_ou_voltar("Estação/nave (ou 0 para voltar): ", 2)
+            if estacao is None:
+                return
 
-            while True:
-                papel = input("Papel/funcao na missao: ").strip()
-                if len(papel) >= 3:
-                    break
-                print("Entrada invalida. O papel precisa ter pelo menos 3 caracteres.")
-
-            resultado = logica.adicionar_tripulante(nome, papel)
+            resultado = logica.adicionar_tripulante(nome, funcao, estacao)
 
             print()
             if resultado["ok"]:
-                print(f"Tripulante cadastrado com sucesso. ID atribuido: {resultado['id']}")
+                if resultado.get("reativado"):
+                    print(f"Tripulante reativado com sucesso. ID preservado: {resultado['id']}")
+                else:
+                    print(f"Tripulante cadastrado com sucesso. ID atribuído: {resultado['id']}")
                 avisar_falha_ao_salvar()
             else:
                 match resultado["motivo"]:
                     case "nome_duplicado":
-                        print(f"Falha no cadastro: ja existe um tripulante chamado '{nome}'.")
+                        print(f"Falha no cadastro: já existe um tripulante chamado '{nome}'.")
                         print("Use outro nome ou diferencie por sobrenome.")
                     case "nome_curto":
                         print("Falha no cadastro: o nome precisa ter pelo menos 3 caracteres.")
-                    case "papel_curto":
-                        print("Falha no cadastro: o papel precisa ter pelo menos 3 caracteres.")
+                    case "funcao_curta":
+                        print("Falha no cadastro: a função precisa ter pelo menos 3 caracteres.")
+                    case "estacao_curta":
+                        print("Falha no cadastro: a estação precisa ter pelo menos 2 caracteres.")
                     case _:
                         print(f"Falha no cadastro: motivo desconhecido ({resultado['motivo']}).")
 
         case "2":
             print()
             imprimir_separador()
-            print(" REMOCAO DE TRIPULANTE")
+            print(" INATIVAÇÃO DE TRIPULANTE")
             imprimir_separador()
             listar_tripulantes_disponiveis()
             imprimir_separador()
 
-            while True:
-                try:
-                    id_tripulante = int(input("ID do tripulante a remover: "))
-                    break
-                except ValueError:
-                    print("Entrada invalida. Digite apenas numeros inteiros.")
+            id_tripulante = ler_inteiro_ou_voltar("ID do tripulante a inativar (ou 0 para voltar): ")
+            if id_tripulante is None:
+                return
 
-            # Procura o nome para mostrar na confirmacao - ajuda o
+            # Procura o tripulante para mostrar a confirmacao - ajuda o
             # operador a perceber se digitou o ID errado.
-            nome_alvo = None
-            for t in dados.tripulantes:
-                if t[0] == id_tripulante:
-                    nome_alvo = t[1]
-                    break
+            tripulante_alvo = logica.obter_tripulante_por_id(id_tripulante)
+            nome_alvo = tripulante_alvo["nome"] if tripulante_alvo is not None else None
 
             print()
             if nome_alvo is None:
-                print(f"Falha na remocao: o ID {id_tripulante} nao corresponde")
-                print("a nenhum tripulante.")
+                print(f"Falha na inativação: o ID {id_tripulante} não corresponde")
+                print("a nenhum tripulante ativo.")
             else:
-                # Confirmacao explicita: remocao e irreversivel (apaga
-                # tambem o historico de leituras), entao exigimos "s"
-                # explicito. Qualquer outra resposta cancela.
-                confirmacao = input(f"Confirma remocao de '{nome_alvo}' (ID {id_tripulante})? (s/n): ").strip().lower()
+                # Remocao logica: o tripulante sai das operacoes atuais, mas
+                # leituras e alertas permanecem para auditoria da missao.
+                confirmacao = input(f"Confirma inativação de '{nome_alvo}' (ID {id_tripulante})? (s/n): ").strip().lower()
                 if confirmacao != "s":
-                    print("\nRemocao cancelada pelo usuario.")
+                    print("\nInativação cancelada pelo usuário.")
                 else:
                     resultado = logica.remover_tripulante(id_tripulante)
                     print()
                     match resultado:
                         case "ok":
-                            print(f"Tripulante '{nome_alvo}' (ID {id_tripulante}) removido com sucesso.")
+                            print(f"Tripulante '{nome_alvo}' (ID {id_tripulante}) inativado com sucesso.")
+                            print("Histórico biométrico e alertas foram preservados.")
                             avisar_falha_ao_salvar()
+                        case "ja_inativo":
+                            print(f"Tripulante '{nome_alvo}' (ID {id_tripulante}) já estava inativo.")
                         case _:
-                            print(f"Falha na remocao: motivo desconhecido ({resultado}).")
+                            print(f"Falha na inativação: motivo desconhecido ({resultado}).")
 
         case "0":
             return
 
         case _:
-            print("\nOpcao invalida. Digite 1, 2 ou 0.")
+            print("\nOpção inválida. Digite 1, 2 ou 0.")
 
     pausar_menu()

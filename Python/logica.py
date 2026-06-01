@@ -8,12 +8,111 @@
 #              tripulacao), sem imprimir nada na tela. Toda a impressao fica
 #              em interface.py - assim a logica pode ser testada isolada do I/O.
 #
-# O estado (tripulantes, historico, alertas) vive em dados.py. Acessamos via
-# "dados.<nome>" de proposito: assim remover_tripulante consegue REATRIBUIR
-# dados.tripulantes e a mudanca fica visivel para todos os modulos.
+# O estado (tripulantes, historico, alertas) vive em dados.py. Remocoes sao
+# logicas: marcamos ativo=False e preservamos historico para auditoria.
 # =============================================================================
 
+import random
+from datetime import datetime
+
 import dados
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: gerar_leitura_simulada
+# -----------------------------------------------------------------------------
+# Cria uma leitura biometrica simulada e plausivel. A API de astronautas traz
+# apenas nome e nave - nao ha biometria publica real. Geramos valores dentro
+# de faixas que vao do saudavel ao critico para que o painel pareca uma missao
+# viva e exercite a classificacao de status (verde/amarelo/vermelho).
+# -----------------------------------------------------------------------------
+def gerar_leitura_simulada():
+    return {
+        "frequencia_cardiaca": random.randint(58, 130),
+        "cortisol":            random.randint(10, 35),
+        "qualidade_sono":      random.randint(40, 95),
+        "timestamp":           datetime.now().strftime("%Y-%m-%d %H:%M"),
+    }
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: gerar_funcao_simulada
+# -----------------------------------------------------------------------------
+# Sorteia um cargo de missao da lista dados.FUNCOES. A API de astronautas so
+# informa nome e nave - nao o cargo -, entao simulamos a funcao de cada um.
+# -----------------------------------------------------------------------------
+def gerar_funcao_simulada():
+    return random.choice(dados.FUNCOES)
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: definir_tripulacao
+# -----------------------------------------------------------------------------
+# Substitui a tripulacao em memoria pela lista (id, nome, estacao) recebida da
+# API, PRESERVANDO o que o operador ja acumulou. Antes de trocar o roster,
+# indexamos o estado atual por nome (case-insensitive) para reaproveitar:
+#   * o historico de leituras ja salvo em disco (carregado no boot); e
+#   * a funcao/cargo definida antes.
+# So quem e inedito (nome que ainda nao existia) recebe funcao simulada e uma
+# leitura biometrica inicial - assim as telas de analise/relatorio ja tem dados.
+# Sem este merge, todo boot online descartava o historico local e cada
+# tripulante voltava a ter uma unica leitura. O estado final guarda dicionarios
+# com id, nome, funcao e estacao.
+# -----------------------------------------------------------------------------
+def definir_tripulacao(tripulacao):
+    funcao_por_nome = {}
+    historico_por_nome = {}
+    ativo_por_nome = {}
+    inativos_preservados = []
+    for t in dados.tripulantes:
+        nome_lower = t["nome"].strip().lower()
+        funcao_por_nome[nome_lower] = t["funcao"]
+        historico_por_nome[nome_lower] = dados.historico.get(t["id"], [])
+        ativo_por_nome[nome_lower] = t.get("ativo", True)
+        if not t.get("ativo", True):
+            inativos_preservados.append(t.copy())
+
+    dados.tripulantes = []
+    dados.historico = {}
+    nomes_api = set()
+    for id_t, nome, estacao in tripulacao:
+        nome_lower = nome.strip().lower()
+        nomes_api.add(nome_lower)
+        # Reaproveita a funcao ja conhecida; so simula para nome inedito.
+        funcao = funcao_por_nome.get(nome_lower) or gerar_funcao_simulada()
+        dados.tripulantes.append({
+            "id":      id_t,
+            "nome":    nome,
+            "funcao":  funcao,
+            "estacao": estacao,
+            "ativo":   ativo_por_nome.get(nome_lower, True),
+        })
+        # Reaproveita o historico salvo; tripulante novo entra com 1 leitura.
+        leituras_antigas = historico_por_nome.get(nome_lower)
+        if leituras_antigas:
+            dados.historico[id_t] = list(leituras_antigas)
+        else:
+            dados.historico[id_t] = [gerar_leitura_simulada()]
+
+    ids_usados = [t["id"] for t in dados.tripulantes]
+    proximo_id = max(ids_usados) + 1 if ids_usados else 1
+    for t in inativos_preservados:
+        nome_lower = t["nome"].strip().lower()
+        if nome_lower in nomes_api:
+            continue
+        id_antigo = t["id"]
+        if id_antigo in ids_usados:
+            while proximo_id in ids_usados:
+                proximo_id += 1
+            id_final = proximo_id
+            proximo_id += 1
+        else:
+            id_final = id_antigo
+        t["id"] = id_final
+        t["ativo"] = False
+        dados.tripulantes.append(t)
+        dados.historico[id_final] = list(historico_por_nome.get(nome_lower, []))
+        ids_usados.append(id_final)
 
 
 # -----------------------------------------------------------------------------
@@ -42,6 +141,138 @@ def calcular_status(fc, cortisol, sono):
 
 
 # -----------------------------------------------------------------------------
+# FUNCAO: calcular_indice
+# -----------------------------------------------------------------------------
+# Calcula o Indice Emocional AURA (IEA) - score de 0 a 100 que representa
+# a saude emocional do tripulante com base nas tres metricas biometricas.
+#
+# Pesos definidos por relevancia no contexto espacial:
+#   Frequencia cardiaca : 35% - proxy direto de estresse agudo
+#   Cortisol            : 40% - hormonio do estresse, mais indicativo cronico
+#   Qualidade do sono   : 25% - fator de recuperacao e resiliencia
+#
+# O indice e SIMULADO para fins academicos. Os pesos sao razoaveis para o
+# prototipo, mas nao sao baseados em estudo clinico validado.
+#
+# Importante: calcular_status() e calcular_indice() nao medem a mesma coisa.
+# calcular_status() classifica risco por limiares clinicos (stable/alert/
+# critical); calcular_indice() gera um score continuo de bem-estar. Eles sao
+# indicadores complementares, nao equivalentes.
+# -----------------------------------------------------------------------------
+def calcular_indice(fc, cortisol, sono):
+    # FC: score maximo em 80 bpm, cai linearmente ate 0 nos extremos.
+    fc_ideal = 80
+    if fc <= fc_ideal:
+        score_fc = max(0, (fc - 30) / (fc_ideal - 30)) * 100
+    else:
+        score_fc = max(0, (220 - fc) / (220 - fc_ideal)) * 100
+
+    # Se a FC ja seria critical nos limiares clinicos, o score continuo
+    # recebe penalidade extra para nao parecer saudavel demais no relatorio.
+    if fc < 50 or fc > 120:
+        score_fc *= 0.45
+
+    # Cortisol: 0 nmol/L = 100 pontos; 100 nmol/L = 0 pontos.
+    score_cortisol = max(0, (100 - cortisol) / 100) * 100
+
+    # Sono: 0 = 0 pontos; 100 = 100 pontos.
+    score_sono = float(sono)
+
+    indice = (score_fc * 0.35) + (score_cortisol * 0.40) + (score_sono * 0.25)
+    indice = max(0, min(100, indice))
+    return round(indice, 1)
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: obter_tripulante_por_id
+# -----------------------------------------------------------------------------
+# Busca e devolve o dicionario do tripulante pelo ID. Retorna None se o ID
+# nao existir. Centraliza a busca por ID evitando loops repetidos nos modulos.
+# -----------------------------------------------------------------------------
+def obter_tripulante_por_id(id_tripulante):
+    for t in dados.tripulantes:
+        if t["id"] == id_tripulante:
+            return t
+    return None
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: tripulante_esta_ativo
+# -----------------------------------------------------------------------------
+# Retorna True quando o tripulante participa da operacao atual. Caches antigos
+# podem nao ter o campo "ativo"; nesses casos o padrao e considerar ativo.
+# -----------------------------------------------------------------------------
+def tripulante_esta_ativo(tripulante):
+    return tripulante.get("ativo", True)
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: obter_tripulantes_ativos
+# -----------------------------------------------------------------------------
+# Devolve somente tripulantes ativos. Usada por telas operacionais para que
+# tripulantes removidos logicamente nao recebam novas leituras nem entrem nos
+# indicadores atuais da missao.
+# -----------------------------------------------------------------------------
+def obter_tripulantes_ativos():
+    return [t for t in dados.tripulantes if tripulante_esta_ativo(t)]
+
+
+# -----------------------------------------------------------------------------
+# FUNCAO: recomendar_intervencao
+# -----------------------------------------------------------------------------
+# Dado o status emocional e as metricas alteradas, retorna um dicionario com
+# a intervencao ambiental recomendada pelo AURA. As intervencoes seguem as
+# 4 camadas do protocolo AURA: reducao de estimulos, reorganizacao cognitiva,
+# intervencao de comunicacao e recuperacao.
+#
+# Retorno: {"tipo": str, "intensidade": str, "acao": str, "protocolo": str}
+# -----------------------------------------------------------------------------
+def recomendar_intervencao(status, metricas_alteradas):
+    if status == "stable":
+        return {
+            "tipo":        "Monitoramento padrão",
+            "intensidade": "BAIXA",
+            "acao":        "Manter rotina. Nenhuma intervenção necessária.",
+            "protocolo":   "Camada 0 - Baseline",
+        }
+
+    tem_fc       = "frequencia_cardiaca" in metricas_alteradas
+    tem_cortisol = "cortisol" in metricas_alteradas
+    tem_sono     = "qualidade_sono" in metricas_alteradas
+
+    if status == "critical":
+        if tem_cortisol or tem_fc:
+            return {
+                "tipo":        "Intervenção de comunicação",
+                "intensidade": "CRÍTICA",
+                "acao":        "Acionar médico de bordo. Reduzir carga de trabalho imediatamente. Iluminação para modo calmo (2700K, 30%).",
+                "protocolo":   "Camada 3 - Intervenção de Comunicação",
+            }
+
+        return {
+            "tipo":        "Recuperação acelerada",
+            "intensidade": "CRÍTICA",
+            "acao":        "Iniciar protocolo de sono forçado. Temperatura do módulo para 18°C. Silêncio obrigatório no setor.",
+            "protocolo":   "Camada 4 - Recuperação",
+        }
+
+    if tem_sono and not tem_fc and not tem_cortisol:
+        return {
+            "tipo":        "Reorganização cognitiva",
+            "intensidade": "MÉDIA",
+            "acao":        "Ajustar turno de trabalho. Ativar ciclo de luz circadiana. Recomendar módulo de relaxamento guiado.",
+            "protocolo":   "Camada 2 - Reorganização Cognitiva",
+        }
+
+    return {
+        "tipo":        "Redução de estímulos",
+        "intensidade": "MÉDIA",
+        "acao":        "Reduzir notificações no setor. Iluminação para modo foco (4000K, 60%). Limitar comunicações não urgentes.",
+        "protocolo":   "Camada 1 - Redução de Estímulos",
+    }
+
+
+# -----------------------------------------------------------------------------
 # FUNCAO: registrar_alerta
 # -----------------------------------------------------------------------------
 # Centraliza a insercao em dados.alertas_missao. Identifica cada alerta pelo
@@ -51,15 +282,18 @@ def calcular_status(fc, cortisol, sono):
 # Tanto cadastrar_leitura quanto inicializar_alertas passam por aqui,
 # eliminando a chance de divergencia.
 # -----------------------------------------------------------------------------
-def registrar_alerta(id_tripulante, nome, status, numero_leitura):
+def registrar_alerta(id_tripulante, nome, status, numero_leitura, timestamp=None):
     for a in dados.alertas_missao:
         if a["id_tripulante"] == id_tripulante and a["numero_leitura"] == numero_leitura:
             return False
+    if timestamp is None:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     dados.alertas_missao.append({
         "id_tripulante":  id_tripulante,
         "nome":           nome,
         "status":         status,
         "numero_leitura": numero_leitura,
+        "timestamp":      timestamp,
     })
     return True
 
@@ -78,9 +312,11 @@ def registrar_alerta(id_tripulante, nome, status, numero_leitura):
 # mostre mensagens especificas ao usuario sem precisar repetir as regras.
 # -----------------------------------------------------------------------------
 def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
-    ids_existentes = [t[0] for t in dados.tripulantes]
-    if id_tripulante not in ids_existentes:
+    tripulante = obter_tripulante_por_id(id_tripulante)
+    if tripulante is None:
         return "id_invalido"
+    if not tripulante_esta_ativo(tripulante):
+        return "tripulante_inativo"
 
     # Faixas amplas, mas o suficiente para barrar digitacao absurda
     # (numeros negativos, valores impossiveis em humano vivo, etc.).
@@ -93,8 +329,9 @@ def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
 
     leitura = {
         "frequencia_cardiaca": frequencia_cardiaca,
-        "cortisol": cortisol,
-        "qualidade_sono": sono,
+        "cortisol":            cortisol,
+        "qualidade_sono":      sono,
+        "timestamp":           datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
     dados.historico[id_tripulante].append(leitura)
 
@@ -105,14 +342,9 @@ def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
     # propriamente dita (e a dedup) vive em registrar_alerta.
     status_leitura = calcular_status(frequencia_cardiaca, cortisol, sono)
     if status_leitura == "alert" or status_leitura == "critical":
-        nome_tripulante = ""
-        for t in dados.tripulantes:
-            if t[0] == id_tripulante:
-                nome_tripulante = t[1]
-                break
         registrar_alerta(
             id_tripulante,
-            nome_tripulante,
+            tripulante["nome"],
             status_leitura,
             len(dados.historico[id_tripulante]),
         )
@@ -127,18 +359,13 @@ def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
 # status medio, metricas alteradas e tendencia. Nao imprime nada.
 # -----------------------------------------------------------------------------
 def analisar_risco(id_tripulante):
-    tripulante_encontrado = None
-    for t in dados.tripulantes:
-        if t[0] == id_tripulante:
-            tripulante_encontrado = t
-            break
-
+    tripulante_encontrado = obter_tripulante_por_id(id_tripulante)
     if tripulante_encontrado is None:
         return {"ok": False, "motivo": "tripulante inexistente"}
 
     leituras = dados.historico.get(id_tripulante, [])
     if len(leituras) == 0:
-        return {"ok": False, "motivo": "sem leituras no historico"}
+        return {"ok": False, "motivo": "sem leituras no histórico"}
 
     # Medias por acumuladores - puro Python, sem bibliotecas.
     soma_fc       = 0
@@ -188,8 +415,9 @@ def analisar_risco(id_tripulante):
 
     return {
         "ok": True,
-        "nome": tripulante_encontrado[1],
-        "papel": tripulante_encontrado[2],
+        "nome": tripulante_encontrado["nome"],
+        "funcao": tripulante_encontrado["funcao"],
+        "estacao": tripulante_encontrado["estacao"],
         "total_leituras": total,
         "media_fc": media_fc,
         "media_cortisol": media_cortisol,
@@ -227,17 +455,18 @@ def calcular_relatorio():
     linhas = []
     maior_risco = None
 
-    for t in dados.tripulantes:
-        id_t  = t[0]
-        nome  = t[1]
-        papel = t[2]
+    tripulantes_ativos = obter_tripulantes_ativos()
+    for t in tripulantes_ativos:
+        id_t   = t["id"]
+        nome   = t["nome"]
+        funcao = t["funcao"]
 
         analise = analisar_risco(id_t)
 
         # Sem dados entra no relatorio, mas nao conta para estatistica de
         # status (nao da pra classificar quem nao tem dados).
         if not analise["ok"]:
-            linhas.append(f"  {nome:<22}{papel:<26}sem dados")
+            linhas.append(f"  {nome:<22}{funcao:<26}sem dados")
             continue
 
         status = analise["status_medio"]
@@ -245,9 +474,17 @@ def calcular_relatorio():
         total_leituras   += analise["total_leituras"]
 
         icone = dados.ICONES_STATUS[status]
+        # Concordancia de numero: "1 leitura" no singular, "N leituras" no plural.
+        n_leituras = analise["total_leituras"]
+        unidade = "leitura" if n_leituras == 1 else "leituras"
+        indice = calcular_indice(
+            analise["media_fc"],
+            analise["media_cortisol"],
+            analise["media_sono"],
+        )
         linhas.append(
-            f"  {nome:<22}{papel:<26}{icone} {status.upper():<9}"
-            f"({analise['total_leituras']} leituras)"
+            f"  {nome:<22}{funcao:<26}{icone} {status.upper():<9}"
+            f"({n_leituras} {unidade})  IEA: {indice:.0f}"
         )
 
         # Criterio de "maior risco" em camadas:
@@ -261,10 +498,11 @@ def calcular_relatorio():
         candidato = {
             "id":        id_t,
             "nome":      nome,
-            "papel":     papel,
+            "funcao":    funcao,
             "status":    status,
             "score":     score,
             "alteradas": n_altered,
+            "indice":    indice,
         }
         if maior_risco is None:
             maior_risco = candidato
@@ -276,13 +514,13 @@ def calcular_relatorio():
     # Diagnostico coletivo segue a mesma logica do calcular_status: basta
     # UM tripulante critico para a missao inteira ser "CRITICA".
     if contagem["critical"] > 0:
-        diagnostico = "CRITICA"
+        diagnostico = "CRÍTICA"
         diagnostico_status = "critical"
     elif contagem["alert"] > 0:
         diagnostico = "EM ALERTA"
         diagnostico_status = "alert"
     else:
-        diagnostico = "ESTAVEL"
+        diagnostico = "ESTÁVEL"
         diagnostico_status = "stable"
 
     total_classificado = contagem["stable"] + contagem["alert"] + contagem["critical"]
@@ -303,12 +541,13 @@ def calcular_relatorio():
     if contagem["critical"] > 0 or percentuais["alert"] >= 50:
         nivel_risco = "ALTO RISCO"
     elif contagem["alert"] > 0:
-        nivel_risco = "MEDIO RISCO"
+        nivel_risco = "MÉDIO RISCO"
     else:
         nivel_risco = "BAIXO RISCO"
 
     return {
-        "total_tripulantes":        len(dados.tripulantes),
+        "total_tripulantes":        len(tripulantes_ativos),
+        "total_inativos":           len(dados.tripulantes) - len(tripulantes_ativos),
         "total_leituras":           total_leituras,
         "total_alertas_historicos": len(dados.alertas_missao),
         "contagem":                 contagem,
@@ -334,10 +573,11 @@ def calcular_relatorio():
 # -----------------------------------------------------------------------------
 def buscar_por_status(status):
     encontrados = []
-    for t in dados.tripulantes:
-        id_t  = t[0]
-        nome  = t[1]
-        papel = t[2]
+    for t in obter_tripulantes_ativos():
+        id_t    = t["id"]
+        nome    = t["nome"]
+        funcao  = t["funcao"]
+        estacao = t["estacao"]
 
         leituras = dados.historico.get(id_t, [])
         if len(leituras) == 0:
@@ -354,7 +594,8 @@ def buscar_por_status(status):
             encontrados.append({
                 "id":           id_t,
                 "nome":         nome,
-                "papel":        papel,
+                "funcao":       funcao,
+                "estacao":      estacao,
                 "status_atual": status_atual,
             })
 
@@ -387,8 +628,8 @@ def obter_alertas():
 # -----------------------------------------------------------------------------
 def inicializar_alertas():
     for t in dados.tripulantes:
-        id_t = t[0]
-        nome = t[1]
+        id_t = t["id"]
+        nome = t["nome"]
         leituras = dados.historico.get(id_t, [])
         for i, leitura in enumerate(leituras, start=1):
             status_leitura = calcular_status(
@@ -397,7 +638,7 @@ def inicializar_alertas():
                 leitura["qualidade_sono"],
             )
             if status_leitura == "alert" or status_leitura == "critical":
-                registrar_alerta(id_t, nome, status_leitura, i)
+                registrar_alerta(id_t, nome, status_leitura, i, timestamp="boot")
 
 
 # -----------------------------------------------------------------------------
@@ -409,48 +650,65 @@ def inicializar_alertas():
 #
 # Motivos de falha:
 #   "nome_curto"      -> nome com menos de 3 caracteres
-#   "papel_curto"     -> papel com menos de 3 caracteres
+#   "funcao_curta"    -> funcao com menos de 3 caracteres
+#   "estacao_curta"   -> estacao com menos de 2 caracteres
 #   "nome_duplicado"  -> ja existe tripulante com o mesmo nome (case-insensitive)
 #
 # Quando a lista esta vazia (todos foram removidos), max() quebraria por
 # nao ter como reduzir uma sequencia vazia - dai o fallback para 1.
 # -----------------------------------------------------------------------------
-def adicionar_tripulante(nome, papel):
-    nome  = nome.strip()
-    papel = papel.strip()
+def adicionar_tripulante(nome, funcao, estacao):
+    nome    = nome.strip()
+    funcao  = funcao.strip()
+    estacao = estacao.strip()
 
     if len(nome) < 3:
         return {"ok": False, "motivo": "nome_curto"}
-    if len(papel) < 3:
-        return {"ok": False, "motivo": "papel_curto"}
+    if len(funcao) < 3:
+        return {"ok": False, "motivo": "funcao_curta"}
+    if len(estacao) < 2:
+        return {"ok": False, "motivo": "estacao_curta"}
 
     nome_lower = nome.lower()
     for t in dados.tripulantes:
-        if t[1].strip().lower() == nome_lower:
-            return {"ok": False, "motivo": "nome_duplicado"}
+        if t["nome"].strip().lower() == nome_lower:
+            if tripulante_esta_ativo(t):
+                return {"ok": False, "motivo": "nome_duplicado"}
+            t["funcao"] = funcao
+            t["estacao"] = estacao
+            t["ativo"] = True
+            dados.historico.setdefault(t["id"], [])
+            return {"ok": True, "id": t["id"], "reativado": True}
 
-    ids_existentes = [t[0] for t in dados.tripulantes]
+    ids_existentes = [t["id"] for t in dados.tripulantes]
     novo_id = max(ids_existentes) + 1 if ids_existentes else 1
-    dados.tripulantes.append((novo_id, nome, papel))
+    dados.tripulantes.append({
+        "id":      novo_id,
+        "nome":    nome,
+        "funcao":  funcao,
+        "estacao": estacao,
+        "ativo":   True,
+    })
     dados.historico[novo_id] = []
-    return {"ok": True, "id": novo_id}
+    return {"ok": True, "id": novo_id, "reativado": False}
 
 
 # -----------------------------------------------------------------------------
 # FUNCAO: remover_tripulante
 # -----------------------------------------------------------------------------
-# Altera estado global (dados.tripulantes e dados.historico). Retornos:
+# Marca o tripulante como inativo sem apagar dados. Retornos:
 #   "ok"          -> tripulante removido com sucesso
 #   "id_invalido" -> ID nao corresponde a nenhum tripulante
+#   "ja_inativo"  -> tripulante ja estava removido logicamente
 #
-# Nao mexe em alertas_missao - os alertas ja registrados permanecem como
-# parte do log historico da missao, mesmo apos o tripulante sair.
+# O historico de leituras e os alertas permanecem preservados para auditoria.
 # -----------------------------------------------------------------------------
 def remover_tripulante(id_tripulante):
-    ids_existentes = [t[0] for t in dados.tripulantes]
-    if id_tripulante not in ids_existentes:
+    tripulante = obter_tripulante_por_id(id_tripulante)
+    if tripulante is None:
         return "id_invalido"
+    if not tripulante_esta_ativo(tripulante):
+        return "ja_inativo"
 
-    dados.tripulantes = [t for t in dados.tripulantes if t[0] != id_tripulante]
-    del dados.historico[id_tripulante]
+    tripulante["ativo"] = False
     return "ok"

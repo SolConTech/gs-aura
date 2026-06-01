@@ -36,11 +36,17 @@ ARQUIVO_DADOS = os.path.join(
 # FUNCAO: _serializar
 # -----------------------------------------------------------------------------
 # Converte o estado em memoria para um dicionario pronto para virar JSON.
-# Faz a "ida": tuplas -> dicts e historico {id: [...]} -> lista plana.
+# Faz a "ida": dicionarios de tripulantes e historico {id: [...]} -> lista plana.
 # -----------------------------------------------------------------------------
 def _serializar():
     tripulantes_json = [
-        {"id": t[0], "nome": t[1], "papel": t[2]}
+        {
+            "id":      t["id"],
+            "nome":    t["nome"],
+            "funcao":  t["funcao"],
+            "estacao": t["estacao"],
+            "ativo":   t.get("ativo", True),
+        }
         for t in dados.tripulantes
     ]
 
@@ -52,6 +58,7 @@ def _serializar():
                 "frequencia_cardiaca": leitura["frequencia_cardiaca"],
                 "cortisol":            leitura["cortisol"],
                 "qualidade_sono":      leitura["qualidade_sono"],
+                "timestamp":           leitura.get("timestamp", ""),
             })
 
     return {"tripulantes": tripulantes_json, "leituras": leituras_json}
@@ -61,17 +68,24 @@ def _serializar():
 # FUNCAO: _aplicar
 # -----------------------------------------------------------------------------
 # Reconstroi o estado em memoria a partir do dicionario lido do JSON.
-# Faz a "volta": dicts -> tuplas e lista plana -> historico {id: [...]}.
+# Faz a "volta": dicts de tripulantes e lista plana -> historico {id: [...]}.
 # -----------------------------------------------------------------------------
 def _aplicar(conteudo):
-    # tripulantes volta a ser lista de TUPLAS (identidade fixa do tripulante).
+    # tripulantes volta a ser lista de DICIONARIOS.
+    # .get com padrao mantem compatibilidade com caches antigos sem esses campos.
     dados.tripulantes = [
-        (t["id"], t["nome"], t["papel"])
+        {
+            "id":      t["id"],
+            "nome":    t["nome"],
+            "funcao":  t.get("funcao", "Tripulante"),
+            "estacao": t.get("estacao", "—"),
+            "ativo":   t.get("ativo", True),
+        }
         for t in conteudo["tripulantes"]
     ]
 
     # historico: cria uma lista vazia por tripulante e distribui as leituras.
-    dados.historico = {t[0]: [] for t in dados.tripulantes}
+    dados.historico = {t["id"]: [] for t in dados.tripulantes}
     for leitura in conteudo["leituras"]:
         id_t = leitura["id_tripulante"]
         # Ignora leitura orfa (id que nao existe mais na tripulacao).
@@ -80,6 +94,7 @@ def _aplicar(conteudo):
                 "frequencia_cardiaca": leitura["frequencia_cardiaca"],
                 "cortisol":            leitura["cortisol"],
                 "qualidade_sono":      leitura["qualidade_sono"],
+                "timestamp":           leitura.get("timestamp", ""),
             })
 
 
