@@ -314,6 +314,12 @@
     align-items: start;
 }
 
+/* Itens de grid precisam de min-width: 0 para poderem encolher
+   no mobile; sem isso o conteúdo mínimo estoura a largura da tela. */
+.dash-main > * {
+    min-width: 0;
+}
+
 /* ---------- Painel do Simulador ---------- */
 .sim-panel {
     background: rgba(20, 22, 40, 0.55);
@@ -431,6 +437,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
+    min-width: 0;
 }
 
 .sim-card {
@@ -1910,7 +1917,7 @@ details.sim-card > .btn-sim-start {
 /* ---------- Responsivo dashboard v2 ---------- */
 @media (max-width: 1100px) {
     .dash-main {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .crew-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1947,7 +1954,7 @@ details.sim-card > .btn-sim-start {
         grid-template-columns: repeat(2, 1fr);
     }
     .sim-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .sim-banner {
         grid-template-columns: 1fr;

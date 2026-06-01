@@ -1638,6 +1638,12 @@ a:hover {
         font-size: var(--font-size-2xl);
     }
 
+    /* Grids genericos colapsam para coluna unica em telas pequenas */
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 /* ========== CARD ICONS ========== */
