@@ -15,6 +15,7 @@ public class Relatorio {
     }
     public void setQtdeAlertas(int qtdeAlertas) {
         //Alertas de um relatório nunca devem diminuir, mas a cada novo eles devem aumentar
+        //Não tem interação com usuário
         this.qtdeAlertas += qtdeAlertas;
     }
     public String getAlertas() {
