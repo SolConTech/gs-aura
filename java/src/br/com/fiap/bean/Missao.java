@@ -1,0 +1,72 @@
+package br.com.fiap.bean;
+
+import javax.swing.*;
+
+public class Missao {
+    private String nomeMissao;
+    private String destino;
+    private int duracaoDias;
+    public Missao(){}
+    public Missao(String nomeMissao, String destino, int duracaoDias) {
+        this.nomeMissao = nomeMissao;
+        this.destino = destino;
+        setDuracaoDias(duracaoDias);
+    }
+    public String getNomeMissao() {
+        return nomeMissao;
+    }
+    public void setNomeMissao(String nomeMissao) {
+        this.nomeMissao = nomeMissao;
+    }
+    public String getDestino() {
+        return destino;
+    }
+    public void setDestino(String destino) {
+        this.destino = destino;
+    }
+    public int getDuracaoDias() {
+        return duracaoDias;
+    }
+    public void setDuracaoDias(int duracaoDias) {
+        try {
+            if (duracaoDias > 0) {
+                this.duracaoDias = duracaoDias;
+            } else {
+                throw new RuntimeException("Digite apenas números naturais acima de 0.");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Valor inválido", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }
+
+    public String detalhesMissao(){
+        return String.format("Missão %s\nDestino: %s\nDuração: %d", nomeMissao, destino, duracaoDias);
+    }
+
+    public void analisarTripulante(Relatorio relatorio, Tripulante tripulante){
+
+        Sensor sensorMedicao = tripulante.getSensorRelogio();
+        int freqCardiaca = sensorMedicao.getFreqCardiacaAtual();
+        int nivelCortisol = sensorMedicao.getNivelCortisolAtual();
+        int qualidadeSono = sensorMedicao.getQualidadeSonoAtual();
+        /* Estável  -> freqC 60-100             && cortisol <= 20       && sono >= 70
+           Alerta   -> freqC < 60 ou > 100-120  || cortisol entre20-30  || sono entre 50-70
+           Critico  -> freqC < 50 ou > 120      || cortisol > 30        || sono < 50
+           Se o nível critico não for atingido, ele vai veriicar se é alerta, se não ele mantém o padrão/troca se estivesse outro
+         */
+        if (freqCardiaca < 50 || freqCardiaca > 120 || nivelCortisol > 30 || qualidadeSono < 50) {
+            tripulante.setEstado("Crítico");
+            Alerta alertaCritico = new Alerta();
+            relatorio.setQtdeAlertas(1);
+            relatorio.setAlertas(alertaCritico.gerarAlerta(tripulante.getNome(), tripulante.getEstado()));
+        } else if (freqCardiaca < 60 || freqCardiaca > 100 || nivelCortisol > 20 || qualidadeSono < 70) {
+            tripulante.setEstado("Alerta");
+            Alerta alertaMedio = new Alerta();
+            relatorio.setQtdeAlertas(1);
+            relatorio.setAlertas(alertaMedio.gerarAlerta(tripulante.getNome(), tripulante.getEstado()));
+        } else {
+            tripulante.setEstado("Estável");
+        }
+    }
+}

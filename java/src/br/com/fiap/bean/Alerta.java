@@ -4,19 +4,13 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Alerta {
-    private String mensagem;
     public Alerta(){}
-    public String getMensagem() {
-        return mensagem;
-    }
-    public void setMensagem(String mensagem) {
-        this.mensagem = mensagem;
-    }
 
-    public String registrarAlerta(String mensagem){
+    public String gerarAlerta(String nomeTripulante, String estado){
         LocalDateTime dataAlerta = LocalDateTime.now();
         DateTimeFormatter dTF = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
-        return String.format("ALERTA (%s) - Tripulante %s em condição",
-                dataAlerta.format(dTF), mensagem);
+        //Fiz um esquema pra mostrar apenas o primeiro nome do tripulante, pegando da posição 0 até a posição do primeiro espaço
+        return String.format("ALERTA (%s) - Tripulante %s em condição %s",
+                dataAlerta.format(dTF), nomeTripulante.substring(0,nomeTripulante.indexOf(" ")), estado.toUpperCase());
     }
 }
