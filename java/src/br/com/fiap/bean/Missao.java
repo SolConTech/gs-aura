@@ -43,7 +43,6 @@ public class Missao {
     public String detalhesMissao(){
         return String.format("Missão %s\nDestino: %s\nDuração: %d", nomeMissao, destino, duracaoDias);
     }
-
     public void analisarTripulante(Relatorio relatorio, Tripulante tripulante){
 
         Sensor sensorMedicao = tripulante.getSensorRelogio();
@@ -59,12 +58,12 @@ public class Missao {
             tripulante.setEstado("Crítico");
             Alerta alertaCritico = new Alerta();
             relatorio.setQtdeAlertas(1);
-            relatorio.setAlertas(alertaCritico.gerarAlerta(tripulante.getNome(), tripulante.getEstado()));
+            relatorio.setAlertas(alertaCritico.gerarAlerta(tripulante));
         } else if (freqCardiaca < 60 || freqCardiaca > 100 || nivelCortisol > 20 || qualidadeSono < 70) {
             tripulante.setEstado("Alerta");
             Alerta alertaMedio = new Alerta();
             relatorio.setQtdeAlertas(1);
-            relatorio.setAlertas(alertaMedio.gerarAlerta(tripulante.getNome(), tripulante.getEstado()));
+            relatorio.setAlertas(alertaMedio.gerarAlerta(tripulante));
         } else {
             tripulante.setEstado("Estável");
         }

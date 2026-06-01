@@ -7,12 +7,14 @@ public class Tripulante {
     // Todo tripulante começa como "estável"
     private String estado = "Estável";
     private Sensor sensorRelogio;
+    private ModuloEstacao moduloAtual;
 
     public Tripulante(){}
-    public Tripulante(String nome, String id, String cargo, Sensor sensorRelogio) {
+    public Tripulante(String nome, String id, String cargo, Sensor sensorRelogio, ModuloEstacao moduloAtual) {
         this.nome = nome;
         this.id = id;
         this.cargo = cargo;
+        this.moduloAtual = moduloAtual;
         this.sensorRelogio = sensorRelogio;
     }
 
@@ -49,8 +51,15 @@ public class Tripulante {
     public void setSensorRelogio(Sensor sensorRelogio) {
         this.sensorRelogio = sensorRelogio;
     }
+    public ModuloEstacao getModuloAtual() {
+        return moduloAtual;
+    }
+    public void setModuloAtual(ModuloEstacao moduloAtual) {
+        this.moduloAtual = moduloAtual;
+    }
 
     public String detalhesTripulante(){
-        return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s", nome, id, cargo, estado);
+        return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s\nMódulo Atual: %s",
+                nome, id, cargo, estado, moduloAtual.getNomeModulo());
     }
 }

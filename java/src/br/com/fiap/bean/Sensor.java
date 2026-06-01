@@ -5,6 +5,7 @@ public class Sensor {
     private int nivelCortisolAtual;
     private int qualidadeSonoAtual;
     public Sensor(){}
+    //nenhum vai ter validação, o intuito dessa classe é representar um sensor real, não interação com o usuário
     public int getFreqCardiacaAtual() {
         return freqCardiacaAtual;
     }
