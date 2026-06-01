@@ -406,6 +406,20 @@
         </div>
     </main>
 
+    <!-- Modal da simulação (usado no mobile para mostrar a resposta em tempo real) -->
+    <div class="sim-modal" id="simModal" hidden>
+        <div class="sim-modal-backdrop" id="simModalBackdrop"></div>
+        <div class="sim-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="simModalTitle">
+            <header class="sim-modal-header">
+                <h2 class="sim-modal-title" id="simModalTitle">Simulação AURA</h2>
+                <button type="button" class="sim-modal-close" id="simModalClose" aria-label="Fechar simulação">&times;</button>
+            </header>
+            <div class="sim-modal-body" id="simModalBody">
+                <!-- O painel ".sim-col-response" é movido para cá durante a simulação. -->
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
