@@ -6,16 +6,17 @@
 
 <p align="center">
   <a href="#visao-geral">Visão geral</a> |
-  <a href="#experiencia-web">Experiência web</a> |
-  <a href="#dashboard">Dashboard</a> |
-  <a href="#arquitetura">Arquitetura</a> |
+  <a href="#entregas">Entregas</a> |
+  <a href="#frontend">Front-end</a> |
+  <a href="#python">Python</a> |
+  <a href="#documentacao">Documentação</a> |
   <a href="#como-rodar">Como rodar</a> |
   <a href="#time">Time</a>
 </p>
 
 <p align="center">
   <img alt="Global Solution" src="https://img.shields.io/badge/Global%20Solution-2026%2F1-4DE6FF?style=for-the-badge&labelColor=101426">
-  <img alt="FIAP" src="https://img.shields.io/badge/FIAP-Front--End%20Design%20Engineering-FF5C7C?style=for-the-badge&labelColor=101426">
+  <img alt="FIAP" src="https://img.shields.io/badge/FIAP-AURA-FF5C7C?style=for-the-badge&labelColor=101426">
   <img alt="Status" src="https://img.shields.io/badge/status-prototipo%20funcional-2EE59D?style=for-the-badge&labelColor=101426">
 </p>
 
@@ -23,115 +24,159 @@
 
 ## <a id="visao-geral"></a>Visão Geral
 
-**AURA** é um sistema de monitoramento emocional contínuo desenvolvido para tripulações em ambientes espaciais extremos. A proposta é transformar sinais biométricos, comportamentais e ambientais em uma camada preventiva de cuidado para detectar tensão emocional antes que ela afete a segurança da missão.
+**AURA** é um sistema de monitoramento emocional e operacional para tripulações em ambientes espaciais extremos. A proposta é transformar sinais biométricos, comportamentais e ambientais em uma camada preventiva de cuidado, ajudando a detectar tensão, fadiga, isolamento e risco emocional antes que esses fatores comprometam a segurança da missão.
 
 O projeto trata saúde mental como infraestrutura crítica: tão importante quanto oxigênio, energia, comunicação e navegação em uma estação lunar.
 
-### Conceito central
+### Conceito Central
 
 > **Sentir o invisível antes que vire crise.**
 
-### O que o AURA monitora
+### Problema Atacado
 
-| Camada | Indicadores |
-|---|---|
-| Biometria | frequência cardíaca, cortisol salivar, sono, respiração, temperatura da pele |
-| Comportamento | atividade física, repouso, actigrafia, padrões de rotina |
-| Ambiente | ruído, iluminação, pressão, temperatura, oxigênio, energia |
-| Ritmo biológico | exposição à luz, alinhamento circadiano, fadiga e recuperação fisiológica |
+Missões espaciais de longa duração expõem equipes a isolamento, confinamento, privação de sono, estresse operacional e queda de desempenho cognitivo. O AURA organiza esses sinais em indicadores claros para apoiar decisão, intervenção ambiental e acompanhamento da tripulação.
 
----
+### Público-Alvo
 
-## <a id="experiencia-web"></a>Experiência Web
-
-O site foi atualizado para uma direção visual premium inspirada em:
-
-- NASA Artemis
-- Lunar Gateway
-- Mission Control
-- habitats lunares
-- Apple Vision Pro
-- dashboards biométricos avançados
-
-### Navegação
-
-| Página | Conteúdo |
-|---|---|
-| **Início** | hero, conceito do AURA, 4 camadas de resposta, ciência por trás do sistema |
-| **Dashboard** | painel coletivo, simulador de tensão, tripulação, ambiente e estado circadiano |
-| **Missão** | funcionamento do AURA, biometria monitorada e ODS |
-| **Relatórios** | leitura consolidada da missão e inteligência preventiva |
-| **Sobre** | desafio, importância, funcionamento e dados biométricos |
-| **Integrantes** | equipe do projeto |
-| **FAQ** | ICE, ciclos circadianos, actigrafia, privacidade e papel clínico do sistema |
-| **Contato** | canal da missão com formulário validado no front-end |
-
-### Detalhes visuais implementados
-
-- layout espacial escuro com glassmorphism
-- logo AURA aplicado no header
-- meteoros orgânicos no background
-- vídeo em loop do ambiente lunar
-- playlist com dois vídeos alternando automaticamente
-- cards biométricos e indicadores futuristas
-- dashboard com simulação visual em tempo real
-- nova seção de estado circadiano da tripulação
+- agências, empresas e organizações aeroespaciais;
+- equipes de missão e centros de controle;
+- astronautas e tripulações em ambientes isolados, confinados e extremos;
+- aplicações futuras em bases polares, submarinos, hospitais, operações remotas e ambientes críticos.
 
 ---
 
-## As 4 Camadas de Resposta
+## <a id="entregas"></a>Entregas Por Disciplina
 
-| Camada | Objetivo | Ações |
+| Disciplina | Estado no Repositório | Arquivos/Pastas |
 |---|---|---|
-| **1. Redução de Estímulos** | reduzir carga mental | ruído, iluminação, notificações e comunicações não essenciais |
-| **2. Reorganização Cognitiva** | recuperar equilíbrio mental | mindfulness, respiração, pausas e reorientação cognitiva |
-| **3. Intervenção Comunicacional** | estruturar suporte humano | diálogos, mediação de conflitos e suporte psicológico remoto |
-| **4. Recuperação** | acompanhar estabilização | monitoramento contínuo, ajuste de protocolos e avaliação |
+| **Front-End Design Engineering** | Protótipo web navegável e responsivo, com dashboard interativo e dados JSON locais. | `FrontEnd/` |
+| **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, testes e fluxograma. | `Python/` |
+| **Domain Driven Design Using Java** | Documentação de apoio e diagramas Draw.io para classes/regras Java. Não há código Java versionado nesta pasta. | `docs/specs/diagrams/` |
+| **Building Relational Database** | Requisitos e convenções documentados para modelagem Oracle. Não há script SQL versionado nesta pasta. | `docs/specs/REQUIREMENTS.md`, `docs/specs/CONSTITUTION.md` |
+| **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED. Não há fluxo de chatbot versionado nesta pasta. | `docs/specs/REQUIREMENTS.md` |
+| **Software Engineering & Business Model** | Visão de produto, público, diferenciais e requisitos documentados. | `docs/specs/SPEC.md`, `docs/specs/PLAN.md` |
+
+Repositório: https://github.com/SolConTech/gs-aura
 
 ---
 
-## Dashboard
+## <a id="frontend"></a>Front-End
 
-O Dashboard é o centro operacional do AURA. Ele usa dados JSON locais como uma **API simulada** e anima a interface no client para parecer um painel vivo de missão.
+O front-end é um site estático em **HTML, CSS e JavaScript puro**, sem frameworks, com foco em apresentação da solução e simulação visual de um centro operacional AURA.
 
-### Recursos principais
+### Páginas
 
-- saudação dinâmica e relógio operacional
-- índice coletivo da tripulação
-- KPIs de estabilidade, alerta e criticidade
-- simulador de eventos de tensão
-- camadas de resposta acionadas por cenário
-- gráficos SVG de séries temporais
-- alertas e sugestões adaptativas
-- tripulantes com vitais individuais
-- ambiente com vídeo lunar em loop
-- estado circadiano da tripulação
+| Página | Função |
+|---|---|
+| `index.html` | Início, conceito do AURA, quatro camadas de resposta e ciência por trás da proposta. |
+| `dashboard.html` | Painel operacional com KPIs, alertas, tripulação, gráficos, simulador e ambiente lunar. |
+| `missao.html` | Missão AURA, parâmetros operacionais e funcionamento geral. |
+| `relatorios.html` | Consolidação de camadas analisadas e inteligência preventiva. |
+| `sobre.html` | Desafio, importância, funcionamento, biometria e ODS. |
+| `integrantes.html` | Equipe, RM, fotos e links sociais. |
+| `faq.html` | Perguntas frequentes sobre ICE, privacidade, actigrafia e papel clínico. |
+| `contato.html` | Formulário validado com JavaScript. |
+| `tripulante.html` | Perfil biométrico individual. |
 
-### Estado circadiano
+### Dados Simulados
 
-Métricas adicionadas ao painel:
+Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 
-- sono médio
-- recuperação fisiológica
-- exposição à luz
-- alinhamento circadiano
-- índice de fadiga
+| Arquivo | Conteúdo |
+|---|---|
+| `crew.json` | 6 tripulantes fictícios, papéis, humor, status e vitais. |
+| `alerts.json` | Alertas de tensão emocional, fadiga circadiana e isolamento social. |
+| `simulator-events.json` | Cenários de sobrecarga ambiental, desalinhamento circadiano e conflito operacional. |
+| `suggestions.json` | Sugestões de pausa, ajuste de luz e protocolo de conexão. |
+| `timeseries.json` | Séries para gráficos de índice coletivo, frequência cardíaca e estresse. |
 
-### API simulada
+### Recursos Implementados
 
-Os dados ficam em `FrontEnd/assets/data/`.
+- menu responsivo;
+- validação do formulário de contato;
+- meteoros e feedback visual com JavaScript;
+- dashboard com relógio, estado ao vivo e contador operacional;
+- gráficos SVG desenhados no client;
+- cards de tripulação com vitais, histórico e interação;
+- simulador de eventos com intensidade ajustável;
+- playlist de vídeos do ambiente lunar;
+- assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos.
+
+---
+
+## <a id="python"></a>Python
+
+A pasta `Python/` contém a versão CLI do AURA para a disciplina de Computational Thinking Using Python. O projeto está modularizado para separar entrada/saída, lógica de negócio, dados, persistência e integração externa.
+
+### Módulos
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `main.py` | Ponto de entrada, boot do sistema e loop do menu. |
+| `interface.py` | Menus, prints, leitura de input e mensagens ao operador. |
+| `logica.py` | Regras de negócio, status, índice, relatórios, busca, alertas e tripulação. |
+| `dados.py` | Seed local, estado em memória e constantes. |
+| `persistencia.py` | Leitura/gravação de `aura_dados.json`. |
+| `api.py` | Consulta à API pública Open Notify. |
+| `test_logica.py` | Testes automatizados com `unittest`. |
+| `fluxograma-aura.drawio` | Fluxograma atualizado da CLI Python. |
+
+### Funcionalidades da CLI
+
+- descrição textual do AURA no menu;
+- cadastro de leituras biométricas;
+- listagem de status da tripulação ativa;
+- análise individual de risco;
+- relatório consolidado da missão;
+- busca por status (`stable`, `alert`, `critical`);
+- histórico de alertas;
+- gerenciamento de tripulação com remoção lógica.
+
+### Regras e Dados
+
+- `calcular_status()` classifica risco por limiares clínicos.
+- `calcular_indice()` gera o Índice Emocional AURA, um score contínuo de bem-estar de 0 a 100.
+- Os dois indicadores são complementares: status mostra risco categórico; índice mostra tendência numérica.
+- A interface valida apenas se entradas biométricas são números inteiros.
+- As faixas clínicas ficam em `logica.cadastrar_leitura()`:
+  - frequência cardíaca: 30 a 220 bpm;
+  - cortisol: 0 a 100;
+  - qualidade do sono: 0 a 100.
+- A remoção de tripulantes é lógica (`ativo = false`): o tripulante sai das operações atuais, mas leituras e alertas permanecem preservados para auditoria.
+- `aura_dados.json` é arquivo de runtime da persistência e está no `.gitignore`; ele pode ser recriado na primeira execução.
+
+### API Externa
+
+A CLI consulta a API pública [Open Notify](http://api.open-notify.org/astros.json), que retorna astronautas atualmente no espaço. A API fornece nome e nave/estação; função e biometria são simuladas pelo AURA.
+
+Fluxo de boot:
+
+1. tenta buscar a tripulação na API;
+2. carrega o estado local salvo;
+3. se a API responder, mescla por nome e preserva histórico local;
+4. se a API falhar, usa cache JSON ou seed local;
+5. inicializa alertas a partir do histórico.
+
+---
+
+## <a id="documentacao"></a>Documentação
+
+A documentação de apoio fica em `docs/specs/`:
 
 | Arquivo | Função |
 |---|---|
-| `alerts.json` | alertas ativos do painel |
-| `crew.json` | tripulantes, status, humor e vitais |
-| `simulator-events.json` | cenários do simulador de tensão |
-| `suggestions.json` | sugestões de resposta adaptativa |
-| `timeseries.json` | séries iniciais dos gráficos |
+| `SPEC.md` | Ideia central, problema, público, funcionalidades e divisão por matéria. |
+| `PLAN.md` | Arquitetura planejada, princípios do projeto e fluxo de desenvolvimento. |
+| `REQUIREMENTS.md` | Checklist de requisitos por disciplina. |
+| `CONSTITUTION.md` | Regras e convenções por disciplina. |
+| `diagrams/classes-java.drawio` | Diagrama de classes Java. |
+| `diagrams/regras-java.drawio` | Diagrama/regras de apoio para Java. |
+
+Esses arquivos funcionam como guia de execução e revisão. Alguns itens de disciplinas como Database, Chatbot e Business estão documentados como requisitos, mas não possuem implementação própria versionada nesta estrutura atual.
 
 ---
 
-## <a id="arquitetura"></a>Arquitetura
+## Arquitetura
 
 ```text
 gs-aura/
@@ -148,65 +193,54 @@ gs-aura/
 │   ├── css/
 │   │   ├── base.css
 │   │   └── pages/
-│   │       ├── dashboard.css
-│   │       ├── contact.css
-│   │       ├── faq.css
-│   │       ├── team.css
-│   │       ├── home.css
-│   │       ├── about.css
-│   │       ├── mission.css
-│   │       ├── reports.css
-│   │       └── crew-profile.css
 │   ├── js/
 │   │   ├── main.js
 │   │   ├── api/
-│   │   │   ├── client.js
-│   │   │   ├── alerts.js
-│   │   │   ├── crew.js
-│   │   │   ├── suggestions.js
-│   │   │   ├── simulator.js
-│   │   │   └── timeseries.js
 │   │   ├── dashboard/
-│   │   │   ├── clock.js
-│   │   │   ├── simulator.js
-│   │   │   ├── crew.js
-│   │   │   ├── charts.js
-│   │   │   └── ticks.js
 │   │   └── forms/
-│   │       └── contact.js
 │   └── assets/
 │       ├── data/
 │       └── media/
-│           ├── videos/
-│           ├── avatars/
-│           ├── team/
-│           └── logos/
 ├── Python/
-│   └── aura.py
+│   ├── main.py
+│   ├── interface.py
+│   ├── logica.py
+│   ├── dados.py
+│   ├── persistencia.py
+│   ├── api.py
+│   ├── test_logica.py
+│   └── fluxograma-aura.drawio
 ├── docs/
 │   └── specs/
+│       ├── SPEC.md
+│       ├── PLAN.md
+│       ├── REQUIREMENTS.md
+│       ├── CONSTITUTION.md
+│       └── diagrams/
 └── README.md
 ```
 
-### Organização do front-end
+---
 
-| Area | Responsabilidade |
-|---|---|
-| `css/base.css` | variáveis, reset, header, navegação, footer, animações e componentes compartilhados |
-| `css/pages/` | estilos específicos por página |
-| `js/main.js` | menu, meteoros e smooth scroll |
-| `js/api/` | wrapper de leitura da API simulada |
-| `js/dashboard/` | comportamento do painel operacional |
-| `js/forms/contact.js` | validação do formulário de contato |
-| `assets/media/` | vídeos, logos, avatares e fotos do time |
+## Tecnologias
+
+- HTML5
+- CSS3
+- JavaScript
+- JSON
+- Python 3
+- `unittest`
+- `urllib`
+- Draw.io
+- Git/GitHub
 
 ---
 
 ## <a id="como-rodar"></a>Como Rodar
 
-O front-end é estático, mas o Dashboard usa `fetch()` para carregar JSON local. Por isso, rode via servidor HTTP.
+### Front-End
 
-### Opção 1: Python
+O front-end é estático, mas o dashboard usa `fetch()` para carregar JSON local. Por isso, rode com servidor HTTP.
 
 ```bash
 cd FrontEnd
@@ -220,60 +254,30 @@ http://localhost:8000/index.html
 http://localhost:8000/dashboard.html
 ```
 
-### Opção 2: Node
+Alternativas:
 
 ```bash
 cd FrontEnd
 npx serve -p 8000
 ```
 
-### Opção 3: VS Code
+Também é possível usar a extensão **Live Server** no VS Code.
 
-Use a extensão **Live Server** e abra `FrontEnd/index.html`.
-
----
-
-## CLI Python
-
-Também existe uma versão CLI do AURA em `Python/aura.py`, desenvolvida para a disciplina de Computational Thinking.
+### Python CLI
 
 ```bash
 cd Python
-python aura.py
+python main.py
 ```
 
-Funcionalidades:
+### Testes Python
 
-- cadastrar leituras biométricas
-- listar status da tripulação
-- analisar tripulante em risco
-- gerar relatório da missão
-- buscar por status
-- consultar histórico de alertas
-- gerenciar tripulação
+```bash
+cd Python
+python -m unittest -v test_logica
+```
 
----
-
-## Ciência Por Trás do AURA
-
-O AURA foi pensado para ambientes **ICE**:
-
-| Sigla | Significado |
-|---|---|
-| **I** | Isolated |
-| **C** | Confined |
-| **E** | Extreme |
-
-Exemplos de uso:
-
-- estações espaciais
-- habitats lunares
-- missões para Marte
-- submarinos
-- bases na Antártica
-- expedições remotas
-
-O sistema considera fatores como isolamento social, monotonia sensorial, privacidade reduzida, confinamento prolongado e estresse operacional constante.
+Na última verificação local, a suíte Python passou com **42 testes**.
 
 ---
 
@@ -281,8 +285,8 @@ O sistema considera fatores como isolamento social, monotonia sensorial, privaci
 
 | ODS | Contribuição |
 |---|---|
-| **ODS 3 - Saúde e Bem-Estar** | promoção de saúde mental preventiva e intervenção precoce |
-| **ODS 9 - Indústria, Inovação e Infraestrutura** | uso de IA, biometria e monitoramento para ambientes extremos |
+| **ODS 3 - Saúde e Bem-Estar** | Promoção de saúde mental preventiva e intervenção precoce. |
+| **ODS 9 - Indústria, Inovação e Infraestrutura** | Uso de biometria, dados e monitoramento para ambientes extremos. |
 
 ---
 
@@ -301,9 +305,10 @@ O sistema considera fatores como isolamento social, monotonia sensorial, privaci
 | Item | Informação |
 |---|---|
 | Projeto | Global Solution 2026/1 |
-| Disciplina | Front-End Design Engineering |
+| Instituição | FIAP |
+| Repositório | https://github.com/SolConTech/gs-aura |
 | Contato | solcon.aura@fiap.com.br |
-| Status | Prototipo funcional |
+| Status | Protótipo funcional |
 
 ---
 
