@@ -11,21 +11,28 @@
 # -----------------------------------------------------------------------------
 # ESTADO GLOBAL EM MEMORIA
 # -----------------------------------------------------------------------------
-# Tudo do AURA vive em memoria durante a execucao (sem arquivos externos).
+# Durante a execucao o AURA opera sobre este estado em memoria. Ele e a base
+# (seed) usada quando nao ha cache em disco; persistencia.py carrega/grava o
+# arquivo aura_dados.json para que os dados sobrevivam entre execucoes.
 #
-# 1) tripulantes: lista de TUPLAS (id, nome, papel).
-#    Tupla porque a identidade do tripulante e FIXA (nao muda na missao).
+# 1) tripulantes: lista de DICIONARIOS com id, nome, funcao, estacao e ativo.
+#    Dicionario porque os campos ficam nomeados e faceis de expandir.
 #
 # 2) historico: dicionario id_tripulante -> lista de leituras.
 #    Dicionario porque o acesso e por ID (busca direta, sem percorrer tudo).
 # -----------------------------------------------------------------------------
 
+# Cada tripulante e um DICIONARIO com campos nomeados.
+# - funcao : cargo na missao (Comandante, Medico de Bordo, ...).
+# - estacao: nave/estacao onde esta. No seed local usamos a "Estacao Lunar"
+#   do AURA; quando os dados vem da API, a estacao e a nave real (ISS, Tiangong).
+# - ativo  : True se participa da operacao atual; False preserva historico.
 tripulantes = [
-    (1, "Sofia Nakamura",   "Comandante"),
-    (2, "Lucas Almeida",    "Medico de Bordo"),
-    (3, "Iara Costa",       "Engenheira de Sistemas"),
-    (4, "Marcos Oliveira",  "Especialista em Robotica"),
-    (5, "Helena Petrov",    "Cientista de Missao"),
+    {"id": 1, "nome": "Sofia Nakamura",  "funcao": "Comandante",              "estacao": "Estação Lunar", "ativo": True},
+    {"id": 2, "nome": "Lucas Almeida",   "funcao": "Médico de Bordo",         "estacao": "Estação Lunar", "ativo": True},
+    {"id": 3, "nome": "Iara Costa",      "funcao": "Engenheira de Sistemas",  "estacao": "Estação Lunar", "ativo": True},
+    {"id": 4, "nome": "Marcos Oliveira", "funcao": "Especialista em Robótica", "estacao": "Estação Lunar", "ativo": True},
+    {"id": 5, "nome": "Helena Petrov",   "funcao": "Cientista de Missão",      "estacao": "Estação Lunar", "ativo": True},
 ]
 
 # Historico inicial: cada tripulante ja comeca com uma leitura simulada para
@@ -50,6 +57,19 @@ ICONES_STATUS = {"stable": "🟢", "alert": "🟡", "critical": "🔴"}
 # tanto no calculo de maior_risco do relatorio quanto na analise de
 # tendencia individual do tripulante.
 SCORES_STATUS = {"stable": 1, "alert": 2, "critical": 3}
+
+# Funcoes de missao usadas para SIMULAR o cargo dos astronautas vindos da API
+# (a API so informa nome e nave, nao o cargo). Tupla porque e uma lista fixa
+# de configuracao - nao muda em tempo de execucao.
+FUNCOES = (
+    "Comandante",
+    "Piloto",
+    "Engenheiro de Voo",
+    "Médico de Bordo",
+    "Cientista de Missão",
+    "Especialista em Robótica",
+    "Especialista de Carga",
+)
 
 # Historico de alertas da missao: lista cronologica de leituras que entraram
 # em "alert" ou "critical". Populada automaticamente em cadastrar_leitura,

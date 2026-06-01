@@ -10,7 +10,8 @@
       "Bash(git rm *)",
       "Bash(rm -rf Python/__pycache__)",
       "Bash(grep -E \"^\\\\.[a-zA-Z][-_a-zA-Z0-9]+ \\\\{|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+,$|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+::?[a-z-]+ \\\\{\" css/style.css)",
-      "Bash(python main.py)"
+      "Bash(python main.py)",
+      "Bash(python -c \"import urllib.request, json; r=urllib.request.urlopen\\('http://api.open-notify.org/astros.json', timeout=8\\); d=json.loads\\(r.read\\(\\).decode\\(\\)\\); print\\('number:', d.get\\('number'\\)\\); print\\('exemplo:', d['people'][:3]\\)\")"
     ]
   }
 }

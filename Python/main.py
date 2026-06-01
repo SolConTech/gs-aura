@@ -20,6 +20,7 @@ import sys
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
 
+import api
 import logica
 import interface
 import persistencia
@@ -33,12 +34,25 @@ import persistencia
 # execucao passa por aqui - nada roda no escopo global do modulo.
 # -----------------------------------------------------------------------------
 def main():
-    # Carrega o estado salvo (se houver) ANTES de qualquer coisa. Na primeira
-    # execucao o arquivo ainda nao existe: mantemos a tripulacao inicial de
-    # dados.py e o proprio carregar_dados ja grava o arquivo. A camada de tela
-    # avisa o operador de onde vieram os dados.
-    status_dados = persistencia.carregar_dados()
-    interface.notificar_carregamento(status_dados)
+    # Fonte primaria dos tripulantes: API publica de astronautas no espaco.
+    # Se a API responder, ela manda; gravamos o resultado como cache local.
+    # Se estiver offline/falhar, caimos para o arquivo salvo ou o seed local -
+    # assim o sistema funciona mesmo sem internet. A tela avisa a origem.
+    status_api, tripulacao_api = api.buscar_tripulacao()
+
+    # Carrega o estado salvo ANTES de aplicar a API. Mesmo online, o historico
+    # ja acumulado em disco vira a base que definir_tripulacao preserva (merge
+    # por nome). Sem este load previo, cada boot online descartaria as leituras
+    # manuais gravadas na sessao anterior.
+    status_local = persistencia.carregar_dados()
+
+    if status_api == "ok":
+        logica.definir_tripulacao(tripulacao_api)
+        persistencia.salvar_dados()
+        interface.notificar_api_ok(len(tripulacao_api))
+    else:
+        interface.notificar_api_falhou(status_api)
+        interface.notificar_carregamento(status_local)
 
     # Popula alertas_missao a partir do historico carregado: sem esta chamada,
     # tripulantes que ja entram em alert/critical no boot ficariam invisiveis
@@ -67,10 +81,10 @@ def main():
             case "8":
                 interface.solicitar_gerenciar_tripulacao()
             case "0":
-                print("\nEncerrando o AURA. Boa missao, tripulacao.")
+                print("\nEncerrando o AURA. Boa missão, tripulação.")
                 break
             case _:
-                print("\nOpcao invalida. Digite um numero de 0 a 8.")
+                print("\nOpção inválida. Digite um número de 0 a 8.")
 
 
 # Executa main() apenas quando este arquivo e rodado diretamente
