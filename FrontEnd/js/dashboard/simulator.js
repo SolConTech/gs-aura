@@ -279,6 +279,47 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 10000));
     }
 
+    // ----- Modal da simulação (mobile) -----
+    // No mobile o painel de resposta fica abaixo do botão e a simulação roda
+    // fora da tela. Para resolver, movemos o painel ".sim-col-response" para
+    // dentro de um modal enquanto a simulação acontece, e o devolvemos ao fechar.
+    const simModal = document.getElementById('simModal');
+    const simModalBody = document.getElementById('simModalBody');
+    const simModalClose = document.getElementById('simModalClose');
+    const simModalBackdrop = document.getElementById('simModalBackdrop');
+    const simGrid = document.querySelector('.sim-grid');
+    const simResponseCol = document.querySelector('.sim-col-response');
+    const mobileQuery = window.matchMedia('(max-width: 900px)');
+
+    function openSimModal() {
+        if (!simModal || !simModalBody || !simResponseCol) return;
+        simModalBody.appendChild(simResponseCol); // teleporta o painel para o modal
+        simModal.hidden = false;
+        document.body.classList.add('sim-modal-lock');
+        if (simModalClose) simModalClose.focus();
+    }
+
+    function closeSimModal() {
+        if (!simModal || simModal.hidden) return;
+        // Devolve o painel para o lugar original no grid do simulador
+        if (simGrid && simResponseCol && simResponseCol.parentElement === simModalBody) {
+            simGrid.appendChild(simResponseCol);
+        }
+        simModal.hidden = true;
+        document.body.classList.remove('sim-modal-lock');
+        if (simStartBtn) simStartBtn.focus();
+    }
+
+    if (simModalClose) simModalClose.addEventListener('click', closeSimModal);
+    if (simModalBackdrop) simModalBackdrop.addEventListener('click', closeSimModal);
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeSimModal();
+    });
+    // Se a tela voltar para desktop com o modal aberto, devolve o painel ao layout
+    mobileQuery.addEventListener('change', function(e) {
+        if (!e.matches) closeSimModal();
+    });
+
     if (simStartBtn) {
         simStartBtn.addEventListener('click', function() {
             if (simRunning) {
@@ -293,6 +334,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else {
                     runSim();
                 }
+                // No mobile, abre o modal para acompanhar a resposta em tempo real
+                if (mobileQuery.matches) openSimModal();
             }
         });
     }

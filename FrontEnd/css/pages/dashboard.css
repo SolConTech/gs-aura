@@ -2012,3 +2012,98 @@ details.sim-card > .btn-sim-start {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Modal da simulação ---------- */
+/* Exibido via JS no mobile: mostra a resposta em tempo real da simulação
+   sem o usuário precisar rolar a página atrás do painel. */
+.sim-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.sim-modal[hidden] {
+    display: none;
+}
+
+.sim-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 18, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.sim-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(18, 20, 38, 0.98);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
+    animation: sim-modal-up 0.25s ease;
+}
+
+@keyframes sim-modal-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.sim-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.sim-modal-title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    color: var(--color-white);
+}
+
+.sim-modal-close {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.sim-modal-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+.sim-modal-body {
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Trava a rolagem do fundo enquanto o modal está aberto */
+body.sim-modal-lock {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sim-modal-dialog {
+        animation: none;
+    }
+}
