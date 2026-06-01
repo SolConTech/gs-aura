@@ -182,7 +182,10 @@ gs-aura/
 │           ├── team/
 │           └── logos/
 ├── Python/
-│   └── aura.py
+│   ├── main.py        # ponto de entrada (def main + menu)
+│   ├── dados.py       # estado em memoria e constantes
+│   ├── logica.py      # regras de negocio (calculo, analise, relatorios)
+│   └── interface.py   # menus, prints e leitura de input
 ├── docs/
 │   └── specs/
 └── README.md
@@ -239,7 +242,7 @@ Também existe uma versão CLI do AURA em `Python/aura.py`, desenvolvida para a 
 
 ```bash
 cd Python
-python aura.py
+python main.py
 ```
 
 Funcionalidades:

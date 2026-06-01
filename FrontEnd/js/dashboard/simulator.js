@@ -457,6 +457,117 @@ document.addEventListener('DOMContentLoaded', function() {
         return Math.max(0, Math.min(100, ((bpm - 30) / 100) * 100));
     }
 
+    // Geração determinística de histórico de estresse (24h) por tripulante.
+    function seededRandomFactory(seed) {
+        let s = 0;
+        for (let i = 0; i < seed.length; i++) s = (s * 131 + seed.charCodeAt(i)) % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function() {
+            s = (s * 16807) % 2147483647;
+            return s / 2147483647;
+        };
+    }
+
+    function generateStressHistory24h(memberId, baseStress) {
+        const rnd = seededRandomFactory(memberId + ':stress');
+        const values = [];
+        let v = Math.max(20, Math.min(85, baseStress * 0.85 + (rnd() - 0.5) * 10));
+        for (let i = 0; i < 24; i++) {
+            const drift = (baseStress - v) * 0.08;
+            const noise = (rnd() - 0.5) * 14;
+            v = Math.max(8, Math.min(96, v + drift + noise));
+            values.push(v);
+        }
+        values[values.length - 1] = baseStress;
+        return values;
+    }
+
+    function computeStressTrend(values) {
+        const tail = values.slice(-6);
+        const head = values.slice(0, 6);
+        const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+        const diff = avg(tail) - avg(head);
+        if (diff > 5) return { label: 'Aumentando', symbol: '↑', mod: 'up' };
+        if (diff < -5) return { label: 'Diminuindo', symbol: '↓', mod: 'down' };
+        return { label: 'Estável', symbol: '→', mod: 'flat' };
+    }
+
+    function buildSparklineSVG(values, trendMod) {
+        const W = 220, H = 56;
+        const padT = 6, padB = 6, padL = 4, padR = 4;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const min = Math.min.apply(null, values);
+        const max = Math.max.apply(null, values);
+        const range = (max - min) || 1;
+        const pts = values.map((v, i) => {
+            const x = padL + (i / (values.length - 1)) * innerW;
+            const y = padT + innerH - ((v - min) / range) * innerH;
+            return x.toFixed(1) + ',' + y.toFixed(1);
+        });
+        const lineD = 'M ' + pts.join(' L ');
+        const areaD = lineD
+            + ' L ' + (W - padR).toFixed(1) + ',' + (H - padB).toFixed(1)
+            + ' L ' + padL.toFixed(1) + ',' + (H - padB).toFixed(1) + ' Z';
+        const lastIdx = values.length - 1;
+        const last = pts[lastIdx].split(',');
+        return ''
+            + '<svg class="crew-spark crew-spark-' + trendMod + '" viewBox="0 0 ' + W + ' ' + H + '" '
+            +   'preserveAspectRatio="none" aria-hidden="true">'
+            +   '<path class="crew-spark-area" d="' + areaD + '"></path>'
+            +   '<path class="crew-spark-line" d="' + lineD + '"></path>'
+            +   '<circle class="crew-spark-dot" cx="' + last[0] + '" cy="' + last[1] + '" r="2.6"></circle>'
+            + '</svg>';
+    }
+
+    const PSY_NOTES = {
+        stable:   'Resposta emocional dentro do esperado. Sono regular nas últimas 72h. Manter rotina circadiana.',
+        watch:    'Leve irritabilidade comunicacional detectada. Recomendada pausa cognitiva de 30 min antes do próximo ciclo.',
+        alert:    'Padrões de sobrecarga emocional. Sessão privada agendada na próxima janela de descanso.',
+        critical: 'Sinais de exaustão sustentada. Intervenção psicológica ativa via canal privado seguro.'
+    };
+
+    const AURA_ACTIONS = {
+        stable:   'Manter monitoramento contínuo',
+        watch:    'Reduzir carga cognitiva por 2h',
+        alert:    'Sessão de relaxamento guiado',
+        critical: 'Acionar protocolo de contenção emocional'
+    };
+
+    const CREW_ACTIVITY = {
+        stable:   'Operação nominal',
+        watch:    'Descanso ativo',
+        alert:    'Pausa cognitiva',
+        critical: 'Suporte ativo'
+    };
+
+    function buildCrewBack(member) {
+        const level = member.status.level;
+        const history = generateStressHistory24h(member.id, member.vitals.stressPct);
+        const trend = computeStressTrend(history);
+        const sparkline = buildSparklineSVG(history, trend.mod);
+        const note = PSY_NOTES[level] || PSY_NOTES.stable;
+        const action = AURA_ACTIONS[level] || AURA_ACTIONS.stable;
+
+        return ''
+            + '<div class="crew-back-section">'
+            +   '<span class="crew-back-eyebrow">Estresse · últimas 24h</span>'
+            +   '<div class="crew-spark-wrap">' + sparkline + '</div>'
+            +   '<span class="crew-trend crew-trend-' + trend.mod + '">'
+            +     '<span class="crew-trend-arrow">' + trend.symbol + '</span>'
+            +     '<span>' + trend.label + '</span>'
+            +   '</span>'
+            + '</div>'
+            + '<div class="crew-back-section">'
+            +   '<span class="crew-back-eyebrow">Última nota da psicóloga</span>'
+            +   '<p class="crew-back-note">' + escapeHtml(note) + '</p>'
+            + '</div>'
+            + '<div class="crew-back-section crew-back-action">'
+            +   '<span class="crew-back-eyebrow">Ação recomendada AURA</span>'
+            +   '<strong class="crew-back-action-text">' + escapeHtml(action) + '</strong>'
+            + '</div>';
+    }
+
     let liveCrewState = [];
 
     function renderCrew(members) {
@@ -465,32 +576,60 @@ document.addEventListener('DOMContentLoaded', function() {
         crewGridEl.innerHTML = members.map(m => {
             const v = m.vitals;
             const stressColor = stressBarColor(v.stressPct);
+            const stressPulse = v.stressPct > 60 ? ' crew-bar-pulse' : '';
             const hPct = heartBarPct(v.heartBpm).toFixed(0);
             const hColor = heartBarColor(v.heartBpm);
             const cid = escapeHtml(m.id);
             return ''
-                + '<article class="crew-card" data-crew-id="' + cid + '">'
-                +   '<header class="crew-card-head">'
-                +     '<img src="assets/media/avatars/' + escapeHtml(m.avatar) + '" alt="' + escapeHtml(m.name) + '" class="crew-avatar">'
-                +     '<div class="crew-id">'
-                +       '<span class="crew-code">' + escapeHtml(m.id) + '</span>'
-                +       '<h4>' + escapeHtml(m.name) + '</h4>'
-                +       '<p>' + escapeHtml(m.role) + '</p>'
+                + '<article class="crew-card" data-crew-id="' + cid + '" tabindex="0" role="button" aria-pressed="false" aria-label="Detalhes de ' + escapeHtml(m.name) + '">'
+                +   '<div class="crew-card-inner">'
+                +     '<div class="crew-card-face crew-card-front">'
+                +       '<header class="crew-card-head">'
+                +         '<img src="assets/media/avatars/' + escapeHtml(m.avatar) + '" alt="' + escapeHtml(m.name) + '" class="crew-avatar">'
+                +         '<div class="crew-id">'
+                +           '<span class="crew-code">' + escapeHtml(m.id) + '</span>'
+                +           '<h4>' + escapeHtml(m.name) + '</h4>'
+                +           '<p>' + escapeHtml(m.role) + '</p>'
+                +         '</div>'
+                +         '<span class="crew-status crew-status-' + escapeHtml(m.status.level) + '">' + escapeHtml(m.status.label) + '</span>'
+                +       '</header>'
+                +       '<p class="crew-mood"><span class="crew-mood-dot crew-mood-' + escapeHtml(m.mood.level) + '"></span>Humor: <strong>' + escapeHtml(m.mood.label) + '</strong></p>'
+                +       '<div class="crew-metric">'
+                +         '<span class="crew-metric-row"><span>Estresse</span><span data-crew-field="stressLabel">' + v.stressPct + '%</span></span>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill ' + stressColor + stressPulse + '" data-crew-field="stressBar" style="width:' + v.stressPct + '%"></span></div>'
+                +       '</div>'
+                +       '<div class="crew-metric">'
+                +         '<span class="crew-metric-row"><span>Qualidade do sono</span><span data-crew-field="sleepLabel">' + escapeHtml(v.sleepHours) + ' · ' + v.sleepScore + '/100</span></span>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" data-crew-field="sleepBar" style="width:' + v.sleepScore + '%"></span></div>'
+                +       '</div>'
+                +       '<div class="crew-metric">'
+                +         '<span class="crew-metric-row"><span>Frequência cardíaca</span><span data-crew-field="heartLabel">' + v.heartBpm + ' bpm</span></span>'
+                +         '<div class="crew-bar"><span class="crew-bar-fill ' + hColor + '" data-crew-field="heartBar" style="width:' + hPct + '%"></span></div>'
+                +       '</div>'
+                +       '<div class="crew-foot">'
+                +         '<span class="crew-foot-status">'
+                +           '<span class="crew-foot-dot crew-foot-dot-' + escapeHtml(m.status.level) + '" aria-hidden="true"></span>'
+                +           '<span class="crew-foot-text">'
+                +             '<span class="crew-foot-eyebrow">Atividade</span>'
+                +             '<strong>' + escapeHtml(CREW_ACTIVITY[m.status.level] || CREW_ACTIVITY.stable) + '</strong>'
+                +           '</span>'
+                +         '</span>'
+                +         '<span class="crew-foot-hint" aria-hidden="true">'
+                +           '<span class="crew-foot-hint-icon">⤾</span>'
+                +           '<span>detalhes</span>'
+                +         '</span>'
+                +       '</div>'
                 +     '</div>'
-                +     '<span class="crew-status crew-status-' + escapeHtml(m.status.level) + '">' + escapeHtml(m.status.label) + '</span>'
-                +   '</header>'
-                +   '<p class="crew-mood"><span class="crew-mood-dot crew-mood-' + escapeHtml(m.mood.level) + '"></span>Humor: <strong>' + escapeHtml(m.mood.label) + '</strong></p>'
-                +   '<div class="crew-metric">'
-                +     '<span class="crew-metric-row"><span>Estresse</span><span data-crew-field="stressLabel">' + v.stressPct + '%</span></span>'
-                +     '<div class="crew-bar"><span class="crew-bar-fill ' + stressColor + '" data-crew-field="stressBar" style="width:' + v.stressPct + '%"></span></div>'
-                +   '</div>'
-                +   '<div class="crew-metric">'
-                +     '<span class="crew-metric-row"><span>Qualidade do sono</span><span data-crew-field="sleepLabel">' + escapeHtml(v.sleepHours) + ' · ' + v.sleepScore + '/100</span></span>'
-                +     '<div class="crew-bar"><span class="crew-bar-fill crew-bar-yellow" data-crew-field="sleepBar" style="width:' + v.sleepScore + '%"></span></div>'
-                +   '</div>'
-                +   '<div class="crew-metric">'
-                +     '<span class="crew-metric-row"><span>Frequência cardíaca</span><span data-crew-field="heartLabel">' + v.heartBpm + ' bpm</span></span>'
-                +     '<div class="crew-bar"><span class="crew-bar-fill ' + hColor + '" data-crew-field="heartBar" style="width:' + hPct + '%"></span></div>'
+                +     '<div class="crew-card-face crew-card-back">'
+                +       '<header class="crew-back-head">'
+                +         '<div>'
+                +           '<span class="crew-code">' + escapeHtml(m.id) + '</span>'
+                +           '<h4>' + escapeHtml(m.name) + '</h4>'
+                +         '</div>'
+                +         '<span class="crew-status crew-status-' + escapeHtml(m.status.level) + '">' + escapeHtml(m.status.label) + '</span>'
+                +       '</header>'
+                +       buildCrewBack(m)
+                +     '</div>'
                 +   '</div>'
                 + '</article>';
         }).join('');
@@ -545,6 +684,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     loadCrew();
+
+    // Flip 3D: clique/teclado em qualquer card vira o cartão (botão interno não dispara).
+    if (crewGridEl) {
+        function toggleCardFlip(card) {
+            const flipped = card.classList.toggle('is-flipped');
+            card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+        }
+        crewGridEl.addEventListener('click', function(e) {
+            const card = e.target.closest('.crew-card');
+            if (!card || !crewGridEl.contains(card)) return;
+            toggleCardFlip(card);
+        });
+        crewGridEl.addEventListener('keydown', function(e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const card = e.target.closest('.crew-card');
+            if (!card || e.target !== card) return;
+            e.preventDefault();
+            toggleCardFlip(card);
+        });
+    }
 
     // ===== Tick lento (5s) — Estado Circadiano + Ambiente + Tripulação =====
     // Cada métrica é uma série com valor atual, alvo (valor inicial) e amplitude do ruído.
@@ -633,7 +792,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (m.refs.stressLabel) m.refs.stressLabel.textContent = sPct + '%';
             if (m.refs.stressBar) {
                 m.refs.stressBar.style.width = sPct + '%';
-                m.refs.stressBar.className = 'crew-bar-fill ' + stressBarColor(sPct);
+                const pulse = sPct > 60 ? ' crew-bar-pulse' : '';
+                m.refs.stressBar.className = 'crew-bar-fill ' + stressBarColor(sPct) + pulse;
             }
             if (m.refs.heartLabel) m.refs.heartLabel.textContent = hBpm + ' bpm';
             if (m.refs.heartBar) {
