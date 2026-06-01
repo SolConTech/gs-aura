@@ -9,7 +9,8 @@
       "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('c:/AURA - Global Solution/gs-aura/FrontEnd/assets/data/crew.json','utf8'\\)\\); console.log\\('crew.json OK'\\)\")",
       "Bash(git rm *)",
       "Bash(rm -rf Python/__pycache__)",
-      "Bash(grep -E \"^\\\\.[a-zA-Z][-_a-zA-Z0-9]+ \\\\{|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+,$|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+::?[a-z-]+ \\\\{\" css/style.css)"
+      "Bash(grep -E \"^\\\\.[a-zA-Z][-_a-zA-Z0-9]+ \\\\{|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+,$|^\\\\.[a-zA-Z][-_a-zA-Z0-9]+::?[a-z-]+ \\\\{\" css/style.css)",
+      "Bash(python main.py)"
     ]
   }
 }
