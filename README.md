@@ -9,6 +9,10 @@
   <a href="#entregas">Entregas</a> |
   <a href="#frontend">Front-end</a> |
   <a href="#python">Python</a> |
+  <a href="#java">Java</a> |
+  <a href="#database">Database</a> |
+  <a href="#chatbot">IA & Chatbot</a> |
+  <a href="#business">Business Model</a> |
   <a href="#documentacao">Documentação</a> |
   <a href="#como-rodar">Como rodar</a> |
   <a href="#time">Autores</a>
@@ -47,14 +51,18 @@ Missões espaciais de longa duração expõem equipes a isolamento, confinamento
 
 ## <a id="entregas"></a>Entregas Por Disciplina
 
+O AURA é um projeto integrado que atende às **seis disciplinas** do 1º semestre de Análise e Desenvolvimento de Sistemas da FIAP. Todas as matérias compartilham o mesmo problema, público e proposta de valor descritos em `docs/specs/SPEC.md`, garantindo coerência entre código, modelagem e documentação.
+
 | Disciplina | Estado no Repositório | Arquivos/Pastas |
 |---|---|---|
-| **Front-End Design Engineering** | Protótipo web navegável e responsivo, com dashboard interativo e dados JSON locais. | `FrontEnd/` |
-| **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, testes e fluxograma. | `Python/` |
-| **Domain Driven Design Using Java** | Documentação de apoio e diagramas Draw.io para classes/regras Java. Não há código Java versionado nesta pasta. | `docs/specs/diagrams/` |
-| **Building Relational Database** | Requisitos e convenções documentados para modelagem Oracle. Não há script SQL versionado nesta pasta. | `docs/specs/REQUIREMENTS.md`, `docs/specs/CONSTITUTION.md` |
-| **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED. Não há fluxo de chatbot versionado nesta pasta. | `docs/specs/REQUIREMENTS.md` |
-| **Software Engineering & Business Model** | Visão de produto, público, diferenciais e requisitos documentados. | `docs/specs/SPEC.md`, `docs/specs/PLAN.md` |
+| **Front-End Design Engineering** | Protótipo web navegável e responsivo, com 9 páginas, dashboard interativo e dados JSON locais. | `FrontEnd/` |
+| **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, 42 testes automatizados e fluxogramas. | `Python/` |
+| **Domain Driven Design Using Java** | Diagramas Draw.io de classes e regras de negócio e estrutura de projeto IntelliJ. Código Java em desenvolvimento. | `docs/diagrams/`, `java/` |
+| **Building Relational Database** | Requisitos, entidades e convenções de modelagem Oracle documentados. Script SQL e MER em desenvolvimento. | `docs/specs/REQUIREMENTS.md`, `docs/specs/CONSTITUTION.md` |
+| **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED (intenções, entidades, STT/TTS). Fluxo em desenvolvimento. | `docs/specs/REQUIREMENTS.md` |
+| **Software Engineering & Business Model** | Visão de produto, público-alvo, diferenciais, histórias de usuário e requisitos documentados. | `docs/specs/SPEC.md`, `docs/specs/PLAN.md` |
+
+> Os itens em desenvolvimento (Java, Database, Chatbot) têm seus requisitos, convenções e regras de negócio formalizados nos arquivos de `docs/specs/`, servindo de base para a implementação seguindo o modelo de Spec-Driven Development do projeto.
 
 Repositório: https://github.com/SolConTech/gs-aura
 
@@ -129,8 +137,9 @@ A pasta `Python/` contém a versão CLI do AURA para a disciplina de Computation
 | `dados.py` | Seed local, estado em memória e constantes. |
 | `persistencia.py` | Leitura/gravação de `aura_dados.json`. |
 | `api.py` | Consulta à API pública Open Notify. |
-| `test_logica.py` | Testes automatizados com `unittest`. |
-| `fluxograma-aura.drawio` | Fluxograma atualizado da CLI Python. |
+| `test_logica.py` | Testes automatizados com `unittest` (42 casos). |
+| `fluxograma-aura.drawio` | Fluxograma da solução AURA. |
+| `fluxograma-python.drawio` | Fluxograma detalhado da CLI Python. |
 
 ### Funcionalidades da CLI
 
@@ -170,6 +179,90 @@ Fluxo de boot:
 
 ---
 
+## <a id="java"></a>Java — Domain Driven Design
+
+A disciplina de **Domain Driven Design Using Java** modela o domínio da missão AURA com Programação Orientada a Objetos. A pasta `java/` contém a estrutura do projeto (IntelliJ IDEA) e os diagramas de apoio ficam em `docs/diagrams/`.
+
+| Recurso | Caminho | Conteúdo |
+|---|---|---|
+| Diagrama de classes | `docs/diagrams/classes-java.drawio` | Modelagem com as classes do domínio (tripulante, estação, sensores, eventos, alertas). |
+| Diagrama de regras | `docs/diagrams/regras-java.drawio` | Regras de negócio e relações de apoio para a implementação Java. |
+| Projeto Java | `java/` | Estrutura do projeto IntelliJ para o backend orientado a objetos. |
+
+**Convenções aplicadas** (ver `docs/specs/CONSTITUTION.md`):
+
+- POO completa: encapsulamento, construtores, getters/setters, sobrecarga e sobrescrita;
+- classes em `PascalCase`, métodos em `camelCase`;
+- `try-catch` com validação de atributos e valores padrão;
+- uso de `LocalDateTime`/`LocalDate` (sem classes depreciadas);
+- estruturas de repetição/escolha, `Math`, `String.format`, `JFrame` e `JOptionPane`;
+- proibido lógica de negócio dentro da `main`, seguindo DDD.
+
+---
+
+## <a id="database"></a>Database — Modelagem Relacional Oracle
+
+A disciplina de **Building Relational Database** cobre a modelagem dos dados que sustentam o AURA: tripulação, sensores, métricas, eventos, riscos e diagnósticos.
+
+**Entregáveis previstos** (ver `docs/specs/REQUIREMENTS.md`):
+
+- levantamento de requisitos, contexto do problema e principais entidades;
+- mínimo de 5 regras de negócio;
+- Modelo Conceitual (MER/DER) com 5+ entidades e relacionamentos com cardinalidade;
+- entidade associativa resolvendo um relacionamento N:N;
+- Modelo Lógico Relacional (tabelas, tipos, PK, FK);
+- Script SQL Oracle com `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL` e `UNIQUE`.
+
+**Convenções de modelagem** (ver `docs/specs/CONSTITUTION.md`):
+
+- modelagem no **Oracle Data Modeler** e scripts no **Oracle SQL Developer**;
+- entidades em MAIÚSCULAS, sem acentos, usando `_` como separador;
+- mnemônicos em português, `dt` para datas e PK no padrão `id_`;
+- notação Engenharia da Informação (Crow's Foot) e aplicação mínima da 1FN.
+
+---
+
+## <a id="chatbot"></a>IA & Chatbot
+
+A disciplina de **Artificial Intelligence & Chatbot** define o assistente operacional da estação AURA, capaz de responder perguntas como *"Qual o estado da equipe?"* ou *"Existe risco operacional?"*.
+
+**Entregáveis previstos** (ver `docs/specs/REQUIREMENTS.md`):
+
+- 5 intenções com no mínimo 12 exemplos cada;
+- 5 entidades com sinônimos;
+- uso de variável de contexto/memória;
+- fluxo conversacional funcional com tratamento de erros;
+- integração via Webchat e via **Telegram**;
+- uso de **STT** (Speech-to-Text) e **TTS** (Text-to-Speech).
+
+**Stack definida** (ver `docs/specs/CONSTITUTION.md`):
+
+- chatbot construído no **IBM Watson Assistant** (IBM Cloud);
+- integração com o Telegram orquestrada por **Node-RED**.
+
+---
+
+## <a id="business"></a>Software Engineering & Business Model
+
+A disciplina de **Software Engineering & Business Model** consolida a visão de produto do AURA como um **SaaS de gestão humana para ambientes extremos**.
+
+**Entregáveis previstos** (ver `docs/specs/REQUIREMENTS.md` e `docs/specs/SPEC.md`):
+
+- conceito da solução: problema/oportunidade, descrição e proposta de valor;
+- público-alvo: agências, empresas e organizações aeroespaciais e suas tripulações;
+- diferenciais e tipo de inovação adotado;
+- **Business Model Canvas (BMC)**;
+- protótipo navegável (atendido pelo front-end, com 5+ telas e fluxo coerente);
+- backlog com histórias de usuário (Trello);
+- requisitos funcionais e não funcionais.
+
+**Histórias de usuário** (de `docs/specs/SPEC.md`):
+
+- *"Como empresa de viagem planetária, quero monitorar e apoiar meus astronautas contra o estresse para que cumpram a missão com mais eficiência."*
+- *"Como astronauta, quero monitorar meu estado físico e psicológico para que as condições do espaço não afetem meu trabalho e minha saúde."*
+
+---
+
 ## <a id="documentacao"></a>Documentação
 
 A documentação de apoio fica em `docs/specs/`:
@@ -180,10 +273,15 @@ A documentação de apoio fica em `docs/specs/`:
 | `PLAN.md` | Arquitetura planejada, princípios do projeto e fluxo de desenvolvimento. |
 | `REQUIREMENTS.md` | Checklist de requisitos por disciplina. |
 | `CONSTITUTION.md` | Regras e convenções por disciplina. |
-| `diagrams/classes-java.drawio` | Diagrama de classes Java. |
-| `diagrams/regras-java.drawio` | Diagrama/regras de apoio para Java. |
 
-Esses arquivos funcionam como guia de execução e revisão. Alguns itens de disciplinas como Database, Chatbot e Business estão documentados como requisitos, mas não possuem implementação própria versionada nesta estrutura atual.
+Os diagramas Draw.io ficam em `docs/diagrams/`:
+
+| Arquivo | Função |
+|---|---|
+| `classes-java.drawio` | Diagrama de classes do domínio Java. |
+| `regras-java.drawio` | Diagrama/regras de apoio para Java. |
+
+Esses arquivos funcionam como guia de execução e revisão num modelo de **Spec-Driven Development**. Itens de disciplinas como Database, Chatbot e Java estão documentados como requisitos, convenções e regras de negócio, servindo de base para a implementação.
 
 ---
 
@@ -220,14 +318,18 @@ gs-aura/
 │   ├── persistencia.py
 │   ├── api.py
 │   ├── test_logica.py
-│   └── fluxograma-aura.drawio
+│   ├── fluxograma-aura.drawio
+│   └── fluxograma-python.drawio
+├── java/                      # estrutura do projeto Java (DDD)
 ├── docs/
-│   └── specs/
-│       ├── SPEC.md
-│       ├── PLAN.md
-│       ├── REQUIREMENTS.md
-│       ├── CONSTITUTION.md
-│       └── diagrams/
+│   ├── specs/
+│   │   ├── SPEC.md
+│   │   ├── PLAN.md
+│   │   ├── REQUIREMENTS.md
+│   │   └── CONSTITUTION.md
+│   └── diagrams/
+│       ├── classes-java.drawio
+│       └── regras-java.drawio
 └── README.md
 ```
 
@@ -235,15 +337,15 @@ gs-aura/
 
 ## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript
-- JSON
-- Python 3
-- `unittest`
-- `urllib`
-- Draw.io
-- Git/GitHub
+| Área | Tecnologias |
+|---|---|
+| Front-End | HTML5, CSS3 (BEM, mobile-first), JavaScript puro, JSON, SVG |
+| Python | Python 3, `unittest`, `urllib` (API Open Notify) |
+| Java (DDD) | Java (POO), Swing (`JFrame`/`JOptionPane`), IntelliJ IDEA |
+| Database | Oracle Database, Oracle Data Modeler, Oracle SQL Developer |
+| IA & Chatbot | IBM Watson Assistant, Node-RED, Telegram, STT/TTS |
+| Business | Business Model Canvas, Trello |
+| Geral | Draw.io, Git/GitHub, Spec-Driven Development |
 
 ---
 
