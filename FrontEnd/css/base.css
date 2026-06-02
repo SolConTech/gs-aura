@@ -97,6 +97,15 @@ body {
     background-attachment: fixed;
 }
 
+body.menu-open {
+    overflow: hidden;
+}
+
+:focus-visible {
+    outline: 2px solid #7ddff2;
+    outline-offset: 4px;
+}
+
 /* Campo de estrelas fixo cobrindo toda a tela em todas as páginas */
 body::before {
     content: "";
@@ -276,6 +285,12 @@ main {
     transition: var(--transition-base);
 }
 
+.menu-toggle:focus-visible {
+    outline: 2px solid #7ddff2;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
 /* Animação do menu hambúrguer quando ativo */
 .menu-toggle.active span:nth-child(1) {
     transform: rotate(45deg) translate(10px, 10px);
@@ -337,6 +352,39 @@ main {
     background: rgba(96, 165, 250, 0.16);
     border-color: rgba(96, 165, 250, 0.3);
     box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.08);
+}
+
+.scroll-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(125, 223, 242, 0.35);
+    background: rgba(10, 14, 24, 0.82);
+    color: #7ddff2;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.scroll-top-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: rgba(125, 223, 242, 0.58);
 }
 
 /* ========== MAIN CONTENT ========== */
@@ -1423,6 +1471,11 @@ a:hover {
         border-bottom: 1px solid rgba(96, 165, 250, 0.12);
     }
 
+    .nav.is-open {
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+    }
+
     .nav-list {
         flex-direction: column;
         gap: 4px;
@@ -1506,6 +1559,13 @@ a:hover {
 
     .btn {
         width: 100%;
+    }
+
+    .scroll-top-btn {
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
     }
 }
 
@@ -1657,4 +1717,109 @@ a:hover {
 .card-icon svg {
     width: 100%;
     height: 100%;
+}
+
+/* ========== CICLO INTERATIVO / SEÇÕES ACADÊMICAS ========== */
+.aura-cycle-layout,
+.science-base-grid,
+.tech-grid {
+    display: grid;
+    gap: var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.aura-cycle-layout {
+    grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.aura-cycle-steps {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.aura-cycle-step {
+    font: inherit;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.76);
+    background: rgba(15, 18, 32, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.aura-cycle-step:hover,
+.aura-cycle-step.is-active {
+    color: var(--color-white);
+    border-color: rgba(125, 223, 242, 0.45);
+    background: rgba(96, 165, 250, 0.14);
+}
+
+.aura-cycle-panel,
+.science-base-card,
+.tech-card,
+.references-card {
+    background: rgba(20, 22, 40, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    color: var(--text-on-dark);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.aura-cycle-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-md);
+    border-radius: 50%;
+    background: rgba(125, 223, 242, 0.12);
+    border: 1px solid rgba(125, 223, 242, 0.35);
+    color: #7ddff2;
+    font-weight: var(--font-weight-bold);
+}
+
+.aura-cycle-panel h3,
+.science-base-card h3,
+.tech-card h3,
+.references-card h3 {
+    color: var(--color-white);
+    margin-bottom: var(--spacing-sm);
+}
+
+.aura-cycle-panel p,
+.science-base-card p,
+.tech-card p,
+.references-card li {
+    color: var(--text-on-dark-muted);
+    line-height: 1.65;
+}
+
+.science-base-grid,
+.tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.references-card {
+    max-width: 1200px;
+    margin: var(--spacing-lg) auto 0;
+}
+
+.references-card ul {
+    margin: var(--spacing-sm) 0 0;
+    padding-left: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .aura-cycle-layout,
+    .science-base-grid,
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
 }

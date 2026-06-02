@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard AURA - Monitoramento emocional, circadiano e ambiental da tripulação">
-    <title>Dashboard - AURA</title>
+    <meta name="description" content="AURA é uma solução de inteligência ambiental adaptativa para monitoramento emocional e resposta preventiva em ambientes extremos e missões espaciais.">
+    <title>AURA | Dashboard</title>
     <link rel="stylesheet" href="css/base.css?v=structure-v1">
     <link rel="stylesheet" href="css/pages/dashboard.css?v=structure-v1">
 </head>
@@ -13,7 +13,7 @@
     <header class="header">
         <div class="header-container">
             <a class="logo logo-link" href="index.html" aria-label="Início AURA">
-                <img src="assets/media/logos/logo-aura.png" alt="AURA" class="logo-image">
+                <img src="assets/media/logos/logo-aura.png" alt="AURA — Sistema de Monitoramento Emocional" class="logo-image">
             </a>
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu de navegação" aria-controls="nav" aria-expanded="false">
                 <span></span>
@@ -66,46 +66,6 @@
                     </span>
                     <button class="btn-ghost" id="livePauseBtn" type="button">Pausar</button>
                 </div>
-            </section>
-
-            <!-- Centro de Simulação AURA (simulação coletiva de 4 fases) -->
-            <section class="mission-sim" aria-labelledby="missionSimTitle">
-                <div class="mission-sim-head">
-                    <div class="mission-sim-intro">
-                        <span class="mission-sim-eyebrow">Centro de Simulação AURA</span>
-                        <h2 id="missionSimTitle" class="mission-sim-title">Simule a resposta do habitat a um evento crítico</h2>
-                        <p class="mission-sim-desc">Acompanhe, em quatro fases, como a AURA detecta a queda de estabilidade, adapta o ambiente e conduz a tripulação à recuperação.</p>
-                    </div>
-                    <div class="mission-sim-actions">
-                        <button type="button" class="btn-mission btn-mission-primary" id="missionStartBtn">Iniciar Simulação AURA</button>
-                        <button type="button" class="btn-mission btn-mission-ghost" id="missionDemoBtn">Modo Demonstração</button>
-                        <button type="button" class="btn-mission btn-mission-ghost" id="missionResetBtn" hidden>Reiniciar</button>
-                    </div>
-                </div>
-
-                <div class="mission-sim-status" aria-live="polite">
-                    <div class="mission-stat">
-                        <span class="mission-stat-label">Modo do habitat</span>
-                        <strong class="mission-stat-value" id="missionMode">Equilíbrio operacional</strong>
-                    </div>
-                    <div class="mission-stat">
-                        <span class="mission-stat-label">Risco coletivo</span>
-                        <span class="risk-badge risk-baixo" id="missionRisk">Baixo</span>
-                    </div>
-                    <div class="mission-stat mission-stat-msg">
-                        <span class="mission-stat-label">Status da AURA</span>
-                        <strong class="mission-stat-value mission-stat-message" id="missionMessage">Tripulação em equilíbrio operacional.</strong>
-                    </div>
-                </div>
-
-                <ol class="mission-timeline" id="missionTimeline" aria-label="Linha do tempo da simulação">
-                    <li class="mission-tl-item" data-step="0"><span class="mission-tl-time">00:00</span><span class="mission-tl-text">Estado nominal registrado</span></li>
-                    <li class="mission-tl-item" data-step="1"><span class="mission-tl-time">00:08</span><span class="mission-tl-text">Aumento de estresse detectado</span></li>
-                    <li class="mission-tl-item" data-step="1"><span class="mission-tl-time">00:14</span><span class="mission-tl-text">Fadiga circadiana correlacionada com baixa luminosidade</span></li>
-                    <li class="mission-tl-item" data-step="2"><span class="mission-tl-time">00:21</span><span class="mission-tl-text">Redução de estímulos ativada</span></li>
-                    <li class="mission-tl-item" data-step="2"><span class="mission-tl-time">00:30</span><span class="mission-tl-text">Pausa guiada recomendada</span></li>
-                    <li class="mission-tl-item" data-step="3"><span class="mission-tl-time">00:45</span><span class="mission-tl-text">Recuperação parcial confirmada</span></li>
-                </ol>
             </section>
 
             <!-- KPIs principais -->
@@ -182,27 +142,67 @@
                 <!-- Simulador de Tensão -->
                 <section class="sim-panel" aria-labelledby="simTitle">
                     <header class="sim-header">
-                        <span class="sim-eyebrow">Resposta da AURA · Detalhe</span>
+                        <span class="sim-eyebrow">Simulador de Tensão</span>
                         <span class="sim-state sim-state-idle" id="simStateBadge">
                             <span class="sim-state-dot"></span>
                             Aguardando simulação
                         </span>
                     </header>
-                    <h3 id="simTitle" class="sim-title">Resposta detalhada em tempo real</h3>
+                    <h3 id="simTitle" class="sim-title">Como o AURA responderia a um momento crítico</h3>
 
                     <!-- Banner sistema AURA -->
                     <div class="sim-banner">
                         <div class="sim-banner-side">
                             <span class="sim-banner-eyebrow">Sistema AURA</span>
-                            <strong id="simBannerTitle">Conectado ao Centro de Simulação</strong>
+                            <strong id="simBannerTitle">Pronto para simular um evento de tensão</strong>
                         </div>
                         <p class="sim-banner-text" id="simBannerText">
-                            Use os botões “Iniciar Simulação AURA” ou “Modo Demonstração” acima para acompanhar aqui o console, o índice e os medidores em tempo real.
+                            Ao iniciar, o app exibirá sinais biométricos, comportamentais e ambientais antes que eles afetem a segurança da missão.
                         </p>
                     </div>
 
-                    <!-- Painel de resposta detalhada (controlado pelo Centro de Simulação AURA) -->
-                    <div class="sim-grid sim-grid-single">
+                    <!-- Grid do simulador: configuração + resposta em tempo real -->
+                    <div class="sim-grid">
+
+                        <!-- Coluna esquerda: configuração -->
+                        <div class="sim-col sim-col-config">
+                            <details class="sim-card" open>
+                                <summary class="sim-card-header">
+                                    <span class="sim-card-icon sim-bar-icon">≡</span>
+                                    <div>
+                                        <strong>Configuração</strong>
+                                        <span id="selectedEventLabel">Sobrecarga ambiental no habitat</span>
+                                    </div>
+                                </summary>
+
+                                <div class="sim-events" id="simEvents" role="radiogroup" aria-label="Cenário de tensão" data-api-state="loading">
+                                    <p class="api-loading">Carregando cenários da API…</p>
+                                </div>
+
+                                <div class="sim-slider-row">
+                                    <div class="sim-slider-label">
+                                        <span>Intensidade do evento</span>
+                                        <strong id="intensityValue">70%</strong>
+                                    </div>
+                                    <input type="range" id="intensitySlider" class="sim-slider"
+                                        min="0" max="100" step="5" value="70" aria-label="Intensidade do evento">
+                                </div>
+
+                                <button type="button" class="btn-sim-start" id="simStartBtn">Iniciar simulação</button>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Membros envolvidos</strong> <span class="sim-mini" id="membersCount">3 pessoas</span></summary>
+                                <p>Tripulantes monitorados durante o ciclo: estresse, frequência cardíaca, sono, atividade e sinais circadianos cruzados em tempo real.</p>
+                            </details>
+
+                            <details class="sim-collapsible">
+                                <summary><span class="sim-bar-icon">≡</span> <strong>Sinais detectados</strong> <span class="sim-mini" id="signalsLabel">Aguardando</span></summary>
+                                <p id="signalsBody">A simulação revelará variações biométricas, gatilhos comunicacionais, oscilações de sono e desequilíbrios de rotina.</p>
+                            </details>
+                        </div>
+
+                        <!-- Coluna direita: resposta em tempo real -->
                         <div class="sim-col sim-col-response">
                             <details class="sim-card" open>
                                 <summary class="sim-card-header">
@@ -261,10 +261,7 @@
                             <details class="sim-collapsible">
                                 <summary><span class="sim-bar-icon">≡</span> <strong>Camadas de resposta</strong> <span class="sim-mini" id="responseLayersCount">4 etapas</span></summary>
                                 <ol class="sim-list" id="responseLayersList">
-                                    <li>Redução de estímulos: ruído, iluminação e notificações não essenciais</li>
-                                    <li>Reorganização cognitiva com respiração e pausa programada</li>
-                                    <li>Intervenção comunicacional com suporte estruturado</li>
-                                    <li>Recuperação monitorada e ajuste contínuo de protocolos</li>
+                                    <li>Carregando…</li>
                                 </ol>
                             </details>
 
@@ -409,6 +406,62 @@
         </div>
     </main>
 
+    <!-- Modal da simulação (usado no mobile para mostrar a resposta em tempo real) -->
+    <div class="sim-modal" id="simModal" hidden>
+        <div class="sim-modal-backdrop" id="simModalBackdrop"></div>
+        <div class="sim-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="simModalTitle" aria-describedby="simModalSubtitle">
+            <header class="sim-modal-header">
+                <div class="sim-modal-heading">
+                    <h2 class="sim-modal-title" id="simModalTitle">Simulação AURA</h2>
+                    <p class="sim-modal-subtitle" id="simModalSubtitle">Resposta adaptativa do habitat a um evento de tensão operacional.</p>
+                </div>
+                <button type="button" class="sim-modal-close" id="simModalClose" aria-label="Fechar simulação">&times;</button>
+            </header>
+            <div class="sim-modal-body" id="simModalBody" aria-live="polite">
+                <div class="sim-modal-stagebar">
+                    <span id="simModalStepLabel">Etapa 1 de 4</span>
+                    <span class="sim-modal-risk" id="simModalRisk">Baixo</span>
+                </div>
+                <div class="sim-modal-progress" aria-label="Progresso da simulação">
+                    <span id="simModalProgress"></span>
+                </div>
+                <section class="sim-modal-event">
+                    <span class="sim-modal-eyebrow" id="simModalMode">Estado nominal</span>
+                    <h3 id="simModalMessage">Tripulação em equilíbrio operacional.</h3>
+                    <p id="simModalDetail">Operação estável, evento sob controle e ambiente em leitura preventiva.</p>
+                </section>
+                <div class="sim-modal-metrics" aria-label="Indicadores da simulação">
+                    <article>
+                        <span>Intensidade</span>
+                        <strong id="simModalIntensity">70%</strong>
+                    </article>
+                    <article>
+                        <span>Estresse</span>
+                        <strong id="simModalStress">51%</strong>
+                    </article>
+                    <article>
+                        <span>Habitat</span>
+                        <strong id="simModalHabitat">Nominal</strong>
+                    </article>
+                </div>
+                <section class="sim-modal-timeline" aria-labelledby="simTimelineTitle">
+                    <h3 id="simTimelineTitle">Linha do tempo da simulação</h3>
+                    <ol id="simModalTimeline">
+                        <li data-step="0"><time>00:00</time><span>Estado nominal registrado</span></li>
+                        <li data-step="1"><time>00:08</time><span>Aumento de estresse detectado</span></li>
+                        <li data-step="1"><time>00:14</time><span>Fadiga circadiana correlacionada com baixa luminosidade</span></li>
+                        <li data-step="2"><time>00:21</time><span>Redução de estímulos ativada</span></li>
+                        <li data-step="2"><time>00:30</time><span>Pausa guiada recomendada</span></li>
+                        <li data-step="3"><time>00:45</time><span>Recuperação parcial confirmada</span></li>
+                    </ol>
+                </section>
+                <div class="sim-modal-actions">
+                    <button type="button" class="sim-modal-reset" id="simModalReset">Reiniciar simulação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
@@ -432,6 +485,5 @@
     <script src="js/dashboard/crew.js?v=structure-v1"></script>
     <script src="js/dashboard/ticks.js?v=structure-v1"></script>
     <script src="js/dashboard/simulator.js?v=structure-v1"></script>
-    <script src="js/dashboard/mission-sim.js?v=structure-v1"></script>
 </body>
 </html>

@@ -433,11 +433,6 @@
     gap: var(--spacing-md);
 }
 
-/* Painel de resposta detalhada (coluna única, controlado pelo mission-sim) */
-.sim-grid-single {
-    grid-template-columns: minmax(0, 1fr);
-}
-
 .sim-col {
     display: flex;
     flex-direction: column;
@@ -2026,8 +2021,9 @@ details.sim-card > .btn-sim-start {
     inset: 0;
     z-index: 1000;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
+    padding: var(--spacing-lg);
 }
 
 .sim-modal[hidden] {
@@ -2044,21 +2040,20 @@ details.sim-card > .btn-sim-start {
 
 .sim-modal-dialog {
     position: relative;
-    width: 100%;
-    max-width: 560px;
-    max-height: 88vh;
+    width: min(920px, 100%);
+    max-height: min(86vh, 760px);
     display: flex;
     flex-direction: column;
-    background: rgba(18, 20, 38, 0.98);
+    background: linear-gradient(160deg, rgba(18, 20, 38, 0.98), rgba(8, 12, 26, 0.98));
     border: 1px solid rgba(96, 165, 250, 0.25);
-    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
-    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
-    animation: sim-modal-up 0.25s ease;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62), 0 0 40px rgba(96, 165, 250, 0.14);
+    animation: sim-modal-in 0.25s ease;
 }
 
-@keyframes sim-modal-up {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
+@keyframes sim-modal-in {
+    from { transform: translateY(18px) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 .sim-modal-header {
@@ -2075,6 +2070,13 @@ details.sim-card > .btn-sim-start {
     margin: 0;
     font-size: var(--font-size-lg);
     color: var(--color-white);
+}
+
+.sim-modal-subtitle {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: var(--font-size-sm);
+    line-height: 1.45;
 }
 
 .sim-modal-close {
@@ -2102,6 +2104,181 @@ details.sim-card > .btn-sim-start {
     -webkit-overflow-scrolling: touch;
 }
 
+.sim-modal-stagebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sim-modal-risk {
+    color: #2ee59d;
+    border: 1px solid rgba(46, 229, 157, 0.28);
+    background: rgba(46, 229, 157, 0.08);
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+
+.sim-modal-risk.is-watch {
+    color: #ffb84d;
+    border-color: rgba(255, 184, 77, 0.4);
+    background: rgba(255, 184, 77, 0.1);
+}
+
+.sim-modal-risk.is-critical {
+    color: #ff7088;
+    border-color: rgba(255, 112, 136, 0.45);
+    background: rgba(255, 112, 136, 0.12);
+}
+
+.sim-modal-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+}
+
+.sim-modal-progress span {
+    display: block;
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #60a5fa, #7ddff2);
+    transition: width 350ms ease;
+}
+
+.sim-modal-event {
+    background: rgba(10, 12, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.sim-modal-eyebrow {
+    display: block;
+    color: #7ddff2;
+    font-size: 10px;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.sim-modal-event h3 {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-white);
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.sim-modal-event p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.6;
+}
+
+.sim-modal-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.sim-modal-metrics article {
+    background: rgba(15, 18, 32, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+}
+
+.sim-modal-metrics span {
+    display: block;
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.sim-modal-metrics strong {
+    color: var(--color-white);
+    font-size: var(--font-size-lg);
+}
+
+.sim-modal-timeline {
+    background: rgba(15, 18, 32, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+}
+
+.sim-modal-timeline h3 {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+}
+
+.sim-modal-timeline ol {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-modal-timeline li {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: var(--spacing-sm);
+    align-items: center;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.sim-modal-timeline li.is-done {
+    color: rgba(255, 255, 255, 0.85);
+    border-left-color: #60a5fa;
+    background: rgba(96, 165, 250, 0.07);
+}
+
+.sim-modal-timeline li.is-current {
+    border-left-color: #7ddff2;
+    background: rgba(125, 223, 242, 0.11);
+}
+
+.sim-modal-timeline time {
+    color: #7ddff2;
+    font: 700 12px var(--font-mono);
+}
+
+.sim-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--spacing-md);
+}
+
+.sim-modal-reset {
+    font: inherit;
+    color: #93c5fd;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.sim-modal-reset:hover {
+    background: rgba(96, 165, 250, 0.22);
+}
+
 /* Trava a rolagem do fundo enquanto o modal está aberto */
 body.sim-modal-lock {
     overflow: hidden;
@@ -2111,215 +2288,32 @@ body.sim-modal-lock {
     .sim-modal-dialog {
         animation: none;
     }
-}
 
-/* ============================================================
-   Centro de Simulação AURA (simulação coletiva de 4 fases)
-   ============================================================ */
-.mission-sim {
-    background: linear-gradient(160deg, rgba(28, 32, 60, 0.7), rgba(16, 18, 34, 0.65));
-    border: 1px solid rgba(96, 165, 250, 0.22);
-    border-radius: var(--border-radius-md);
-    padding: var(--spacing-xl);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-}
-
-.mission-sim-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--spacing-lg);
-    flex-wrap: wrap;
-}
-
-.mission-sim-intro {
-    flex: 1;
-    min-width: 0;
-}
-
-.mission-sim-eyebrow {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 11px;
-    color: #60a5fa;
-    margin-bottom: 6px;
-}
-
-.mission-sim-title {
-    margin: 0 0 var(--spacing-sm);
-    font-size: 26px;
-    line-height: 1.2;
-    color: var(--color-white);
-}
-
-.mission-sim-desc {
-    margin: 0;
-    max-width: 60ch;
-    color: rgba(255, 255, 255, 0.66);
-    font-size: var(--font-size-sm);
-}
-
-.mission-sim-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    align-items: center;
-}
-
-.btn-mission {
-    font: inherit;
-    font-weight: var(--font-weight-bold);
-    padding: 12px 22px;
-    border-radius: 999px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: var(--transition-base);
-    white-space: nowrap;
-}
-
-.btn-mission:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.btn-mission-primary {
-    background: linear-gradient(135deg, #4fc3f7, #60a5fa);
-    color: #06121f;
-    box-shadow: 0 8px 22px rgba(79, 195, 247, 0.32);
-}
-
-.btn-mission-primary:not(:disabled):hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(79, 195, 247, 0.45);
-}
-
-.btn-mission-ghost {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.16);
-    color: var(--color-white);
-}
-
-.btn-mission-ghost:not(:disabled):hover {
-    background: rgba(96, 165, 250, 0.12);
-    border-color: rgba(96, 165, 250, 0.4);
-}
-
-.mission-sim-status {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    gap: var(--spacing-lg);
-    align-items: center;
-    margin-top: var(--spacing-lg);
-    padding-top: var(--spacing-lg);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mission-stat {
-    min-width: 0;
-}
-
-.mission-stat-label {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.45);
-    margin-bottom: 4px;
-}
-
-.mission-stat-value {
-    color: var(--color-white);
-    font-size: var(--font-size-base);
-}
-
-.mission-stat-message {
-    font-weight: var(--font-weight-medium);
-    color: rgba(255, 255, 255, 0.82);
-}
-
-/* Badge de risco — sempre acompanha texto (não depende só da cor) */
-.risk-badge {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border: 1px solid transparent;
-    transition: var(--transition-base);
-}
-
-.risk-baixo { background: rgba(46, 229, 157, 0.14); color: #2ee59d; border-color: rgba(46, 229, 157, 0.4); }
-.risk-medio { background: rgba(255, 184, 77, 0.14); color: #ffb84d; border-color: rgba(255, 184, 77, 0.4); }
-.risk-alto { background: rgba(233, 69, 96, 0.16); color: #ff7088; border-color: rgba(233, 69, 96, 0.45); }
-.risk-controlado { background: rgba(96, 165, 250, 0.14); color: #60a5fa; border-color: rgba(96, 165, 250, 0.45); }
-.risk-critico { background: rgba(200, 30, 50, 0.22); color: #ff5c7c; border-color: rgba(200, 30, 50, 0.55); }
-
-/* Linha do tempo da simulação */
-.mission-timeline {
-    list-style: none;
-    margin: var(--spacing-lg) 0 0;
-    padding: 0;
-    display: grid;
-    gap: 2px;
-}
-
-.mission-tl-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: 8px 12px;
-    border-left: 2px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.4);
-    transition: var(--transition-base);
-}
-
-.mission-tl-item.is-done {
-    color: rgba(255, 255, 255, 0.82);
-    border-left-color: #60a5fa;
-    background: rgba(96, 165, 250, 0.06);
-}
-
-.mission-tl-item.is-current {
-    border-left-color: #4fc3f7;
-    background: rgba(96, 165, 250, 0.12);
-}
-
-.mission-tl-time {
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--font-weight-bold);
-    font-size: 12px;
-    color: #7ddff2;
-    flex-shrink: 0;
-    min-width: 42px;
-}
-
-.mission-tl-text {
-    font-size: var(--font-size-sm);
-}
-
-/* Estado de alerta aplicado aos cards da tripulação durante a simulação */
-.crew-grid-alert {
-    box-shadow: 0 0 0 1px rgba(255, 184, 77, 0.25) inset;
-    border-radius: var(--border-radius-md);
-    transition: box-shadow var(--transition-base);
+    .sim-modal-progress span {
+        transition: none;
+    }
 }
 
 @media (max-width: 768px) {
-    .mission-sim {
-        padding: var(--spacing-lg);
+    .sim-modal {
+        align-items: stretch;
+        padding: var(--spacing-sm);
     }
-    .mission-sim-actions {
-        width: 100%;
+
+    .sim-modal-dialog {
+        max-height: calc(100vh - 16px);
     }
-    .btn-mission {
-        flex: 1;
-        text-align: center;
+
+    .sim-modal-header,
+    .sim-modal-body {
+        padding: var(--spacing-md);
     }
-    .mission-sim-status {
+
+    .sim-modal-event h3 {
+        font-size: var(--font-size-lg);
+    }
+
+    .sim-modal-metrics {
         grid-template-columns: 1fr;
-        gap: var(--spacing-md);
     }
 }

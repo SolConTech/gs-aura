@@ -99,8 +99,22 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - gráficos SVG desenhados no client;
 - cards de tripulação com vitais, histórico e interação;
 - simulador de eventos com intensidade ajustável;
+- modal "Simulação AURA" acionada pelo botão existente "Iniciar simulação", com 4 etapas, progresso e linha do tempo;
+- relatórios interativos com filtros de 24h, 7 dias e 30 dias, cards dinâmicos, gráfico CSS/JS e exportação simulada;
+- ciclo interativo "Monitorar, Interpretar, Adaptar, Recuperar" na página Missão;
+- seções "Base científica da solução" e "Tecnologias aplicadas no protótipo" na página Sobre;
+- botão flutuante de voltar ao topo em todas as páginas;
 - playlist de vídeos do ambiente lunar;
 - assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos.
+
+### Melhorias recentes do Front-End
+
+- O Dashboard atual foi preservado e recebeu comportamento adicional sem recriar a tela.
+- O botão existente **Iniciar simulação** foi reaproveitado; não há botão duplicado nem "Modo Demonstração".
+- A simulação abre em janela/modal sobre o Dashboard, mantendo a tela visível ao fundo, com fechamento por botão, backdrop e tecla `Escape`.
+- Os dados do Dashboard usam `mock-data.js` como fonte primária e os JSONs em `assets/data/` como apoio quando servido por HTTP, evitando aparência de API quebrada ao abrir localmente.
+- A página de integrantes foi conferida com a turma **TDSPH** para Carlos Henrique De Melo Franco, Murilo Almeida Rodrigues de Souza e Henrique Bonachela de Carvalho Carabante.
+- Metadados, `title`, `lang="pt-BR"`, `alt` da logo, foco visível e feedbacks com `aria-live` foram revisados.
 
 ### Imagens, Ícones e Mídias
 
@@ -251,7 +265,16 @@ gs-aura/
 
 ### Front-End
 
-O front-end é estático, mas o dashboard usa `fetch()` para carregar JSON local. Por isso, rode com servidor HTTP.
+O front-end é estático e funciona abrindo os arquivos HTML diretamente no navegador. O Dashboard usa dados embutidos em `mock-data.js` como fonte primária, então não fica dependente de backend real.
+
+Abrindo direto:
+
+```text
+FrontEnd/index.html
+FrontEnd/dashboard.html
+```
+
+Com servidor local:
 
 ```bash
 cd FrontEnd
@@ -273,6 +296,25 @@ npx serve -p 8000
 ```
 
 Também é possível usar a extensão **Live Server** no VS Code.
+
+### Como testar o Front-End
+
+- Home: confira as métricas da hero, os CTAs "Ver Dashboard" e "Saiba Mais", as 4 camadas de resposta e o preview do índice coletivo.
+- Dashboard: abra `dashboard.html`, clique no botão existente **Iniciar simulação** e acompanhe a modal de 4 etapas sobre o painel.
+- Modal: teste fechar pelo `X`, pelo fundo e pela tecla `Escape`; o foco volta ao botão de simulação.
+- Relatórios: clique em **Últimas 24h**, **Últimos 7 dias** e **Últimos 30 dias** para atualizar cards e gráfico; depois use **Exportar relatório simulado**.
+- Missão: clique nas etapas **Monitorar**, **Interpretar**, **Adaptar** e **Recuperar**.
+- Contato: tente enviar vazio, com e-mail inválido e com mensagem curta; depois envie uma mensagem com 20+ caracteres.
+- Mobile: em larguras pequenas, abra o menu hamburguer, navegue pelos links e confira o botão flutuante de voltar ao topo.
+- Responsividade: valide em desktop, tablet e celular; a modal do Dashboard deve permanecer legível e com rolagem interna quando necessário.
+
+Verificação local mais recente:
+
+- `node --check FrontEnd/js/main.js`
+- `node --check FrontEnd/js/dashboard/simulator.js`
+- `node --check FrontEnd/js/forms/contact.js`
+- `node --check FrontEnd/js/reports.js`
+- servidor estático local em `http://127.0.0.1:5177/` respondendo `200` para Home e Dashboard.
 
 ### Python CLI
 
