@@ -47,12 +47,13 @@
 
 /* Prévia do índice coletivo no CTA final */
 .cta-preview {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    margin: var(--spacing-lg) 0;
-    padding: var(--spacing-lg) var(--spacing-xl);
+    width: fit-content;
+    margin: var(--spacing-lg) auto var(--spacing-xl);
+    padding: var(--spacing-lg) var(--spacing-2xl);
     background: rgba(10, 12, 24, 0.45);
     border: 1px solid rgba(96, 165, 250, 0.25);
     border-radius: var(--border-radius-md);
