@@ -107,7 +107,7 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - gráficos SVG desenhados no client;
 - cards de tripulação com vitais, histórico e interação;
 - simulador de eventos com intensidade ajustável;
-- modal "Simulação AURA" acionada pelo botão existente "Iniciar simulação", com 4 etapas, progresso e linha do tempo;
+- modal "Simulação AURA" acionada pelo botão existente "Iniciar simulação", com 4 etapas, feed visual em vídeo, progresso, linha do tempo e encerramento com logo/slogan;
 - relatórios interativos com filtros de 24h, 7 dias e 30 dias, cards dinâmicos, gráfico CSS/JS e exportação simulada;
 - ciclo interativo "Monitorar, Interpretar, Adaptar, Recuperar" na página Missão;
 - seções "Base científica da solução" e "Tecnologias aplicadas no protótipo" na página Sobre;
@@ -120,6 +120,7 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - O Dashboard atual foi preservado e recebeu comportamento adicional sem recriar a tela.
 - O botão existente **Iniciar simulação** foi reaproveitado; não há botão duplicado nem "Modo Demonstração".
 - A simulação abre em janela/modal sobre o Dashboard, mantendo a tela visível ao fundo, com fechamento por botão, backdrop e tecla `Escape`.
+- O feed visual da simulação usa `simulacao1.mp4`, `simulacao2.mp4`, `simulacao3.mp4` e `simulacao4.mp4` para representar estado nominal, alerta, resposta/recuperação e encerramento AURA.
 - Os dados do Dashboard usam `mock-data.js` como fonte primária e os JSONs em `assets/data/` como apoio quando servido por HTTP, evitando aparência de API quebrada ao abrir localmente.
 - A página de integrantes foi conferida com a turma **TDSPH** para Carlos Henrique De Melo Franco, Murilo Almeida Rodrigues de Souza e Henrique Bonachela de Carvalho Carabante.
 - Metadados, `title`, `lang="pt-BR"`, `alt` da logo, foco visível e feedbacks com `aria-live` foram revisados.
@@ -134,6 +135,7 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 | Fotos do time | `FrontEnd/assets/media/team/` | Cards da página de integrantes. |
 | Avatares simulados | `FrontEnd/assets/media/avatars/` | Cards da tripulação no dashboard. |
 | Vídeos do ambiente lunar | `FrontEnd/assets/media/videos/` | Playlist visual do painel operacional. |
+| Vídeos da simulação | `FrontEnd/assets/media/videos/simulacao1.mp4` a `simulacao4.mp4` | Feed visual da modal: nominal, alerta, resposta/recuperação e encerramento. |
 
 ---
 
@@ -402,7 +404,7 @@ Também é possível usar a extensão **Live Server** no VS Code.
 ### Como testar o Front-End
 
 - Home: confira as métricas da hero, os CTAs "Ver Dashboard" e "Saiba Mais", as 4 camadas de resposta e o preview do índice coletivo.
-- Dashboard: abra `dashboard.html`, clique no botão existente **Iniciar simulação** e acompanhe a modal de 4 etapas sobre o painel.
+- Dashboard: abra `dashboard.html`, clique no botão existente **Iniciar simulação** e acompanhe a modal de 4 etapas sobre o painel, com troca suave entre vídeos e encerramento AURA.
 - Modal: teste fechar pelo `X`, pelo fundo e pela tecla `Escape`; o foco volta ao botão de simulação.
 - Relatórios: clique em **Últimas 24h**, **Últimos 7 dias** e **Últimos 30 dias** para atualizar cards e gráfico; depois use **Exportar relatório simulado**.
 - Missão: clique nas etapas **Monitorar**, **Interpretar**, **Adaptar** e **Recuperar**.
