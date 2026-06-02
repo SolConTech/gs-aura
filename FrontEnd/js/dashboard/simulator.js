@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             applyEvent(0);
         }).catch(err => {
-            console.error('Falha ao carregar cenários:', err);
+            console.warn('Falha ao carregar cenários:', err);
             simEventsContainer.setAttribute('data-api-state', 'error');
             simEventsContainer.innerHTML = '<p class="api-error">⚠ Não foi possível carregar os cenários da API.' + API_ERROR_HINT + '</p>';
             const startBtn = document.getElementById('simStartBtn');
@@ -162,6 +162,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let simRunning = false;
     let simTimers = [];
+    let simModalOpen = false;
+    let lastModalStage = 0;
+
+    const simModal = document.getElementById('simModal');
+    const simModalBody = document.getElementById('simModalBody');
+    const simModalClose = document.getElementById('simModalClose');
+    const simModalBackdrop = document.getElementById('simModalBackdrop');
+    const simModalReset = document.getElementById('simModalReset');
+    const simModalStepLabel = document.getElementById('simModalStepLabel');
+    const simModalRisk = document.getElementById('simModalRisk');
+    const simModalProgress = document.getElementById('simModalProgress');
+    const simModalMode = document.getElementById('simModalMode');
+    const simModalMessage = document.getElementById('simModalMessage');
+    const simModalDetail = document.getElementById('simModalDetail');
+    const simModalIntensity = document.getElementById('simModalIntensity');
+    const simModalStress = document.getElementById('simModalStress');
+    const simModalHabitat = document.getElementById('simModalHabitat');
+    const simModalTimeline = document.getElementById('simModalTimeline');
 
     function setBadge(label, variant) {
         if (!simStateBadge) return;
@@ -189,6 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function resetSim() {
         clearSimTimers();
         simRunning = false;
+        lastModalStage = 0;
         setBadge('Aguardando simulação', 'idle');
         if (responseStateLabel) responseStateLabel.textContent = 'Sem alertas';
         if (consoleTag) consoleTag.textContent = 'Sem alertas ativos';
@@ -209,6 +228,74 @@ document.addEventListener('DOMContentLoaded', function() {
         if (kpiHeart) kpiHeart.textContent = '78';
         if (kpiSleep) kpiSleep.textContent = '80';
         if (simStartBtn) simStartBtn.textContent = 'Iniciar simulação';
+        applyModalStage(0, {
+            intensity: intensitySlider ? parseInt(intensitySlider.value, 10) : 70,
+            stress: 51,
+            habitat: 'Nominal'
+        });
+    }
+
+    function applyModalStage(step, metrics) {
+        lastModalStage = step;
+        const stages = [
+            {
+                mode: 'Estado nominal',
+                risk: 'Baixo',
+                riskClass: '',
+                message: 'Tripulação em equilíbrio operacional.',
+                detail: 'Operação estável, evento sob controle e intensidade inicial calibrada para a leitura atual do Dashboard.',
+                habitat: 'Nominal'
+            },
+            {
+                mode: 'Detecção de anomalia',
+                risk: 'Médio',
+                riskClass: 'is-watch',
+                message: 'AURA detectou queda de estabilidade emocional e aumento de carga cognitiva.',
+                detail: currentEvent ? currentEvent.text : 'Sinais biométricos, comportamentais e ambientais indicam risco preventivo.',
+                habitat: 'Atenção'
+            },
+            {
+                mode: 'Resposta adaptativa',
+                risk: 'Alto',
+                riskClass: 'is-critical',
+                message: 'Camadas adaptativas ativadas para reduzir estímulos e proteger a tomada de decisão.',
+                detail: 'Iluminação, ruído, notificações e pausa cognitiva entram em ajuste progressivo pelo motor de resposta adaptativa.',
+                habitat: 'Adaptativo'
+            },
+            {
+                mode: 'Recuperação monitorada',
+                risk: 'Controlado',
+                riskClass: 'is-watch',
+                message: 'Resposta inicial concluída. Tripulação em recuperação monitorada.',
+                detail: 'Indicadores retornam parcialmente à zona segura e a linha do tempo fica registrada para análise da missão.',
+                habitat: 'Recuperação'
+            }
+        ];
+        const stage = stages[step] || stages[0];
+        const intensity = metrics && typeof metrics.intensity === 'number' ? metrics.intensity : (intensitySlider ? parseInt(intensitySlider.value, 10) : 70);
+        const stress = metrics && typeof metrics.stress === 'number' ? metrics.stress : 51;
+        const habitat = metrics && metrics.habitat ? metrics.habitat : stage.habitat;
+
+        if (simModalStepLabel) simModalStepLabel.textContent = 'Etapa ' + (step + 1) + ' de 4';
+        if (simModalRisk) {
+            simModalRisk.classList.remove('is-watch', 'is-critical');
+            if (stage.riskClass) simModalRisk.classList.add(stage.riskClass);
+            simModalRisk.textContent = stage.risk;
+        }
+        if (simModalProgress) simModalProgress.style.width = ((step + 1) * 25) + '%';
+        if (simModalMode) simModalMode.textContent = stage.mode;
+        if (simModalMessage) simModalMessage.textContent = stage.message;
+        if (simModalDetail) simModalDetail.textContent = stage.detail;
+        if (simModalIntensity) simModalIntensity.textContent = Math.round(intensity) + '%';
+        if (simModalStress) simModalStress.textContent = Math.round(stress) + '%';
+        if (simModalHabitat) simModalHabitat.textContent = habitat;
+        if (simModalTimeline) {
+            simModalTimeline.querySelectorAll('li').forEach(item => {
+                const itemStep = parseInt(item.getAttribute('data-step'), 10);
+                item.classList.toggle('is-done', itemStep <= step);
+                item.classList.toggle('is-current', itemStep === step);
+            });
+        }
     }
 
     function runSim() {
@@ -223,9 +310,11 @@ document.addEventListener('DOMContentLoaded', function() {
         setBadge('Simulação em curso', 'running');
         if (responseStateLabel) responseStateLabel.textContent = 'Em análise';
         if (simStartBtn) simStartBtn.textContent = 'Reiniciar simulação';
+        applyModalStage(0, { intensity: intensity * 100, stress: 51, habitat: 'Nominal' });
 
         // Etapa 1 — detecção
         simTimers.push(setTimeout(() => {
+            applyModalStage(1, { intensity: intensity * 100, stress: stressTarget, habitat: 'Atenção' });
             if (consoleTag) consoleTag.textContent = 'Detecção em curso';
             if (consoleTitle) consoleTitle.textContent = 'Sinais biométricos elevados';
             if (consoleMessage) consoleMessage.textContent = 'AURA identificou variação fora do padrão associada a "' + currentEvent.title + '".';
@@ -243,6 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Etapa 2 — resposta
         simTimers.push(setTimeout(() => {
+            applyModalStage(2, { intensity: intensity * 100, stress: stressTarget, habitat: 'Adaptativo' });
             if (consoleTag) consoleTag.textContent = 'Resposta acionada';
             if (consoleTitle) consoleTitle.textContent = 'Aplicando camadas de resposta';
             if (consoleMessage) consoleMessage.textContent = 'Redução de estímulos e abertura de canal privado com membros impactados em andamento.';
@@ -264,6 +354,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const recoveryStress = Math.round(stressTarget * 0.7);
             const recoveryHeart = Math.round(heartTarget * 0.9);
             const recoveryIndex = Math.min(85, indexTarget + 12);
+            applyModalStage(3, { intensity: intensity * 100, stress: recoveryStress, habitat: 'Recuperação' });
             setMeter(meterStress, meterStressLabel, recoveryStress, '%');
             setMeter(meterHeart, meterHeartLabel, (recoveryHeart / 130) * 100);
             if (meterHeartLabel) meterHeartLabel.textContent = recoveryHeart + ' bpm';
@@ -279,12 +370,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 10000));
     }
 
+    function openSimModal() {
+        if (!simModal) return;
+        simModalOpen = true;
+        simModal.hidden = false;
+        document.body.classList.add('sim-modal-lock');
+        if (simStartBtn) simStartBtn.classList.add('is-active');
+        applyModalStage(lastModalStage, {
+            intensity: intensitySlider ? parseInt(intensitySlider.value, 10) : 70,
+            stress: lastModalStage ? parseInt(meterStressLabel ? meterStressLabel.textContent : '51', 10) || 51 : 51
+        });
+        if (simModalClose) simModalClose.focus();
+    }
+
+    function closeSimModal() {
+        if (!simModal || simModal.hidden) return;
+        simModalOpen = false;
+        simModal.hidden = true;
+        document.body.classList.remove('sim-modal-lock');
+        if (simStartBtn) simStartBtn.classList.remove('is-active');
+        if (simStartBtn) simStartBtn.focus();
+    }
+
+    if (simModalClose) simModalClose.addEventListener('click', closeSimModal);
+    if (simModalBackdrop) simModalBackdrop.addEventListener('click', closeSimModal);
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeSimModal();
+    });
+    if (simModalReset) {
+        simModalReset.addEventListener('click', function() {
+            resetSim();
+            setTimeout(runSim, 120);
+        });
+    }
+
     if (simStartBtn) {
         simStartBtn.addEventListener('click', function() {
-            if (simRunning) {
-                resetSim();
-                return;
-            }
+            if (simModalOpen) return;
             if (currentEvent) {
                 // Se já houve simulação concluída, reseta antes de rodar de novo
                 if (simStartBtn.textContent === 'Reiniciar simulação') {
@@ -293,6 +415,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else {
                     runSim();
                 }
+                openSimModal();
             }
         });
     }
@@ -317,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     + '</li>';
             }).join('');
         }).catch(err => {
-            console.error('Falha ao carregar alertas:', err);
+            console.warn('Falha ao carregar alertas:', err);
             alertListEl.setAttribute('data-api-state', 'error');
             alertListEl.innerHTML = '<li class="api-error">⚠ Não foi possível carregar os alertas.' + API_ERROR_HINT + '</li>';
         });
@@ -353,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 btn.addEventListener('click', () => markSuggestionApplied(btn));
             });
         }).catch(err => {
-            console.error('Falha ao carregar sugestões:', err);
+            console.warn('Falha ao carregar sugestões:', err);
             suggestListEl.setAttribute('data-api-state', 'error');
             suggestListEl.innerHTML = '<li class="api-error">⚠ Não foi possível carregar as sugestões.' + API_ERROR_HINT + '</li>';
         });
@@ -618,7 +741,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!members.length) throw new Error('Sem tripulantes na resposta');
             renderCrew(members);
         }).catch(err => {
-            console.error('Falha ao carregar tripulação:', err);
+            console.warn('Falha ao carregar tripulação:', err);
             crewGridEl.setAttribute('data-api-state', 'error');
             crewGridEl.innerHTML = '<p class="api-error">⚠ Não foi possível carregar a tripulação da API.' + API_ERROR_HINT + '</p>';
         });
@@ -890,7 +1013,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             startLiveTick();
         }).catch(err => {
-            console.error('Falha ao carregar séries temporais:', err);
+            console.warn('Falha ao carregar séries temporais:', err);
             [indexChart, bioChart].forEach(el => {
                 if (!el) return;
                 el.setAttribute('data-api-state', 'error');
