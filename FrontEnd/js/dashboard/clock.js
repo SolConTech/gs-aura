@@ -51,6 +51,7 @@ window.AuraDashboard = window.AuraDashboard || {};
         livePauseBtn.addEventListener('click', function() {
             paused = !paused;
             livePauseBtn.textContent = paused ? 'Retomar' : 'Pausar';
+            livePauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
             liveIndicator.classList.toggle('is-paused', paused);
         });
     }

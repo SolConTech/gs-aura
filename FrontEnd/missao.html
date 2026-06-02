@@ -6,16 +6,17 @@
     <meta name="description" content="AURA é uma solução de inteligência ambiental adaptativa para monitoramento emocional e resposta preventiva em ambientes extremos e missões espaciais.">
     <meta property="og:title" content="AURA | Missão">
     <meta property="og:description" content="Sentir o invisível antes que vire crise. AURA é um sistema de monitoramento emocional para tripulações em ambientes extremos.">
-    <meta property="og:image" content="https://dainty-starburst-baaf25.netlify.app/img/og-cover.png">
-    <meta property="og:url" content="https://dainty-starburst-baaf25.netlify.app/missao.html">
+    <meta property="og:image" content="https://aura-sistema.com/img/og-cover.png">
+    <meta property="og:url" content="missao.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AURA">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AURA | Missão">
     <meta name="twitter:description" content="Sentir o invisível antes que vire crise.">
-    <meta name="twitter:image" content="https://dainty-starburst-baaf25.netlify.app/img/og-cover.png">
-    <link rel="canonical" href="https://dainty-starburst-baaf25.netlify.app/missao.html">
+    <meta name="twitter:image" content="https://aura-sistema.com/img/og-cover.png">
     <title>AURA | Missão</title>
+    <link rel="preload" href="css/base.css?v=structure-v1" as="style">
+    <link rel="preload" href="js/main.js?v=structure-v1" as="script">
     <link rel="stylesheet" href="css/base.css?v=structure-v1">
 </head>
 <body>
@@ -25,7 +26,7 @@
     <header class="header">
         <div class="header-container">
             <a class="logo logo-link" href="index.html" aria-label="Início AURA">
-                <img src="assets/media/logos/logo-aura.png" alt="AURA — Sistema de Monitoramento Emocional" class="logo-image">
+                <img src="assets/media/logos/logo-aura.png" alt="AURA — Sistema de Monitoramento Emocional" class="logo-image" width="180" height="58">
             </a>
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu de navegação" aria-controls="nav" aria-expanded="false">
                 <span></span>
@@ -132,24 +133,18 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-col footer-brand">
-                <img src="assets/media/logos/logo-aura.png" alt="AURA" class="footer-logo">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="assets/media/logos/logo-aura.png" alt="" role="presentation" class="footer-logo" width="120" height="80">
                 <p class="footer-slogan">Sentir o invisível antes que vire crise.</p>
             </div>
-            <nav class="footer-col" aria-label="Navegação do rodapé">
-                <h2 class="footer-title">Navegação</h2>
-                <ul class="footer-links">
+            <nav aria-label="Navegação do rodapé">
+                <ul class="footer-nav">
                     <li><a href="index.html">Início</a></li>
                     <li><a href="dashboard.html">Dashboard</a></li>
                     <li><a href="missao.html">Missão</a></li>
                     <li><a href="relatorios.html">Relatórios</a></li>
                     <li><a href="sobre.html">Sobre</a></li>
-                </ul>
-            </nav>
-            <nav class="footer-col" aria-label="Mais informações">
-                <h2 class="footer-title">Mais</h2>
-                <ul class="footer-links">
                     <li><a href="integrantes.html">Integrantes</a></li>
                     <li><a href="faq.html">FAQ</a></li>
                     <li><a href="contato.html">Contato</a></li>

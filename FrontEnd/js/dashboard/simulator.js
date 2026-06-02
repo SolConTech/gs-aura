@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 btn.type = 'button';
                 btn.className = 'sim-event' + (idx === 0 ? ' is-active' : '');
                 btn.dataset.eventId = ev.id;
+                btn.setAttribute('aria-label', 'Selecionar cenário: ' + ev.title);
                 const strong = document.createElement('strong');
                 strong.textContent = ev.title;
                 const span = document.createElement('span');
