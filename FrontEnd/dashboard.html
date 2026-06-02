@@ -68,6 +68,46 @@
                 </div>
             </section>
 
+            <!-- Centro de Simulação AURA (simulação coletiva de 4 fases) -->
+            <section class="mission-sim" aria-labelledby="missionSimTitle">
+                <div class="mission-sim-head">
+                    <div class="mission-sim-intro">
+                        <span class="mission-sim-eyebrow">Centro de Simulação AURA</span>
+                        <h2 id="missionSimTitle" class="mission-sim-title">Simule a resposta do habitat a um evento crítico</h2>
+                        <p class="mission-sim-desc">Acompanhe, em quatro fases, como a AURA detecta a queda de estabilidade, adapta o ambiente e conduz a tripulação à recuperação.</p>
+                    </div>
+                    <div class="mission-sim-actions">
+                        <button type="button" class="btn-mission btn-mission-primary" id="missionStartBtn">Iniciar Simulação AURA</button>
+                        <button type="button" class="btn-mission btn-mission-ghost" id="missionDemoBtn">Modo Demonstração</button>
+                        <button type="button" class="btn-mission btn-mission-ghost" id="missionResetBtn" hidden>Reiniciar</button>
+                    </div>
+                </div>
+
+                <div class="mission-sim-status" aria-live="polite">
+                    <div class="mission-stat">
+                        <span class="mission-stat-label">Modo do habitat</span>
+                        <strong class="mission-stat-value" id="missionMode">Equilíbrio operacional</strong>
+                    </div>
+                    <div class="mission-stat">
+                        <span class="mission-stat-label">Risco coletivo</span>
+                        <span class="risk-badge risk-baixo" id="missionRisk">Baixo</span>
+                    </div>
+                    <div class="mission-stat mission-stat-msg">
+                        <span class="mission-stat-label">Status da AURA</span>
+                        <strong class="mission-stat-value mission-stat-message" id="missionMessage">Tripulação em equilíbrio operacional.</strong>
+                    </div>
+                </div>
+
+                <ol class="mission-timeline" id="missionTimeline" aria-label="Linha do tempo da simulação">
+                    <li class="mission-tl-item" data-step="0"><span class="mission-tl-time">00:00</span><span class="mission-tl-text">Estado nominal registrado</span></li>
+                    <li class="mission-tl-item" data-step="1"><span class="mission-tl-time">00:08</span><span class="mission-tl-text">Aumento de estresse detectado</span></li>
+                    <li class="mission-tl-item" data-step="1"><span class="mission-tl-time">00:14</span><span class="mission-tl-text">Fadiga circadiana correlacionada com baixa luminosidade</span></li>
+                    <li class="mission-tl-item" data-step="2"><span class="mission-tl-time">00:21</span><span class="mission-tl-text">Redução de estímulos ativada</span></li>
+                    <li class="mission-tl-item" data-step="2"><span class="mission-tl-time">00:30</span><span class="mission-tl-text">Pausa guiada recomendada</span></li>
+                    <li class="mission-tl-item" data-step="3"><span class="mission-tl-time">00:45</span><span class="mission-tl-text">Recuperação parcial confirmada</span></li>
+                </ol>
+            </section>
+
             <!-- KPIs principais -->
             <section class="kpi-grid" aria-label="Indicadores coletivos">
                 <article class="kpi-card">
@@ -443,5 +483,6 @@
     <script src="js/dashboard/crew.js?v=structure-v1"></script>
     <script src="js/dashboard/ticks.js?v=structure-v1"></script>
     <script src="js/dashboard/simulator.js?v=structure-v1"></script>
+    <script src="js/dashboard/mission-sim.js?v=structure-v1"></script>
 </body>
 </html>
