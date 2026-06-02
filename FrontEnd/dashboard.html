@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard AURA - Monitoramento emocional, circadiano e ambiental da tripulação">
-    <title>Dashboard - AURA</title>
+    <meta name="description" content="AURA é uma solução de inteligência ambiental adaptativa para monitoramento emocional e resposta preventiva em ambientes extremos e missões espaciais.">
+    <title>AURA | Dashboard</title>
     <link rel="stylesheet" href="css/base.css?v=structure-v1">
     <link rel="stylesheet" href="css/pages/dashboard.css?v=structure-v1">
 </head>
@@ -13,7 +13,7 @@
     <header class="header">
         <div class="header-container">
             <a class="logo logo-link" href="index.html" aria-label="Início AURA">
-                <img src="assets/media/logos/logo-aura.png" alt="AURA" class="logo-image">
+                <img src="assets/media/logos/logo-aura.png" alt="AURA — Sistema de Monitoramento Emocional" class="logo-image">
             </a>
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu de navegação" aria-controls="nav" aria-expanded="false">
                 <span></span>
@@ -406,6 +406,62 @@
         </div>
     </main>
 
+    <!-- Modal da simulação (usado no mobile para mostrar a resposta em tempo real) -->
+    <div class="sim-modal" id="simModal" hidden>
+        <div class="sim-modal-backdrop" id="simModalBackdrop"></div>
+        <div class="sim-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="simModalTitle" aria-describedby="simModalSubtitle">
+            <header class="sim-modal-header">
+                <div class="sim-modal-heading">
+                    <h2 class="sim-modal-title" id="simModalTitle">Simulação AURA</h2>
+                    <p class="sim-modal-subtitle" id="simModalSubtitle">Resposta adaptativa do habitat a um evento de tensão operacional.</p>
+                </div>
+                <button type="button" class="sim-modal-close" id="simModalClose" aria-label="Fechar simulação">&times;</button>
+            </header>
+            <div class="sim-modal-body" id="simModalBody" aria-live="polite">
+                <div class="sim-modal-stagebar">
+                    <span id="simModalStepLabel">Etapa 1 de 4</span>
+                    <span class="sim-modal-risk" id="simModalRisk">Baixo</span>
+                </div>
+                <div class="sim-modal-progress" aria-label="Progresso da simulação">
+                    <span id="simModalProgress"></span>
+                </div>
+                <section class="sim-modal-event">
+                    <span class="sim-modal-eyebrow" id="simModalMode">Estado nominal</span>
+                    <h3 id="simModalMessage">Tripulação em equilíbrio operacional.</h3>
+                    <p id="simModalDetail">Operação estável, evento sob controle e ambiente em leitura preventiva.</p>
+                </section>
+                <div class="sim-modal-metrics" aria-label="Indicadores da simulação">
+                    <article>
+                        <span>Intensidade</span>
+                        <strong id="simModalIntensity">70%</strong>
+                    </article>
+                    <article>
+                        <span>Estresse</span>
+                        <strong id="simModalStress">51%</strong>
+                    </article>
+                    <article>
+                        <span>Habitat</span>
+                        <strong id="simModalHabitat">Nominal</strong>
+                    </article>
+                </div>
+                <section class="sim-modal-timeline" aria-labelledby="simTimelineTitle">
+                    <h3 id="simTimelineTitle">Linha do tempo da simulação</h3>
+                    <ol id="simModalTimeline">
+                        <li data-step="0"><time>00:00</time><span>Estado nominal registrado</span></li>
+                        <li data-step="1"><time>00:08</time><span>Aumento de estresse detectado</span></li>
+                        <li data-step="1"><time>00:14</time><span>Fadiga circadiana correlacionada com baixa luminosidade</span></li>
+                        <li data-step="2"><time>00:21</time><span>Redução de estímulos ativada</span></li>
+                        <li data-step="2"><time>00:30</time><span>Pausa guiada recomendada</span></li>
+                        <li data-step="3"><time>00:45</time><span>Recuperação parcial confirmada</span></li>
+                    </ol>
+                </section>
+                <div class="sim-modal-actions">
+                    <button type="button" class="sim-modal-reset" id="simModalReset">Reiniciar simulação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
@@ -416,6 +472,7 @@
     </footer>
 
     <script src="js/main.js?v=structure-v1"></script>
+    <script src="js/api/mock-data.js?v=structure-v1"></script>
     <script src="js/api/client.js?v=structure-v1"></script>
     <script src="js/api/alerts.js?v=structure-v1"></script>
     <script src="js/api/crew.js?v=structure-v1"></script>

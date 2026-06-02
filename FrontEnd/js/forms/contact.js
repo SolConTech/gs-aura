@@ -24,11 +24,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function setError(fieldName, message) {
         fields[fieldName].classList.add('input-error');
+        fields[fieldName].setAttribute('aria-invalid', 'true');
         errors[fieldName].textContent = message;
     }
 
     function clearError(fieldName) {
         fields[fieldName].classList.remove('input-error');
+        fields[fieldName].setAttribute('aria-invalid', 'false');
         errors[fieldName].textContent = '';
     }
 
@@ -59,8 +61,8 @@ document.addEventListener('DOMContentLoaded', function() {
             isValid = false;
         }
 
-        if (fields.message.value.trim().length < 10) {
-            setError('message', 'Escreva uma mensagem com pelo menos 10 caracteres.');
+        if (fields.message.value.trim().length < 20) {
+            setError('message', 'Escreva uma mensagem com pelo menos 20 caracteres.');
             isValid = false;
         }
 
@@ -71,7 +73,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         contactForm.reset();
-        feedback.textContent = 'Mensagem validada com sucesso. Obrigado pelo contato!';
+        Object.keys(fields).forEach(clearError);
+        feedback.innerHTML = 'Solicitação enviada com sucesso para o Canal da Missão AURA.<br><span>Protocolo de comunicação registrado.</span>';
         feedback.classList.add('form-feedback-success');
     });
 });

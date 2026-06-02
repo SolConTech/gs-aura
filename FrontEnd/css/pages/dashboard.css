@@ -2012,3 +2012,308 @@ details.sim-card > .btn-sim-start {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Modal da simulação ---------- */
+/* Exibido via JS no mobile: mostra a resposta em tempo real da simulação
+   sem o usuário precisar rolar a página atrás do painel. */
+.sim-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.sim-modal[hidden] {
+    display: none;
+}
+
+.sim-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 18, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.sim-modal-dialog {
+    position: relative;
+    width: min(920px, 100%);
+    max-height: min(86vh, 760px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(160deg, rgba(18, 20, 38, 0.98), rgba(8, 12, 26, 0.98));
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62), 0 0 40px rgba(96, 165, 250, 0.14);
+    animation: sim-modal-in 0.25s ease;
+}
+
+@keyframes sim-modal-in {
+    from { transform: translateY(18px) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.sim-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.sim-modal-title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    color: var(--color-white);
+}
+
+.sim-modal-subtitle {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: var(--font-size-sm);
+    line-height: 1.45;
+}
+
+.sim-modal-close {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.sim-modal-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+.sim-modal-body {
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sim-modal-stagebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sim-modal-risk {
+    color: #2ee59d;
+    border: 1px solid rgba(46, 229, 157, 0.28);
+    background: rgba(46, 229, 157, 0.08);
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+
+.sim-modal-risk.is-watch {
+    color: #ffb84d;
+    border-color: rgba(255, 184, 77, 0.4);
+    background: rgba(255, 184, 77, 0.1);
+}
+
+.sim-modal-risk.is-critical {
+    color: #ff7088;
+    border-color: rgba(255, 112, 136, 0.45);
+    background: rgba(255, 112, 136, 0.12);
+}
+
+.sim-modal-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+}
+
+.sim-modal-progress span {
+    display: block;
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #60a5fa, #7ddff2);
+    transition: width 350ms ease;
+}
+
+.sim-modal-event {
+    background: rgba(10, 12, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.sim-modal-eyebrow {
+    display: block;
+    color: #7ddff2;
+    font-size: 10px;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.sim-modal-event h3 {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-white);
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.sim-modal-event p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.6;
+}
+
+.sim-modal-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.sim-modal-metrics article {
+    background: rgba(15, 18, 32, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+}
+
+.sim-modal-metrics span {
+    display: block;
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.sim-modal-metrics strong {
+    color: var(--color-white);
+    font-size: var(--font-size-lg);
+}
+
+.sim-modal-timeline {
+    background: rgba(15, 18, 32, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+}
+
+.sim-modal-timeline h3 {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+}
+
+.sim-modal-timeline ol {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-modal-timeline li {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: var(--spacing-sm);
+    align-items: center;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.sim-modal-timeline li.is-done {
+    color: rgba(255, 255, 255, 0.85);
+    border-left-color: #60a5fa;
+    background: rgba(96, 165, 250, 0.07);
+}
+
+.sim-modal-timeline li.is-current {
+    border-left-color: #7ddff2;
+    background: rgba(125, 223, 242, 0.11);
+}
+
+.sim-modal-timeline time {
+    color: #7ddff2;
+    font: 700 12px var(--font-mono);
+}
+
+.sim-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--spacing-md);
+}
+
+.sim-modal-reset {
+    font: inherit;
+    color: #93c5fd;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.sim-modal-reset:hover {
+    background: rgba(96, 165, 250, 0.22);
+}
+
+/* Trava a rolagem do fundo enquanto o modal está aberto */
+body.sim-modal-lock {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sim-modal-dialog {
+        animation: none;
+    }
+
+    .sim-modal-progress span {
+        transition: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .sim-modal {
+        align-items: stretch;
+        padding: var(--spacing-sm);
+    }
+
+    .sim-modal-dialog {
+        max-height: calc(100vh - 16px);
+    }
+
+    .sim-modal-header,
+    .sim-modal-body {
+        padding: var(--spacing-md);
+    }
+
+    .sim-modal-event h3 {
+        font-size: var(--font-size-lg);
+    }
+
+    .sim-modal-metrics {
+        grid-template-columns: 1fr;
+    }
+}

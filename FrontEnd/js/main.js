@@ -1,17 +1,22 @@
 document.addEventListener('DOMContentLoaded', function() {
     const menuToggle = document.getElementById('menuToggle');
     const nav = document.getElementById('nav');
+    let menuOpen = false;
 
     if (menuToggle && nav) {
         function setMenuState(isOpen) {
+            menuOpen = isOpen;
             menuToggle.classList.toggle('active', isOpen);
+            menuToggle.classList.toggle('is-open', isOpen);
             nav.classList.toggle('active', isOpen);
+            nav.classList.toggle('is-open', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
             menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
         }
 
         menuToggle.addEventListener('click', function() {
-            setMenuState(!nav.classList.contains('active'));
+            setMenuState(!menuOpen);
         });
 
         const navLinks = nav.querySelectorAll('.nav-link');
@@ -25,18 +30,80 @@ document.addEventListener('DOMContentLoaded', function() {
             const isClickInsideNav = nav.contains(event.target);
             const isClickOnToggle = menuToggle.contains(event.target);
 
-            if (!isClickInsideNav && !isClickOnToggle && nav.classList.contains('active')) {
+            if (!isClickInsideNav && !isClickOnToggle && menuOpen) {
                 setMenuState(false);
             }
         });
 
         document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && nav.classList.contains('active')) {
+            if (event.key === 'Escape' && menuOpen) {
                 setMenuState(false);
                 menuToggle.focus();
             }
         });
     }
+
+    const scrollTopBtn = document.querySelector('.scroll-top-btn') || document.createElement('button');
+    if (!scrollTopBtn.classList.contains('scroll-top-btn')) {
+        scrollTopBtn.type = 'button';
+        scrollTopBtn.className = 'scroll-top-btn';
+        scrollTopBtn.setAttribute('aria-label', 'Voltar ao topo');
+        scrollTopBtn.textContent = '↑';
+        document.body.appendChild(scrollTopBtn);
+    }
+
+    function syncScrollTopButton() {
+        scrollTopBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }
+
+    syncScrollTopButton();
+    window.addEventListener('scroll', syncScrollTopButton, { passive: true });
+    scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const cycleSteps = document.querySelectorAll('.aura-cycle-step');
+    const cycleHeading = document.getElementById('auraCycleHeading');
+    const cycleText = document.getElementById('auraCycleText');
+    const cycleIndex = document.getElementById('auraCycleIndex');
+    const cycleData = {
+        monitorar: {
+            index: '01',
+            title: 'Monitorar',
+            text: 'AURA coleta sinais fisiológicos, comportamentais e ambientais de forma contínua.'
+        },
+        interpretar: {
+            index: '02',
+            title: 'Interpretar',
+            text: 'O sistema cruza padrões de sono, estresse, voz, interação e ambiente para identificar riscos antes da crise.'
+        },
+        adaptar: {
+            index: '03',
+            title: 'Adaptar',
+            text: 'O habitat responde ajustando luz, ruído, notificações, pausas e organização das tarefas.'
+        },
+        recuperar: {
+            index: '04',
+            title: 'Recuperar',
+            text: 'AURA acompanha a resposta da tripulação e verifica se o estado coletivo voltou a uma zona segura.'
+        }
+    };
+
+    cycleSteps.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const step = button.getAttribute('data-cycle-step');
+            const data = cycleData[step];
+            if (!data) return;
+            cycleSteps.forEach(function(item) {
+                const active = item === button;
+                item.classList.toggle('is-active', active);
+                item.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            if (cycleIndex) cycleIndex.textContent = data.index;
+            if (cycleHeading) cycleHeading.textContent = data.title;
+            if (cycleText) cycleText.textContent = data.text;
+        });
+    });
 });
 
 document.addEventListener('DOMContentLoaded', function() {
