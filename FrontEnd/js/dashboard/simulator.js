@@ -789,7 +789,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function tickSlowState() {
-        if (isDashboardPaused() || simRunning) return;
+        if (isDashboardPaused() || simRunning || window.AuraMissionSimRunning) return;
         tickCircadian();
         tickEnv();
         tickCrewVitals();
@@ -847,8 +847,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function tickLiveCharts() {
-        // Pausa global: respeita o botão "Pausar" e a simulação em curso
-        if (isDashboardPaused() || simRunning) return;
+        // Pausa global: respeita o botão "Pausar" e as simulações em curso
+        if (isDashboardPaused() || simRunning || window.AuraMissionSimRunning) return;
 
         if (liveCharts.index) {
             const s = liveCharts.index;

@@ -2107,3 +2107,214 @@ body.sim-modal-lock {
         animation: none;
     }
 }
+
+/* ============================================================
+   Centro de Simulação AURA (simulação coletiva de 4 fases)
+   ============================================================ */
+.mission-sim {
+    background: linear-gradient(160deg, rgba(28, 32, 60, 0.7), rgba(16, 18, 34, 0.65));
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-xl);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.mission-sim-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.mission-sim-intro {
+    flex: 1;
+    min-width: 0;
+}
+
+.mission-sim-eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #60a5fa;
+    margin-bottom: 6px;
+}
+
+.mission-sim-title {
+    margin: 0 0 var(--spacing-sm);
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+
+.mission-sim-desc {
+    margin: 0;
+    max-width: 60ch;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: var(--font-size-sm);
+}
+
+.mission-sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.btn-mission {
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    padding: 12px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: var(--transition-base);
+    white-space: nowrap;
+}
+
+.btn-mission:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-mission-primary {
+    background: linear-gradient(135deg, #4fc3f7, #60a5fa);
+    color: #06121f;
+    box-shadow: 0 8px 22px rgba(79, 195, 247, 0.32);
+}
+
+.btn-mission-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(79, 195, 247, 0.45);
+}
+
+.btn-mission-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--color-white);
+}
+
+.btn-mission-ghost:not(:disabled):hover {
+    background: rgba(96, 165, 250, 0.12);
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+.mission-sim-status {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mission-stat {
+    min-width: 0;
+}
+
+.mission-stat-label {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 4px;
+}
+
+.mission-stat-value {
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+}
+
+.mission-stat-message {
+    font-weight: var(--font-weight-medium);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* Badge de risco — sempre acompanha texto (não depende só da cor) */
+.risk-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    transition: var(--transition-base);
+}
+
+.risk-baixo { background: rgba(46, 229, 157, 0.14); color: #2ee59d; border-color: rgba(46, 229, 157, 0.4); }
+.risk-medio { background: rgba(255, 184, 77, 0.14); color: #ffb84d; border-color: rgba(255, 184, 77, 0.4); }
+.risk-alto { background: rgba(233, 69, 96, 0.16); color: #ff7088; border-color: rgba(233, 69, 96, 0.45); }
+.risk-controlado { background: rgba(96, 165, 250, 0.14); color: #60a5fa; border-color: rgba(96, 165, 250, 0.45); }
+.risk-critico { background: rgba(200, 30, 50, 0.22); color: #ff5c7c; border-color: rgba(200, 30, 50, 0.55); }
+
+/* Linha do tempo da simulação */
+.mission-timeline {
+    list-style: none;
+    margin: var(--spacing-lg) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.mission-tl-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: 8px 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.4);
+    transition: var(--transition-base);
+}
+
+.mission-tl-item.is-done {
+    color: rgba(255, 255, 255, 0.82);
+    border-left-color: #60a5fa;
+    background: rgba(96, 165, 250, 0.06);
+}
+
+.mission-tl-item.is-current {
+    border-left-color: #4fc3f7;
+    background: rgba(96, 165, 250, 0.12);
+}
+
+.mission-tl-time {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-bold);
+    font-size: 12px;
+    color: #7ddff2;
+    flex-shrink: 0;
+    min-width: 42px;
+}
+
+.mission-tl-text {
+    font-size: var(--font-size-sm);
+}
+
+/* Estado de alerta aplicado aos cards da tripulação durante a simulação */
+.crew-grid-alert {
+    box-shadow: 0 0 0 1px rgba(255, 184, 77, 0.25) inset;
+    border-radius: var(--border-radius-md);
+    transition: box-shadow var(--transition-base);
+}
+
+@media (max-width: 768px) {
+    .mission-sim {
+        padding: var(--spacing-lg);
+    }
+    .mission-sim-actions {
+        width: 100%;
+    }
+    .btn-mission {
+        flex: 1;
+        text-align: center;
+    }
+    .mission-sim-status {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+}
