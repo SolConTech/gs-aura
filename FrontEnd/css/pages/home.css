@@ -1,4 +1,99 @@
 /* ========== HOME ========== */
+
+/* Faixa de métricas na hero */
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin: var(--spacing-xl) 0;
+}
+
+.hero-metric {
+    background: rgba(20, 22, 40, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: center;
+}
+
+.hero-metric-value {
+    display: block;
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    color: #4fc3f7;
+    margin-bottom: 4px;
+}
+
+.hero-metric:nth-child(2) .hero-metric-value { color: #ffb84d; }
+.hero-metric:nth-child(3) .hero-metric-value { color: #2ee59d; }
+
+.hero-metric-label {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Link "Saiba mais em Sobre" */
+.science-more-link {
+    display: inline-block;
+    margin-top: var(--spacing-sm);
+    font-weight: var(--font-weight-medium);
+    color: #60a5fa;
+}
+
+.science-more-link:hover {
+    color: #7ddff2;
+}
+
+/* Prévia do índice coletivo no CTA final */
+.cta-preview {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: rgba(10, 12, 24, 0.45);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: var(--border-radius-md);
+}
+
+.cta-preview-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cta-preview-value {
+    font-size: 52px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    color: var(--color-white);
+}
+
+.cta-preview-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-sm);
+    color: #2ee59d;
+}
+
+.cta-preview-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2ee59d;
+    box-shadow: 0 0 8px #2ee59d;
+    animation: cta-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes cta-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.6; }
+}
+
 @media (max-width: 900px) {
     .science-grid {
         grid-template-columns: 1fr;
@@ -6,5 +101,18 @@
 
     .science-card-wide {
         grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cta-preview-dot {
+        animation: none;
     }
 }
