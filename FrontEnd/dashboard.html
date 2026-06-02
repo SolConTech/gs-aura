@@ -182,67 +182,27 @@
                 <!-- Simulador de Tensão -->
                 <section class="sim-panel" aria-labelledby="simTitle">
                     <header class="sim-header">
-                        <span class="sim-eyebrow">Simulador de Tensão</span>
+                        <span class="sim-eyebrow">Resposta da AURA · Detalhe</span>
                         <span class="sim-state sim-state-idle" id="simStateBadge">
                             <span class="sim-state-dot"></span>
                             Aguardando simulação
                         </span>
                     </header>
-                    <h3 id="simTitle" class="sim-title">Como o AURA responderia a um momento crítico</h3>
+                    <h3 id="simTitle" class="sim-title">Resposta detalhada em tempo real</h3>
 
                     <!-- Banner sistema AURA -->
                     <div class="sim-banner">
                         <div class="sim-banner-side">
                             <span class="sim-banner-eyebrow">Sistema AURA</span>
-                            <strong id="simBannerTitle">Pronto para simular um evento de tensão</strong>
+                            <strong id="simBannerTitle">Conectado ao Centro de Simulação</strong>
                         </div>
                         <p class="sim-banner-text" id="simBannerText">
-                            Ao iniciar, o app exibirá sinais biométricos, comportamentais e ambientais antes que eles afetem a segurança da missão.
+                            Use os botões “Iniciar Simulação AURA” ou “Modo Demonstração” acima para acompanhar aqui o console, o índice e os medidores em tempo real.
                         </p>
                     </div>
 
-                    <!-- Grid do simulador: configuração + resposta em tempo real -->
-                    <div class="sim-grid">
-
-                        <!-- Coluna esquerda: configuração -->
-                        <div class="sim-col sim-col-config">
-                            <details class="sim-card" open>
-                                <summary class="sim-card-header">
-                                    <span class="sim-card-icon sim-bar-icon">≡</span>
-                                    <div>
-                                        <strong>Configuração</strong>
-                                        <span id="selectedEventLabel">Sobrecarga ambiental no habitat</span>
-                                    </div>
-                                </summary>
-
-                                <div class="sim-events" id="simEvents" role="radiogroup" aria-label="Cenário de tensão" data-api-state="loading">
-                                    <p class="api-loading">Carregando cenários da API…</p>
-                                </div>
-
-                                <div class="sim-slider-row">
-                                    <div class="sim-slider-label">
-                                        <span>Intensidade do evento</span>
-                                        <strong id="intensityValue">70%</strong>
-                                    </div>
-                                    <input type="range" id="intensitySlider" class="sim-slider"
-                                        min="0" max="100" step="5" value="70" aria-label="Intensidade do evento">
-                                </div>
-
-                                <button type="button" class="btn-sim-start" id="simStartBtn">Iniciar simulação</button>
-                            </details>
-
-                            <details class="sim-collapsible">
-                                <summary><span class="sim-bar-icon">≡</span> <strong>Membros envolvidos</strong> <span class="sim-mini" id="membersCount">3 pessoas</span></summary>
-                                <p>Tripulantes monitorados durante o ciclo: estresse, frequência cardíaca, sono, atividade e sinais circadianos cruzados em tempo real.</p>
-                            </details>
-
-                            <details class="sim-collapsible">
-                                <summary><span class="sim-bar-icon">≡</span> <strong>Sinais detectados</strong> <span class="sim-mini" id="signalsLabel">Aguardando</span></summary>
-                                <p id="signalsBody">A simulação revelará variações biométricas, gatilhos comunicacionais, oscilações de sono e desequilíbrios de rotina.</p>
-                            </details>
-                        </div>
-
-                        <!-- Coluna direita: resposta em tempo real -->
+                    <!-- Painel de resposta detalhada (controlado pelo Centro de Simulação AURA) -->
+                    <div class="sim-grid sim-grid-single">
                         <div class="sim-col sim-col-response">
                             <details class="sim-card" open>
                                 <summary class="sim-card-header">
@@ -301,7 +261,10 @@
                             <details class="sim-collapsible">
                                 <summary><span class="sim-bar-icon">≡</span> <strong>Camadas de resposta</strong> <span class="sim-mini" id="responseLayersCount">4 etapas</span></summary>
                                 <ol class="sim-list" id="responseLayersList">
-                                    <li>Carregando…</li>
+                                    <li>Redução de estímulos: ruído, iluminação e notificações não essenciais</li>
+                                    <li>Reorganização cognitiva com respiração e pausa programada</li>
+                                    <li>Intervenção comunicacional com suporte estruturado</li>
+                                    <li>Recuperação monitorada e ajuste contínuo de protocolos</li>
                                 </ol>
                             </details>
 
@@ -445,20 +408,6 @@
 
         </div>
     </main>
-
-    <!-- Modal da simulação (usado no mobile para mostrar a resposta em tempo real) -->
-    <div class="sim-modal" id="simModal" hidden>
-        <div class="sim-modal-backdrop" id="simModalBackdrop"></div>
-        <div class="sim-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="simModalTitle">
-            <header class="sim-modal-header">
-                <h2 class="sim-modal-title" id="simModalTitle">Simulação AURA</h2>
-                <button type="button" class="sim-modal-close" id="simModalClose" aria-label="Fechar simulação">&times;</button>
-            </header>
-            <div class="sim-modal-body" id="simModalBody">
-                <!-- O painel ".sim-col-response" é movido para cá durante a simulação. -->
-            </div>
-        </div>
-    </div>
 
     <!-- Footer -->
     <footer class="footer">

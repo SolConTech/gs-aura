@@ -433,6 +433,11 @@
     gap: var(--spacing-md);
 }
 
+/* Painel de resposta detalhada (coluna única, controlado pelo mission-sim) */
+.sim-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .sim-col {
     display: flex;
     flex-direction: column;
