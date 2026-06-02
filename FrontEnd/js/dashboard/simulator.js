@@ -164,7 +164,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let simTimers = [];
     let simModalOpen = false;
     let lastModalStage = 0;
-    let videoSwapTimer = null;
 
     const simModal = document.getElementById('simModal');
     const simModalBody = document.getElementById('simModalBody');
@@ -181,11 +180,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const simModalStress = document.getElementById('simModalStress');
     const simModalHabitat = document.getElementById('simModalHabitat');
     const simModalTimeline = document.getElementById('simModalTimeline');
-    const simModalVideo = document.getElementById('simModalVideo');
-    const simModalVideoSource = document.getElementById('simModalVideoSource');
-    const simModalFeedBadge = document.getElementById('simModalFeedBadge');
-    const simModalFeed = document.querySelector('.sim-modal-feed');
-    const simModalBrand = document.getElementById('simModalBrand');
 
     function setBadge(label, variant) {
         if (!simStateBadge) return;
@@ -275,84 +269,26 @@ document.addEventListener('DOMContentLoaded', function() {
                 message: 'Resposta inicial concluída. Tripulação em recuperação monitorada.',
                 detail: 'Indicadores retornam parcialmente à zona segura e a linha do tempo fica registrada para análise da missão.',
                 habitat: 'Recuperação'
-            },
-            {
-                mode: 'Encerramento da simulação',
-                risk: 'Concluído',
-                riskClass: '',
-                message: 'AURA concluiu o ciclo de resposta adaptativa.',
-                detail: 'O habitat encerra a simulação com registro da resposta, recuperação monitorada e estabilidade operacional preservada.',
-                habitat: 'Concluído'
             }
         ];
         const stage = stages[step] || stages[0];
-        const videoStages = [
-            {
-                src: 'assets/media/videos/simulacao1.mp4',
-                state: 'nominal',
-                feed: 'Nominal'
-            },
-            {
-                src: 'assets/media/videos/simulacao2.mp4',
-                state: 'alert',
-                feed: 'Alerta'
-            },
-            {
-                src: 'assets/media/videos/simulacao3.mp4',
-                state: 'alert',
-                feed: 'Resposta ativa'
-            },
-            {
-                src: 'assets/media/videos/simulacao3.mp4',
-                state: 'recovery',
-                feed: 'Recuperação'
-            },
-            {
-                src: 'assets/media/videos/simulacao4.mp4',
-                state: 'closing',
-                feed: 'AURA'
-            }
-        ];
-        const videoStage = videoStages[step] || videoStages[0];
         const intensity = metrics && typeof metrics.intensity === 'number' ? metrics.intensity : (intensitySlider ? parseInt(intensitySlider.value, 10) : 70);
         const stress = metrics && typeof metrics.stress === 'number' ? metrics.stress : 51;
         const habitat = metrics && metrics.habitat ? metrics.habitat : stage.habitat;
 
-        if (simModalStepLabel) simModalStepLabel.textContent = step >= 4 ? 'Encerramento' : 'Etapa ' + (step + 1) + ' de 4';
+        if (simModalStepLabel) simModalStepLabel.textContent = 'Etapa ' + (step + 1) + ' de 4';
         if (simModalRisk) {
             simModalRisk.classList.remove('is-watch', 'is-critical');
             if (stage.riskClass) simModalRisk.classList.add(stage.riskClass);
             simModalRisk.textContent = stage.risk;
         }
-        if (simModalProgress) simModalProgress.style.width = Math.min(100, (step + 1) * 25) + '%';
+        if (simModalProgress) simModalProgress.style.width = ((step + 1) * 25) + '%';
         if (simModalMode) simModalMode.textContent = stage.mode;
         if (simModalMessage) simModalMessage.textContent = stage.message;
         if (simModalDetail) simModalDetail.textContent = stage.detail;
         if (simModalIntensity) simModalIntensity.textContent = Math.round(intensity) + '%';
         if (simModalStress) simModalStress.textContent = Math.round(stress) + '%';
         if (simModalHabitat) simModalHabitat.textContent = habitat;
-        if (simModalFeed) {
-            simModalFeed.classList.toggle('is-alert', videoStage.state === 'alert');
-            simModalFeed.classList.toggle('is-recovery', videoStage.state === 'recovery');
-            simModalFeed.classList.toggle('is-closing', videoStage.state === 'closing');
-        }
-        if (simModalBrand) simModalBrand.setAttribute('aria-hidden', videoStage.state === 'closing' ? 'false' : 'true');
-        if (simModalFeedBadge) simModalFeedBadge.textContent = videoStage.feed;
-        if (simModalVideo && simModalVideoSource && simModalVideoSource.getAttribute('src') !== videoStage.src) {
-            if (videoSwapTimer) clearTimeout(videoSwapTimer);
-            if (simModalFeed) simModalFeed.classList.add('is-switching');
-            videoSwapTimer = setTimeout(function() {
-                simModalVideoSource.setAttribute('src', videoStage.src);
-                simModalVideo.load();
-                simModalVideo.oncanplay = function() {
-                    if (simModalFeed) simModalFeed.classList.remove('is-switching');
-                    simModalVideo.oncanplay = null;
-                };
-                simModalVideo.play().catch(function() {
-                    if (simModalFeed) simModalFeed.classList.remove('is-switching');
-                });
-            }, 220);
-        }
         if (simModalTimeline) {
             simModalTimeline.querySelectorAll('li').forEach(item => {
                 const itemStep = parseInt(item.getAttribute('data-step'), 10);
@@ -432,11 +368,6 @@ document.addEventListener('DOMContentLoaded', function() {
             if (responseHint) responseHint.textContent = 'Cenário finalizado. Ajuste o cenário ou a intensidade e rode novamente.';
             simRunning = false;
         }, 10000));
-
-        // Encerramento visual: reforça marca e slogan depois da recuperação.
-        simTimers.push(setTimeout(() => {
-            applyModalStage(4, { intensity: intensity * 100, stress: Math.round(stressTarget * 0.7), habitat: 'Concluído' });
-        }, 12800));
     }
 
     function openSimModal() {

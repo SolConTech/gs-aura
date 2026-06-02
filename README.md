@@ -11,7 +11,7 @@
   <a href="#python">Python</a> |
   <a href="#documentacao">Documentação</a> |
   <a href="#como-rodar">Como rodar</a> |
-  <a href="#time">Time</a>
+  <a href="#time">Autores</a>
 </p>
 
 <p align="center">
@@ -98,9 +98,34 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - dashboard com relógio, estado ao vivo e contador operacional;
 - gráficos SVG desenhados no client;
 - cards de tripulação com vitais, histórico e interação;
-- Centro de Simulação AURA: modal único de 4 etapas (mais encerramento) com console, índice, medidores e linha do tempo;
-- feed de vídeo do habitat dentro da simulação, sincronizado às fases (nominal, alerta, resposta ativa, recuperação e encerramento da marca);
-- assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos da simulação (`simulacao1.mp4` a `simulacao4.mp4`).
+- simulador de eventos com intensidade ajustável;
+- modal "Simulação AURA" acionada pelo botão existente "Iniciar simulação", com 4 etapas, progresso e linha do tempo;
+- relatórios interativos com filtros de 24h, 7 dias e 30 dias, cards dinâmicos, gráfico CSS/JS e exportação simulada;
+- ciclo interativo "Monitorar, Interpretar, Adaptar, Recuperar" na página Missão;
+- seções "Base científica da solução" e "Tecnologias aplicadas no protótipo" na página Sobre;
+- botão flutuante de voltar ao topo em todas as páginas;
+- playlist de vídeos do ambiente lunar;
+- assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos.
+
+### Melhorias recentes do Front-End
+
+- O Dashboard atual foi preservado e recebeu comportamento adicional sem recriar a tela.
+- O botão existente **Iniciar simulação** foi reaproveitado; não há botão duplicado nem "Modo Demonstração".
+- A simulação abre em janela/modal sobre o Dashboard, mantendo a tela visível ao fundo, com fechamento por botão, backdrop e tecla `Escape`.
+- Os dados do Dashboard usam `mock-data.js` como fonte primária e os JSONs em `assets/data/` como apoio quando servido por HTTP, evitando aparência de API quebrada ao abrir localmente.
+- A página de integrantes foi conferida com a turma **TDSPH** para Carlos Henrique De Melo Franco, Murilo Almeida Rodrigues de Souza e Henrique Bonachela de Carvalho Carabante.
+- Metadados, `title`, `lang="pt-BR"`, `alt` da logo, foco visível e feedbacks com `aria-live` foram revisados.
+
+### Imagens, Ícones e Mídias
+
+| Recurso | Caminho | Uso |
+|---|---|---|
+| Logo principal | `FrontEnd/assets/media/logos/logo-aura.png` | Identidade visual no cabeçalho das páginas. |
+| Ícone AURA | `FrontEnd/assets/media/logos/aura-icon.svg` | Ícone vetorial do projeto. |
+| Banner do README | `FrontEnd/assets/media/logos/aura-readme-banner.svg` | Imagem de apresentação no GitHub. |
+| Fotos do time | `FrontEnd/assets/media/team/` | Cards da página de integrantes. |
+| Avatares simulados | `FrontEnd/assets/media/avatars/` | Cards da tripulação no dashboard. |
+| Vídeos do ambiente lunar | `FrontEnd/assets/media/videos/` | Playlist visual do painel operacional. |
 
 ---
 
@@ -240,7 +265,16 @@ gs-aura/
 
 ### Front-End
 
-O front-end é estático, mas o dashboard usa `fetch()` para carregar JSON local. Por isso, rode com servidor HTTP.
+O front-end é estático e funciona abrindo os arquivos HTML diretamente no navegador. O Dashboard usa dados embutidos em `mock-data.js` como fonte primária, então não fica dependente de backend real.
+
+Abrindo direto:
+
+```text
+FrontEnd/index.html
+FrontEnd/dashboard.html
+```
+
+Com servidor local:
 
 ```bash
 cd FrontEnd
@@ -262,6 +296,25 @@ npx serve -p 8000
 ```
 
 Também é possível usar a extensão **Live Server** no VS Code.
+
+### Como testar o Front-End
+
+- Home: confira as métricas da hero, os CTAs "Ver Dashboard" e "Saiba Mais", as 4 camadas de resposta e o preview do índice coletivo.
+- Dashboard: abra `dashboard.html`, clique no botão existente **Iniciar simulação** e acompanhe a modal de 4 etapas sobre o painel.
+- Modal: teste fechar pelo `X`, pelo fundo e pela tecla `Escape`; o foco volta ao botão de simulação.
+- Relatórios: clique em **Últimas 24h**, **Últimos 7 dias** e **Últimos 30 dias** para atualizar cards e gráfico; depois use **Exportar relatório simulado**.
+- Missão: clique nas etapas **Monitorar**, **Interpretar**, **Adaptar** e **Recuperar**.
+- Contato: tente enviar vazio, com e-mail inválido e com mensagem curta; depois envie uma mensagem com 20+ caracteres.
+- Mobile: em larguras pequenas, abra o menu hamburguer, navegue pelos links e confira o botão flutuante de voltar ao topo.
+- Responsividade: valide em desktop, tablet e celular; a modal do Dashboard deve permanecer legível e com rolagem interna quando necessário.
+
+Verificação local mais recente:
+
+- `node --check FrontEnd/js/main.js`
+- `node --check FrontEnd/js/dashboard/simulator.js`
+- `node --check FrontEnd/js/forms/contact.js`
+- `node --check FrontEnd/js/reports.js`
+- servidor estático local em `http://127.0.0.1:5177/` respondendo `200` para Home e Dashboard.
 
 ### Python CLI
 
@@ -290,13 +343,13 @@ Na última verificação local, a suíte Python passou com **42 testes**.
 
 ---
 
-## <a id="time"></a>Time
+## <a id="time"></a>Autores e Créditos
 
-| Integrante | RM | Papel |
-|---|---:|---|
-| Carlos Henrique De Melo Franco | 569868 |
-| Murilo Almeida Rodrigues de Souza | 573977 |
-| Henrique Bonachela de Carvalho Carabante | 573620 | 
+| Foto | Integrante | RM | Turma | Papel | GitHub | LinkedIn |
+|---|---|---:|---|---|---|---|
+| <img src="FrontEnd/assets/media/team/carlos.jpg" alt="Carlos Henrique De Melo Franco" width="72"> | Carlos Henrique De Melo Franco | 569868 | TDSPH | Desenvolvedor Full Stack | [francosdev](https://github.com/francosdev) | [carlos-franco-devs](https://linkedin.com/in/carlos-franco-devs) |
+| <img src="FrontEnd/assets/media/team/murilo.jpg" alt="Murilo Almeida Rodrigues de Souza" width="72"> | Murilo Almeida Rodrigues de Souza | 573977 | TDSPH | Desenvolvedor Full Stack | [murilo-a-souza](https://github.com/murilo-a-souza) | [murilo-a-souza](https://linkedin.com/in/murilo-a-souza) |
+| <img src="FrontEnd/assets/media/team/henrique.jpg" alt="Henrique Bonachela de Carvalho Carabante" width="72"> | Henrique Bonachela de Carvalho Carabante | 573620 | TDSPH | Desenvolvedor Full Stack | [henriquebonachela](https://github.com/henriquebonachela) | [henrique-bonachela](https://linkedin.com/in/henrique-bonachela) |
 
 ---
 

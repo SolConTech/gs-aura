@@ -2153,144 +2153,12 @@ details.sim-card > .btn-sim-start {
     transition: width 350ms ease;
 }
 
-.sim-modal-feed {
-    position: relative;
-    float: right;
-    overflow: hidden;
-    width: min(34%, 260px);
-    min-width: 220px;
-    aspect-ratio: 16 / 10;
-    min-height: 0;
-    border-radius: var(--border-radius-md);
-    border: 1px solid rgba(96, 165, 250, 0.18);
-    background: rgba(5, 8, 18, 0.78);
-    margin: 0 0 var(--spacing-sm) var(--spacing-md);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 16px 34px rgba(0, 0, 0, 0.28);
-}
-
-.sim-modal-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 1;
-    filter: saturate(0.95) contrast(1.04) brightness(0.9);
-    transition: opacity 260ms ease, filter 520ms ease, transform 700ms ease;
-}
-
-.sim-modal-feed.is-switching .sim-modal-video {
-    opacity: 0.22;
-    filter: saturate(0.7) contrast(0.95) brightness(0.45);
-}
-
-.sim-modal-feed.is-alert .sim-modal-video {
-    filter: saturate(1.15) contrast(1.12) brightness(0.82) hue-rotate(-8deg);
-    transform: scale(1.015);
-}
-
-.sim-modal-feed.is-recovery .sim-modal-video {
-    filter: saturate(0.9) contrast(1.02) brightness(0.92) hue-rotate(8deg);
-}
-
-.sim-modal-feed.is-closing .sim-modal-video {
-    filter: saturate(0.82) contrast(1.08) brightness(0.58);
-    transform: scale(1.01);
-}
-
-.sim-modal-video-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(180deg, rgba(5, 8, 18, 0.08), rgba(5, 8, 18, 0.28)),
-        radial-gradient(circle at 78% 18%, rgba(125, 223, 242, 0.18), transparent 32%);
-}
-
-.sim-modal-feed.is-alert .sim-modal-video-overlay {
-    background:
-        linear-gradient(180deg, rgba(5, 8, 18, 0.08), rgba(5, 8, 18, 0.34)),
-        radial-gradient(circle at 78% 18%, rgba(255, 112, 136, 0.24), transparent 34%);
-}
-
-.sim-modal-feed.is-closing .sim-modal-video-overlay {
-    background:
-        radial-gradient(circle at 50% 50%, rgba(125, 223, 242, 0.18), transparent 42%),
-        linear-gradient(180deg, rgba(5, 8, 18, 0.1), rgba(5, 8, 18, 0.58));
-}
-
-.sim-modal-brand {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: var(--spacing-md);
-    text-align: center;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 500ms ease, transform 500ms ease;
-    pointer-events: none;
-}
-
-.sim-modal-feed.is-closing .sim-modal-brand {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.sim-modal-brand img {
-    width: min(150px, 70%);
-    height: auto;
-    filter: drop-shadow(0 0 14px rgba(125, 223, 242, 0.34));
-}
-
-.sim-modal-brand strong {
-    color: var(--color-white);
-    font-size: clamp(11px, 1vw, 14px);
-    line-height: 1.25;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
-
-.sim-modal-brand span {
-    color: rgba(125, 223, 242, 0.86);
-    font-size: 8px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-}
-
-.sim-modal-feed-badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    max-width: calc(100% - 16px);
-    color: rgba(255, 255, 255, 0.78);
-    background: rgba(8, 12, 26, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 999px;
-    padding: 4px 7px;
-    font-size: 8px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    line-height: 1;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
 .sim-modal-event {
     background: rgba(10, 12, 24, 0.5);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--border-radius-md);
     padding: var(--spacing-lg);
     margin-bottom: var(--spacing-md);
-    min-height: 176px;
-    overflow: hidden;
-}
-
-.sim-modal-event::after {
-    content: "";
-    display: block;
-    clear: both;
 }
 
 .sim-modal-eyebrow {
@@ -2316,7 +2184,6 @@ details.sim-card > .btn-sim-start {
 }
 
 .sim-modal-metrics {
-    clear: both;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-sm);
@@ -2425,10 +2292,6 @@ body.sim-modal-lock {
     .sim-modal-progress span {
         transition: none;
     }
-
-    .sim-modal-brand {
-        transition: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -2448,18 +2311,6 @@ body.sim-modal-lock {
 
     .sim-modal-event h3 {
         font-size: var(--font-size-lg);
-    }
-
-    .sim-modal-feed {
-        float: none;
-        width: 100%;
-        min-width: 0;
-        max-height: 170px;
-        margin: 0 0 var(--spacing-md);
-    }
-
-    .sim-modal-brand img {
-        width: min(130px, 62%);
     }
 
     .sim-modal-metrics {
