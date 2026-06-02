@@ -6,6 +6,7 @@
     <meta name="description" content="Relatórios consolidados do AURA para saúde emocional, ciclos circadianos e ambientes extremos">
     <title>Relatórios - AURA</title>
     <link rel="stylesheet" href="css/base.css?v=structure-v1">
+    <link rel="stylesheet" href="css/pages/reports.css?v=structure-v1">
 </head>
 <body>
     <!-- Header -->
@@ -43,6 +44,35 @@
             <p>Leitura operacional do bem-estar emocional, biométrico e ambiental da tripulação.</p>
         </section>
         <section class="content">
+            <!-- Relatório interativo (filtros + cards + gráfico + exportar) -->
+            <section class="section reports-interactive" aria-labelledby="reportsTitle">
+                <div class="section-header">
+                    <h2 class="section-title" id="reportsTitle">Relatório interativo</h2>
+                    <p class="section-subtitle">Selecione o período para atualizar os indicadores consolidados da missão.</p>
+                </div>
+
+                <div class="report-filters" role="group" aria-label="Período do relatório">
+                    <button type="button" class="report-filter is-active" data-range="24h" aria-pressed="true">Últimas 24h</button>
+                    <button type="button" class="report-filter" data-range="7d" aria-pressed="false">Últimos 7 dias</button>
+                    <button type="button" class="report-filter" data-range="30d" aria-pressed="false">Últimos 30 dias</button>
+                </div>
+
+                <div class="report-cards" id="reportCards" aria-live="polite"></div>
+
+                <div class="report-chart-wrap">
+                    <div class="report-chart-head">
+                        <h3>Evolução do índice emocional</h3>
+                        <span class="report-chart-cap" id="reportChartCap">Últimas 24h</span>
+                    </div>
+                    <div class="report-chart" id="reportChart" role="img" aria-label="Gráfico de barras do índice emocional no período selecionado"></div>
+                </div>
+
+                <div class="report-export">
+                    <button type="button" class="report-export-btn" id="reportExportBtn">Exportar relatório simulado</button>
+                    <p class="report-export-msg" id="reportExportMsg" aria-live="polite"></p>
+                </div>
+            </section>
+
             <div class="grid grid-3">
                 <article class="card">
                     <div class="card-header">
@@ -111,5 +141,6 @@
     </footer>
 
     <script src="js/main.js?v=structure-v1"></script>
+    <script src="js/reports.js?v=structure-v1"></script>
 </body>
 </html>
