@@ -106,6 +106,31 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Marca o link da página atual na navegação (classe ativa + aria-current="page").
+document.addEventListener('DOMContentLoaded', function() {
+    const navEl = document.getElementById('nav');
+    if (!navEl) return;
+
+    const normalizePage = function(path) {
+        let file = (path || '').split('/').pop().split('?')[0].split('#')[0];
+        file = file.replace(/\.html$/, '');
+        return file === '' ? 'index' : file;
+    };
+
+    const currentPage = normalizePage(window.location.pathname);
+
+    navEl.querySelectorAll('.nav-link').forEach(function(link) {
+        const linkPage = normalizePage(link.getAttribute('href'));
+        if (linkPage === currentPage) {
+            link.classList.add('nav-link-active');
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.classList.remove('nav-link-active');
+            link.removeAttribute('aria-current');
+        }
+    });
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;

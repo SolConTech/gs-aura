@@ -4,11 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AURA é uma solução de inteligência ambiental adaptativa para monitoramento emocional e resposta preventiva em ambientes extremos e missões espaciais.">
+    <meta property="og:title" content="AURA | Dashboard">
+    <meta property="og:description" content="Sentir o invisível antes que vire crise. AURA é um sistema de monitoramento emocional para tripulações em ambientes extremos.">
+    <meta property="og:image" content="https://dainty-starburst-baaf25.netlify.app/img/og-cover.png">
+    <meta property="og:url" content="https://dainty-starburst-baaf25.netlify.app/dashboard.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AURA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AURA | Dashboard">
+    <meta name="twitter:description" content="Sentir o invisível antes que vire crise.">
+    <meta name="twitter:image" content="https://dainty-starburst-baaf25.netlify.app/img/og-cover.png">
+    <link rel="canonical" href="https://dainty-starburst-baaf25.netlify.app/dashboard.html">
     <title>AURA | Dashboard</title>
     <link rel="stylesheet" href="css/base.css?v=structure-v1">
     <link rel="stylesheet" href="css/pages/dashboard.css?v=structure-v1">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
     <!-- Header -->
     <header class="header">
         <div class="header-container">
@@ -38,7 +51,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="main">
+    <main class="main" id="main-content">
         <div class="dashboard">
 
             <!-- Saudação + Relógio -->
@@ -478,10 +491,32 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2026 AURA.</p>
-            <p>Sentir o invisível antes que vire crise.</p>
-            <p>Desenvolvido para proteger o fator mais importante das missões espaciais: o ser humano.</p>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <img src="assets/media/logos/logo-aura.png" alt="AURA" class="footer-logo">
+                <p class="footer-slogan">Sentir o invisível antes que vire crise.</p>
+            </div>
+            <nav class="footer-col" aria-label="Navegação do rodapé">
+                <h2 class="footer-title">Navegação</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="missao.html">Missão</a></li>
+                    <li><a href="relatorios.html">Relatórios</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Mais informações">
+                <h2 class="footer-title">Mais</h2>
+                <ul class="footer-links">
+                    <li><a href="integrantes.html">Integrantes</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURA. Desenvolvido para proteger o fator mais importante das missões espaciais: o ser humano.</p>
         </div>
     </footer>
 

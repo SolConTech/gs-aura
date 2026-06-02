@@ -22,6 +22,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const feedback = document.getElementById('formFeedback');
 
+    // Mensagens de validação nativa com tom temático da missão.
+    const customMessages = {
+        name: 'Identificação obrigatória, Comandante.',
+        email: 'Insira um e-mail válido para comunicação com a base.',
+        subject: 'Selecione o tipo de transmissão.',
+        message: 'A mensagem não pode ser transmitida vazia.'
+    };
+
+    Object.keys(fields).forEach(function(key) {
+        const field = fields[key];
+        if (!field) return;
+        field.addEventListener('invalid', function() {
+            field.setCustomValidity(customMessages[key] || '');
+        });
+        field.addEventListener('input', function() {
+            field.setCustomValidity('');
+        });
+        field.addEventListener('change', function() {
+            field.setCustomValidity('');
+        });
+    });
+
     function setError(fieldName, message) {
         fields[fieldName].classList.add('input-error');
         fields[fieldName].setAttribute('aria-invalid', 'true');
