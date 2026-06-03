@@ -50,8 +50,9 @@ public class Missao {
     public String detalhesMissao(){
         return String.format("Missão %s\nDestino: %s\nDuração: %d\n Módulos: %s", nomeMissao, destino, duracaoDias, modulosEstacao);
     }
-    public void analisarTripulante(Relatorio relatorio, Tripulante tripulante){
-
+    public String analisarTripulante(Relatorio relatorio, Tripulante tripulante){
+        //Retorna a situação do tripulante, para "Analisar tripulante não parecer vazio,
+        // mas indica o que deve se fazer depois, como ver o relatório
         Sensor sensorMedicao = tripulante.getSensorRelogio();
         int freqCardiaca = sensorMedicao.getFreqCardiacaAtual();
         int nivelCortisol = sensorMedicao.getNivelCortisolAtual();
@@ -59,7 +60,7 @@ public class Missao {
         /* Estável  -> freqC 60-100             && cortisol <= 20       && sono >= 70
            Alerta   -> freqC < 60 ou > 100-120  || cortisol entre20-30  || sono entre 50-70
            Critico  -> freqC < 50 ou > 120      || cortisol > 30        || sono < 50
-           Se o nível critico não for atingido, ele vai veriicar se é alerta, se não ele mantém o padrão/troca se estivesse outro
+           Se o nível critico não for atingido, ele vai veriicar se é alerta, se não ele mantém o padrão/troca (se estivesse outro)
          */
         if (freqCardiaca < 50 || freqCardiaca > 120 || nivelCortisol > 30 || qualidadeSono < 50) {
             tripulante.setEstado("Crítico");
@@ -74,5 +75,7 @@ public class Missao {
         } else {
             tripulante.setEstado("Estável");
         }
+        return String.format("%s está em estado \"%s\", veja os detalhes desse tripulante ou relatório para mais detalhes",
+                tripulante.getNome(), tripulante.getEstado());
     }
 }
