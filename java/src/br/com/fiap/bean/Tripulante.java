@@ -59,7 +59,7 @@ public class Tripulante {
     }
 
     public String detalhesTripulante(){
-        return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s\nMódulo Atual: %s",
-                nome, id, cargo, estado, moduloAtual.getNomeModulo());
+        return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s\nMódulo Atual: %s\nSENSOR: %s",
+                nome, id, cargo, estado, moduloAtual.getNomeModulo(), sensorRelogio.detalhesSensor());
     }
 }
