@@ -1,9 +1,9 @@
 package br.com.fiap.bean;
 
 public class Sensor {
-    private int freqCardiacaAtual;
-    private int nivelCortisolAtual;
-    private int qualidadeSonoAtual;
+    private int freqCardiacaAtual = 90; //valor padrão, comum em adultos
+    private int nivelCortisolAtual = 15; //valor padrão, comum em adultos
+    private int qualidadeSonoAtual = 100; //valor padrão, presumida de um bom sono, varia de 0 a 100%
     public Sensor(){}
     //nenhum vai ter validação, o intuito dessa classe é representar um sensor real, não interação com o usuário
     public int getFreqCardiacaAtual() {
