@@ -24,4 +24,8 @@ public class Sensor {
     public void setQualidadeSonoAtual(int qualidadeSonoAtual) {
         this.qualidadeSonoAtual = qualidadeSonoAtual;
     }
+    public String detalhesSensor(){
+        return String.format("Frequência cardíaca: %dbpm\nNível de cortisol: %dmcg/dL\nQualidade do sono: %d%%",
+                freqCardiacaAtual, nivelCortisolAtual, qualidadeSonoAtual);
+    }
 }
