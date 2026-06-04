@@ -2,6 +2,11 @@ package br.com.fiap.bean;
 
 import javax.swing.*;
 
+/**
+ * Gerencia os aspectos gerais da missão.
+ * @author murilo-a-souza
+ * @since Java 21
+ */
 public class Missao {
     private String nomeMissao;
     private String destino;
@@ -39,9 +44,21 @@ public class Missao {
         }
 
     }
+
+    /**
+     * Gera um texto mostrando informações da missão.
+     * @return o texto formatado com detalhes da missão.
+     */
     public String detalhesMissao(){
         return String.format("Missão %s\nDestino: %s\nDuração: %d", nomeMissao, destino, duracaoDias);
     }
+
+    /**
+     * Analisa um tripulante e calcula seu estado, podendo gerar alertas.
+     * @param relatorio um relatório que armazenará alertas
+     * @param tripulante o tripulante que será analisado
+     * @return um texto mostrando o estado do tripulante analisado
+     */
     public String analisarTripulante(Relatorio relatorio, Tripulante tripulante){
         //Retorna a situação do tripulante, para "Analisar tripulante não parecer vazio,
         // mas indica o que deve se fazer depois, como ver o relatório

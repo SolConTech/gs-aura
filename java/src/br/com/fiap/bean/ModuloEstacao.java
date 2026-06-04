@@ -1,7 +1,11 @@
 package br.com.fiap.bean;
 
 import javax.swing.*;
-
+/**
+ * Representa um módulo da estação/nave da missão.
+ * @author murilo-a-souza
+ * @since Java 21
+ */
 public class ModuloEstacao {
     private String nomeModulo;
     private String funcaoModulo;
@@ -57,6 +61,11 @@ public class ModuloEstacao {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Valor inválido!", JOptionPane.ERROR_MESSAGE);
         }
     }
+
+    /**
+     * Mostra as informações de um módulo.
+     * @return Nome, Descrição, Iluminação e temperatura do módulo
+     */
     public String detalhesModuloEstacao(){
         return String.format("Nome: %s\nDesc.: %s\nIluminação: %d%%\nTemperatura: %.1fº",
                 nomeModulo, funcaoModulo, nivelIluminacao, grausTemperatura);

@@ -1,5 +1,9 @@
 package br.com.fiap.bean;
-
+/**
+ * Detecta dados dos tripulantes.
+ * @author murilo-a-souza
+ * @since Java 21
+ */
 public class Sensor {
     private int freqCardiacaAtual = 90; //valor padrão, comum em adultos
     private int nivelCortisolAtual = 15; //valor padrão, comum em adultos
@@ -24,6 +28,10 @@ public class Sensor {
     public void setQualidadeSonoAtual(int qualidadeSonoAtual) {
         this.qualidadeSonoAtual = qualidadeSonoAtual;
     }
+    /**
+     * Mostra os valores atuais do sensor.
+     * @return Frequencia cardíaca, Nível de Cortisol e Qualidade do Sono atuais.
+     */
     public String detalhesSensor(){
         return String.format("Frequência cardíaca: %dbpm\nNível de cortisol: %dmcg/dL\nQualidade do sono: %d%%",
                 freqCardiacaAtual, nivelCortisolAtual, qualidadeSonoAtual);
