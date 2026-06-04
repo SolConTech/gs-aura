@@ -106,6 +106,12 @@ def _aplicar(conteudo):
 # tela pode avisar o operador sem que o programa quebre.
 # -----------------------------------------------------------------------------
 def salvar_dados():
+    # Guarda defensiva: nunca sobrescreve o arquivo com estado vazio. No fluxo
+    # normal a lista nunca esvazia (remocao e logica, via ativo=False), entao
+    # tripulantes==[] indica estado inconsistente - preservamos o JSON em disco
+    # em vez de apagar a missao inteira por engano.
+    if not dados.tripulantes:
+        return False
     try:
         with open(ARQUIVO_DADOS, "w", encoding="utf-8") as arquivo:
             json.dump(_serializar(), arquivo, ensure_ascii=False, indent=2)

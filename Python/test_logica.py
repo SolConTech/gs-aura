@@ -244,6 +244,18 @@ class TestAnalisarRisco(BaseAURATest):
         self.assertEqual(analise["status_atual"], "stable")
         self.assertEqual(analise["tendencia"], "melhorando")
 
+    def test_fc_acima_do_limite_entra_em_metricas_alteradas(self):
+        dados.tripulantes = [
+            {"id": 1, "nome": "Sofia", "funcao": "Comandante",
+             "estacao": "Estação Lunar"}
+        ]
+        dados.historico = {1: [
+            {"frequencia_cardiaca": 101, "cortisol": 15,
+             "qualidade_sono": 80},
+        ]}
+        analise = logica.analisar_risco(1)
+        self.assertIn("frequencia_cardiaca", analise["metricas_alteradas"])
+
 
 # -----------------------------------------------------------------------------
 # calcular_relatorio - agregacao da missao
@@ -266,6 +278,29 @@ class TestCalcularRelatorio(BaseAURATest):
         # O critico (Lucas) deve ser o tripulante de maior risco.
         self.assertEqual(rel["maior_risco"]["nome"], "Lucas")
         self.assertIn("indice", rel["maior_risco"])
+
+    def test_maior_risco_desempate_por_metricas_alteradas(self):
+        # Dois tripulantes com status "alert".
+        # Lucas tem 2 metricas alteradas, Sofia tem 1.
+        # Lucas deve vencer o desempate e ser o maior_risco.
+        dados.tripulantes = [
+            {"id": 1, "nome": "Sofia", "funcao": "Comandante",
+             "estacao": "Estação Lunar"},
+            {"id": 2, "nome": "Lucas", "funcao": "Médico",
+             "estacao": "Estação Lunar"},
+        ]
+        dados.historico = {
+            # FC=105 (alert por fc), cortisol e sono ok -> 1 metrica alterada
+            1: [{"frequencia_cardiaca": 105, "cortisol": 15,
+                 "qualidade_sono": 80}],
+            # FC=105 (alert por fc) + sono=60 (alert por sono) -> 2 metricas
+            2: [{"frequencia_cardiaca": 105, "cortisol": 15,
+                 "qualidade_sono": 60}],
+        }
+        rel = logica.calcular_relatorio()
+        self.assertEqual(rel["maior_risco"]["nome"], "Lucas")
+        self.assertEqual(rel["contagem"]["alert"], 2)
+        self.assertEqual(rel["contagem"]["critical"], 0)
 
     def test_diagnostico_estavel_sem_alertas(self):
         dados.tripulantes = [

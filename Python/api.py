@@ -54,6 +54,10 @@ def buscar_tripulacao():
 
     tripulacao = []
     for i, pessoa in enumerate(pessoas, start=1):
+        # A API deveria trazer dicionarios; um elemento de outro tipo
+        # (string, numero) quebraria o .get com AttributeError. Ignora.
+        if not isinstance(pessoa, dict):
+            continue
         # .get com padrao protege contra registros incompletos da API.
         nome = pessoa.get("name", "Desconhecido")
         # "craft" e a nave/estacao onde a pessoa esta (ISS, Tiangong, ...).
