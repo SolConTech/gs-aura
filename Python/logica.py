@@ -26,7 +26,8 @@ import dados
 # de faixas que vao do saudavel ao critico para que o painel pareca uma missao
 # viva e exercite a classificacao de status (verde/amarelo/vermelho).
 # -----------------------------------------------------------------------------
-def gerar_leitura_simulada():
+def gerar_leitura_simulada() -> dict:
+    """Gera uma leitura biometrica simulada e plausivel (fc, cortisol, sono, timestamp)."""
     return {
         "frequencia_cardiaca": random.randint(58, 130),
         "cortisol":            random.randint(10, 35),
@@ -41,7 +42,8 @@ def gerar_leitura_simulada():
 # Sorteia um cargo de missao da lista dados.FUNCOES. A API de astronautas so
 # informa nome e nave - nao o cargo -, entao simulamos a funcao de cada um.
 # -----------------------------------------------------------------------------
-def gerar_funcao_simulada():
+def gerar_funcao_simulada() -> str:
+    """Sorteia um cargo de missao da lista dados.FUNCOES."""
     return random.choice(dados.FUNCOES)
 
 
@@ -59,7 +61,8 @@ def gerar_funcao_simulada():
 # tripulante voltava a ter uma unica leitura. O estado final guarda dicionarios
 # com id, nome, funcao e estacao.
 # -----------------------------------------------------------------------------
-def definir_tripulacao(tripulacao):
+def definir_tripulacao(tripulacao: list) -> None:
+    """Aplica o roster da API preservando, por nome, historico e funcao ja conhecidos."""
     funcao_por_nome = {}
     historico_por_nome = {}
     ativo_por_nome = {}
@@ -131,7 +134,8 @@ def definir_tripulacao(tripulacao):
 # O pior dos tres valores manda - por isso checamos critical ANTES de alert:
 # 1 metrica critica ja basta para classificar o estado todo como critical.
 # -----------------------------------------------------------------------------
-def calcular_status(fc, cortisol, sono):
+def calcular_status(fc: float, cortisol: float, sono: float) -> str:
+    """Classifica o estado em 'stable', 'alert' ou 'critical' a partir das tres metricas."""
     if fc < 50 or fc > 120 or cortisol > 30 or sono < 50:
         return "critical"
     elif fc < 60 or fc > 100 or cortisol > 20 or sono < 70:
@@ -159,7 +163,8 @@ def calcular_status(fc, cortisol, sono):
 # critical); calcular_indice() gera um score continuo de bem-estar. Eles sao
 # indicadores complementares, nao equivalentes.
 # -----------------------------------------------------------------------------
-def calcular_indice(fc, cortisol, sono):
+def calcular_indice(fc: float, cortisol: float, sono: float) -> float:
+    """Calcula o Indice Emocional AURA (0-100) ponderando fc, cortisol e sono."""
     # FC: score maximo em 80 bpm, cai linearmente ate 0 nos extremos.
     fc_ideal = 80
     if fc <= fc_ideal:
@@ -194,7 +199,8 @@ def calcular_indice(fc, cortisol, sono):
 # Busca e devolve o dicionario do tripulante pelo ID. Retorna None se o ID
 # nao existir. Centraliza a busca por ID evitando loops repetidos nos modulos.
 # -----------------------------------------------------------------------------
-def obter_tripulante_por_id(id_tripulante):
+def obter_tripulante_por_id(id_tripulante: int) -> dict | None:
+    """Devolve o dicionario do tripulante com o ID dado, ou None se nao existir."""
     for t in dados.tripulantes:
         if t["id"] == id_tripulante:
             return t
@@ -207,7 +213,8 @@ def obter_tripulante_por_id(id_tripulante):
 # Retorna True quando o tripulante participa da operacao atual. Caches antigos
 # podem nao ter o campo "ativo"; nesses casos o padrao e considerar ativo.
 # -----------------------------------------------------------------------------
-def tripulante_esta_ativo(tripulante):
+def tripulante_esta_ativo(tripulante: dict) -> bool:
+    """Retorna True se o tripulante participa da operacao atual (campo ativo)."""
     return tripulante.get("ativo", True)
 
 
@@ -218,7 +225,8 @@ def tripulante_esta_ativo(tripulante):
 # tripulantes removidos logicamente nao recebam novas leituras nem entrem nos
 # indicadores atuais da missao.
 # -----------------------------------------------------------------------------
-def obter_tripulantes_ativos():
+def obter_tripulantes_ativos() -> list:
+    """Devolve apenas os tripulantes ativos."""
     return [t for t in dados.tripulantes if tripulante_esta_ativo(t)]
 
 
@@ -232,7 +240,8 @@ def obter_tripulantes_ativos():
 #
 # Retorno: {"tipo": str, "intensidade": str, "acao": str, "protocolo": str}
 # -----------------------------------------------------------------------------
-def recomendar_intervencao(status, metricas_alteradas):
+def recomendar_intervencao(status: str, metricas_alteradas: list) -> dict:
+    """Devolve a intervencao ambiental recomendada para o status e metricas dados."""
     if status == "stable":
         return {
             "tipo":        "Monitoramento padrão",
@@ -287,7 +296,9 @@ def recomendar_intervencao(status, metricas_alteradas):
 # Tanto cadastrar_leitura quanto inicializar_alertas passam por aqui,
 # eliminando a chance de divergencia.
 # -----------------------------------------------------------------------------
-def registrar_alerta(id_tripulante, nome, status, numero_leitura, timestamp=None):
+def registrar_alerta(id_tripulante: int, nome: str, status: str,
+                     numero_leitura: int, timestamp: str | None = None) -> bool:
+    """Insere um alerta unico por (id, numero_leitura); retorna False se ja existir."""
     for a in dados.alertas_missao:
         if a["id_tripulante"] == id_tripulante and a["numero_leitura"] == numero_leitura:
             return False
@@ -316,7 +327,9 @@ def registrar_alerta(id_tripulante, nome, status, numero_leitura, timestamp=None
 # Devolver o motivo (em vez de um booleano) permite que a camada de I/O
 # mostre mensagens especificas ao usuario sem precisar repetir as regras.
 # -----------------------------------------------------------------------------
-def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
+def cadastrar_leitura(id_tripulante: int, frequencia_cardiaca: int,
+                      cortisol: int, sono: int) -> str:
+    """Valida e anexa uma leitura ao historico; retorna 'ok' ou o motivo da recusa."""
     tripulante = obter_tripulante_por_id(id_tripulante)
     if tripulante is None:
         return "id_invalido"
@@ -366,7 +379,8 @@ def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
 # Funcao PURA: dado um ID, devolve um dicionario com medias, status atual,
 # status medio, metricas alteradas e tendencia. Nao imprime nada.
 # -----------------------------------------------------------------------------
-def analisar_risco(id_tripulante):
+def analisar_risco(id_tripulante: int) -> dict:
+    """Calcula medias, status atual/medio, metricas alteradas e tendencia de um tripulante."""
     tripulante_encontrado = obter_tripulante_por_id(id_tripulante)
     if tripulante_encontrado is None:
         return {"ok": False, "motivo": "tripulante inexistente"}
@@ -456,7 +470,8 @@ def analisar_risco(id_tripulante):
 #     "maior_risco":       dict | None, # tripulante de maior risco (ou None)
 #   }
 # -----------------------------------------------------------------------------
-def calcular_relatorio():
+def calcular_relatorio() -> dict:
+    """Agrega o estado de toda a tripulacao ativa num dicionario pronto para exibir."""
     # Reusa SCORES_STATUS para nao duplicar a tabela de gravidade.
     contagem = {"stable": 0, "alert": 0, "critical": 0}
     total_leituras = 0
@@ -579,7 +594,8 @@ def calcular_relatorio():
 # classificar quem nao tem dados). Retorna lista vazia se ninguem bater
 # com o filtro.
 # -----------------------------------------------------------------------------
-def buscar_por_status(status):
+def buscar_por_status(status: str) -> list:
+    """Filtra os tripulantes cujo status ATUAL (ultima leitura) bate com o pedido."""
     encontrados = []
     for t in obter_tripulantes_ativos():
         id_t    = t["id"]
@@ -619,7 +635,8 @@ def buscar_por_status(status):
 # alimenta a lista original sao cadastrar_leitura e inicializar_alertas,
 # ambos via registrar_alerta.
 # -----------------------------------------------------------------------------
-def obter_alertas():
+def obter_alertas() -> list:
+    """Devolve uma copia da lista de alertas da missao, em ordem de cadastro."""
     return dados.alertas_missao.copy()
 
 
@@ -634,7 +651,8 @@ def obter_alertas():
 # Idempotente por construcao: registrar_alerta cuida da dedup por
 # (id_tripulante, numero_leitura), entao chamar varias vezes nao duplica.
 # -----------------------------------------------------------------------------
-def inicializar_alertas():
+def inicializar_alertas() -> None:
+    """Registra em alertas_missao toda leitura pre-existente em alert/critical (idempotente)."""
     for t in dados.tripulantes:
         id_t = t["id"]
         nome = t["nome"]
@@ -666,7 +684,8 @@ def inicializar_alertas():
 # Quando a lista esta vazia (todos foram removidos), max() quebraria por
 # nao ter como reduzir uma sequencia vazia - dai o fallback para 1.
 # -----------------------------------------------------------------------------
-def adicionar_tripulante(nome, funcao, estacao):
+def adicionar_tripulante(nome: str, funcao: str, estacao: str) -> dict:
+    """Cadastra (ou reativa) um tripulante; retorna {'ok': bool, ...}."""
     nome    = nome.strip()
     funcao  = funcao.strip()
     estacao = estacao.strip()
@@ -712,7 +731,8 @@ def adicionar_tripulante(nome, funcao, estacao):
 #
 # O historico de leituras e os alertas permanecem preservados para auditoria.
 # -----------------------------------------------------------------------------
-def remover_tripulante(id_tripulante):
+def remover_tripulante(id_tripulante: int) -> str:
+    """Inativa o tripulante (remocao logica); retorna 'ok', 'id_invalido' ou 'ja_inativo'."""
     tripulante = obter_tripulante_por_id(id_tripulante)
     if tripulante is None:
         return "id_invalido"

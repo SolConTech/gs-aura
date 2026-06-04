@@ -473,6 +473,41 @@ class TestDefinirTripulacao(BaseAURATest):
         logica.definir_tripulacao([(1, "Novato", "Tiangong")])
         self.assertEqual(len(dados.historico[1]), 1)
 
+    def test_inativo_fora_do_roster_e_preservado(self):
+        # Beta esta inativo e NAO volta no roster da API -> deve continuar
+        # na lista (inativo) com o historico intacto.
+        dados.tripulantes = [
+            {"id": 1, "nome": "Alpha", "funcao": "Piloto", "estacao": "ISS",
+             "ativo": True},
+            {"id": 2, "nome": "Beta", "funcao": "Médico", "estacao": "ISS",
+             "ativo": False},
+        ]
+        dados.historico = {
+            1: [{"frequencia_cardiaca": 80, "cortisol": 15, "qualidade_sono": 80}],
+            2: [{"frequencia_cardiaca": 70, "cortisol": 12, "qualidade_sono": 90}],
+        }
+        logica.definir_tripulacao([(1, "Alpha", "ISS")])
+        nomes = {t["nome"]: t for t in dados.tripulantes}
+        self.assertIn("Beta", nomes)
+        self.assertFalse(nomes["Beta"]["ativo"])
+        self.assertEqual(len(dados.historico[nomes["Beta"]["id"]]), 1)
+
+    def test_reindexacao_de_inativo_nao_gera_id_duplicado(self):
+        # A API reusa o id 1 para "Alpha"; "Beta" (inativo, id 1 antigo)
+        # precisa ser reindexado para um id livre - nunca pode colidir.
+        dados.tripulantes = [
+            {"id": 1, "nome": "Beta", "funcao": "Médico", "estacao": "ISS",
+             "ativo": False},
+        ]
+        dados.historico = {
+            1: [{"frequencia_cardiaca": 70, "cortisol": 12, "qualidade_sono": 90}],
+        }
+        logica.definir_tripulacao([(1, "Alpha", "ISS")])
+        ids = [t["id"] for t in dados.tripulantes]
+        self.assertEqual(len(ids), len(set(ids)))  # todos os ids unicos
+        # historico nao perde nem mistura chaves: uma chave por tripulante.
+        self.assertEqual(sorted(dados.historico.keys()), sorted(ids))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
