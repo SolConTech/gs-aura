@@ -102,15 +102,48 @@
                 </div>
                 <div class="aura-cycle-layout">
                     <div class="aura-cycle-steps" role="tablist" aria-label="Etapas do ciclo de resposta AURA">
-                        <button type="button" class="aura-cycle-step is-active" role="tab" aria-selected="true" data-cycle-step="monitorar">Monitorar</button>
-                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="interpretar">Interpretar</button>
-                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="adaptar">Adaptar</button>
-                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="recuperar">Recuperar</button>
+                        <button type="button" class="aura-cycle-step is-active" role="tab" aria-selected="true" data-cycle-step="monitorar"><span>01</span><strong>Monitorar</strong><small>Leitura contínua</small></button>
+                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="interpretar"><span>02</span><strong>Interpretar</strong><small>Correlação de risco</small></button>
+                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="adaptar"><span>03</span><strong>Adaptar</strong><small>Resposta do habitat</small></button>
+                        <button type="button" class="aura-cycle-step" role="tab" aria-selected="false" data-cycle-step="recuperar"><span>04</span><strong>Recuperar</strong><small>Estabilidade monitorada</small></button>
                     </div>
                     <article class="aura-cycle-panel" id="auraCyclePanel" aria-live="polite">
-                        <span class="aura-cycle-index" id="auraCycleIndex">01</span>
-                        <h3 id="auraCycleHeading">Monitorar</h3>
-                        <p id="auraCycleText">AURA coleta sinais fisiológicos, comportamentais e ambientais de forma contínua.</p>
+                        <div class="aura-cycle-panel-head">
+                            <span class="aura-cycle-index" id="auraCycleIndex">01</span>
+                            <div>
+                                <span class="aura-cycle-eyebrow" id="auraCycleEyebrow">Leitura contínua</span>
+                                <h3 id="auraCycleHeading">Monitorar</h3>
+                            </div>
+                        </div>
+                        <p class="aura-cycle-lead" id="auraCycleText">AURA observa a tripulação e o habitat sem interromper a rotina operacional. O objetivo é criar uma linha de base confiável antes de qualquer sinal crítico.</p>
+                        <div class="aura-cycle-map" aria-label="Fluxo operacional da etapa ativa">
+                            <section>
+                                <span>Sinais lidos</span>
+                                <ul id="auraCycleSignals">
+                                    <li>Frequência cardíaca e variabilidade</li>
+                                    <li>Sono, fadiga e exposição à luz</li>
+                                    <li>Ruído, temperatura, pressão e CO2</li>
+                                </ul>
+                            </section>
+                            <section>
+                                <span>Decisão AURA</span>
+                                <strong id="auraCycleDecision">Estabelecer padrão nominal individual e coletivo.</strong>
+                            </section>
+                            <section>
+                                <span>Ação do habitat</span>
+                                <strong id="auraCycleAction">Manter telemetria passiva, registrar variações e preservar o ambiente estável.</strong>
+                            </section>
+                            <section>
+                                <span>Resultado esperado</span>
+                                <strong id="auraCycleOutcome">Contexto operacional claro antes da anomalia.</strong>
+                            </section>
+                        </div>
+                        <div class="aura-cycle-flow" aria-hidden="true">
+                            <span class="is-active"></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
                     </article>
                 </div>
             </section>
