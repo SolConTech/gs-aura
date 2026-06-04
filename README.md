@@ -56,7 +56,7 @@ O AURA é um projeto integrado que atende às **seis disciplinas** do 1º semest
 | Disciplina | Estado no Repositório | Arquivos/Pastas |
 |---|---|---|
 | **Front-End Design Engineering** | Protótipo web navegável e responsivo, com 9 páginas, dashboard interativo e dados JSON locais. | `FrontEnd/` |
-| **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, 42 testes automatizados e fluxogramas. | `Python/` |
+| **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, 69 testes automatizados e fluxogramas. | `Python/` |
 | **Domain Driven Design Using Java** | Diagramas Draw.io de classes e regras de negócio e estrutura de projeto IntelliJ. Código Java em desenvolvimento. | `docs/diagrams/`, `java/` |
 | **Building Relational Database** | Requisitos, entidades e convenções de modelagem Oracle documentados. Script SQL e MER em desenvolvimento. | `docs/specs/REQUIREMENTS.md`, `docs/specs/CONSTITUTION.md` |
 | **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED (intenções, entidades, STT/TTS). Fluxo em desenvolvimento. | `docs/specs/REQUIREMENTS.md` |
@@ -131,6 +131,7 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 |---|---|---|
 | Logo principal | `FrontEnd/assets/media/logos/logo-aura.png` | Identidade visual no cabeçalho das páginas. |
 | Ícone AURA | `FrontEnd/assets/media/logos/aura-icon.svg` | Ícone vetorial do projeto. |
+| Logo SolCon | `FrontEnd/assets/media/logos/logo-solcon.png` | Identidade da equipe SolCon. |
 | Banner do README | `FrontEnd/assets/media/logos/aura-readme-banner.svg` | Imagem de apresentação no GitHub. |
 | Fotos do time | `FrontEnd/assets/media/team/` | Cards da página de integrantes. |
 | Avatares simulados | `FrontEnd/assets/media/avatars/` | Cards da tripulação no dashboard. |
@@ -153,7 +154,9 @@ A pasta `Python/` contém a versão CLI do AURA para a disciplina de Computation
 | `dados.py` | Seed local, estado em memória e constantes. |
 | `persistencia.py` | Leitura/gravação de `aura_dados.json`. |
 | `api.py` | Consulta à API pública Open Notify. |
-| `test_logica.py` | Testes automatizados com `unittest` (42 casos). |
+| `test_logica.py` | Testes automatizados das regras de negócio com `unittest`. |
+| `test_persistencia.py` | Testes automatizados de leitura/gravação do estado JSON. |
+| `test_api.py` | Testes automatizados da integração com a API externa. |
 | `fluxograma-aura.drawio` | Fluxograma da solução AURA. |
 | `fluxograma-python.drawio` | Fluxograma detalhado da CLI Python. |
 
@@ -334,6 +337,8 @@ gs-aura/
 │   ├── persistencia.py
 │   ├── api.py
 │   ├── test_logica.py
+│   ├── test_persistencia.py
+│   ├── test_api.py
 │   ├── fluxograma-aura.drawio
 │   └── fluxograma-python.drawio
 ├── java/                      # estrutura do projeto Java (DDD)
@@ -434,7 +439,7 @@ cd Python
 python -m unittest -v test_logica
 ```
 
-Na última verificação local, a suíte Python passou com **42 testes**.
+Na última verificação local, a suíte Python passou com **69 testes**.
 
 ---
 
