@@ -1,5 +1,9 @@
 package br.com.fiap.bean;
-
+/**
+ * Um tripulante da missão
+ * @author murilo-a-souza
+ * @since Java 21
+ */
 public class Tripulante {
     private String nome;
     private String id;
@@ -58,6 +62,10 @@ public class Tripulante {
         this.moduloAtual = moduloAtual;
     }
 
+    /**
+     * Mostra as informações do tripulante.
+     * @return Nome, ID, cargo, estado atual, módulo em que se encontra e dados do sensor
+     */
     public String detalhesTripulante(){
         return String.format("Nome: %s\nID: %s\nCargo: %s\nEstado: %s\nMódulo Atual: %s\n%s",
                 nome, id, cargo, estado, moduloAtual.getNomeModulo(), sensorRelogio.detalhesSensor());
