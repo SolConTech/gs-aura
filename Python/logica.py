@@ -323,6 +323,9 @@ def cadastrar_leitura(id_tripulante, frequencia_cardiaca, cortisol, sono):
     if not tripulante_esta_ativo(tripulante):
         return "tripulante_inativo"
 
+    # Garante que a entrada existe no historico mesmo em estado inconsistente.
+    dados.historico.setdefault(id_tripulante, [])
+
     # Faixas amplas, mas o suficiente para barrar digitacao absurda
     # (numeros negativos, valores impossiveis em humano vivo, etc.).
     if frequencia_cardiaca < 30 or frequencia_cardiaca > 220:
@@ -643,7 +646,8 @@ def inicializar_alertas():
                 leitura["qualidade_sono"],
             )
             if status_leitura == "alert" or status_leitura == "critical":
-                registrar_alerta(id_t, nome, status_leitura, i, timestamp="boot")
+                ts = leitura.get("timestamp", "—")
+                registrar_alerta(id_t, nome, status_leitura, i, timestamp=ts)
 
 
 # -----------------------------------------------------------------------------
