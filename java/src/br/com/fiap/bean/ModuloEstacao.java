@@ -58,7 +58,7 @@ public class ModuloEstacao {
         }
     }
     public String detalhesModuloEstacao(){
-        return String.format("Módulo: %s\nDesc.: %s\nIluminação: %d%%\nTemperatura: %.1fº",
+        return String.format("Nome: %s\nDesc.: %s\nIluminação: %d%%\nTemperatura: %.1fº",
                 nomeModulo, funcaoModulo, nivelIluminacao, grausTemperatura);
     }
 }
