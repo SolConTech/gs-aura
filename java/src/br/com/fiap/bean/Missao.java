@@ -67,7 +67,7 @@ public class Missao {
         } else {
             tripulante.setEstado("Estável");
         }
-        return String.format("%s está em estado \"%s\", veja os detalhes desse tripulante ou relatório para mais detalhes",
+        return String.format("%s está em estado \"%s\", veja os detalhes desse tripulante ou relatório para mais detalhes.",
                 tripulante.getNome(), tripulante.getEstado());
     }
 }

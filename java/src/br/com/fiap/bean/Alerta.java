@@ -10,7 +10,7 @@ public class Alerta {
         LocalDateTime dataAlerta = LocalDateTime.now();
         DateTimeFormatter dTF = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
         //Elaborei um esquema para mostrar apenas o primeiro nome do tripulante, pegando da posição 0 até a posição do primeiro espaço
-        return String.format("ALERTA (%s) - Tripulante %s em condição %s, está atualmente no Módulo: %s",
+        return String.format("ALERTA (%s) - Tripulante %s em condição %s, está atualmente no módulo %s",
                 dataAlerta.format(dTF), tripulante.getNome().substring(0,tripulante.getNome().indexOf(" ")),
                 tripulante.getEstado().toUpperCase(), tripulante.getModuloAtual().getNomeModulo());
     }
