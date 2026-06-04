@@ -169,8 +169,13 @@ def calcular_indice(fc, cortisol, sono):
 
     # Se a FC ja seria critical nos limiares clinicos, o score continuo
     # recebe penalidade extra para nao parecer saudavel demais no relatorio.
+    # Penalidade em cascata, alinhada com calcular_status: a faixa critica
+    # (severa) tem prioridade sobre a faixa de alerta (leve) - o elif garante
+    # que uma FC critica nao leve as duas penalidades empilhadas.
     if fc < 50 or fc > 120:
         score_fc *= 0.45
+    elif fc < 60 or fc > 100:
+        score_fc *= 0.75
 
     # Cortisol: 0 nmol/L = 100 pontos; 100 nmol/L = 0 pontos.
     score_cortisol = max(0, (100 - cortisol) / 100) * 100

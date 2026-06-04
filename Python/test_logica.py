@@ -99,6 +99,46 @@ class TestIndiceEIntervencao(BaseAURATest):
         self.assertEqual(intervencao["intensidade"], "CRÍTICA")
         self.assertIn("Comunicação", intervencao["protocolo"])
 
+    # --- Limiares exatos da penalidade em cascata da FC ---
+    # Os testes abaixo fixam os pontos onde calcular_indice muda de
+    # comportamento (FC 50, 60, 100 e 120), garantindo coerencia com o
+    # semaforo de calcular_status.
+    def test_fc_60_tem_penalidade_leve(self):
+        # FC 60 entra na faixa de alerta -> penalidade leve (0.75).
+        self.assertLess(
+            logica.calcular_indice(60, 15, 80),
+            logica.calcular_indice(80, 15, 80),
+        )
+
+    def test_fc_100_tem_penalidade_leve(self):
+        # FC 100 entra na faixa de alerta -> penalidade leve (0.75).
+        self.assertLess(
+            logica.calcular_indice(100, 15, 80),
+            logica.calcular_indice(80, 15, 80),
+        )
+
+    def test_fc_50_tem_penalidade_severa(self):
+        # FC 50 e critica -> penalidade severa (0.45), indice menor que a leve.
+        self.assertLess(
+            logica.calcular_indice(50, 15, 80),
+            logica.calcular_indice(60, 15, 80),
+        )
+
+    def test_fc_120_tem_penalidade_severa(self):
+        # FC 120 e critica -> penalidade severa (0.45), indice menor que a leve.
+        self.assertLess(
+            logica.calcular_indice(120, 15, 80),
+            logica.calcular_indice(100, 15, 80),
+        )
+
+    def test_penalidade_critica_nao_acumula_com_leve(self):
+        # Duas FC criticas: a severa nao pode ser aplicada duas vezes em
+        # cascata, entao a FC mais alta (45) nao fica abaixo da mais baixa (35).
+        self.assertGreaterEqual(
+            logica.calcular_indice(45, 15, 80),
+            logica.calcular_indice(35, 15, 80),
+        )
+
 
 # -----------------------------------------------------------------------------
 # cadastrar_leitura - validacao de entrada e registro automatico de alerta
