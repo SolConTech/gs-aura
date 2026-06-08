@@ -2,9 +2,7 @@ package br.com.fiap.main;
 
 import br.com.fiap.bean.*;
 
-import java.awt.Container;
-import java.awt.Dimension;
-import java.awt.Toolkit;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
@@ -36,6 +34,8 @@ public class GUIPrincipal extends JFrame{
     private JMenuBar mnBarra;
     private JMenu mnSistema, mnTripulante, mnMissao, mnRelatorio;
     private JMenuItem miSair, miRecadastrarDados, miVisualizarTripulante, miVisualizarMissao, miVisualizarModulos, miAnalisarTripulante, miRandomizarSensores, miVisualizarAlertas, miVisualizarRelatorio, miAlertaPersonalizado, miReiniciarRelatorio;
+    private ImageIcon logoAura;
+    private JLabel lbImagem;
 
     public GUIPrincipal(){
         inicializarComponentes();
@@ -45,6 +45,11 @@ public class GUIPrincipal extends JFrame{
         setTitle("Aura - Dashboard");
         setBounds(0,0,600,400);
         contentPane = getContentPane();
+        contentPane.setBackground(Color.black);
+        logoAura = new ImageIcon(getClass().getResource("images/logo-aura.png"));
+        lbImagem = new JLabel(logoAura);
+        add(lbImagem);
+        lbImagem.setBounds(0,0,600,400);
         mnBarra = new JMenuBar();
         mnSistema = new JMenu("Sistema");
         mnSistema.setMnemonic('S');
