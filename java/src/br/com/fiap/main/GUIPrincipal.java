@@ -42,7 +42,7 @@ public class GUIPrincipal extends JFrame{
         definirEventos();
     }
     private void inicializarComponentes(){
-        setTitle("Janela Principal");
+        setTitle("Aura - Dashboard");
         setBounds(0,0,600,400);
         contentPane = getContentPane();
         mnBarra = new JMenuBar();
@@ -56,21 +56,21 @@ public class GUIPrincipal extends JFrame{
         mnRelatorio.setMnemonic('R');
         miSair = new JMenuItem("Sair");
         //Permite o usuário mudar os dados que eu já declarei
-        miRecadastrarDados = new JMenuItem("Recadastrar dados");
+        miRecadastrarDados = new JMenuItem("Editar dados");
         //Executa a análise de
         miAnalisarTripulante = new JMenuItem("Analisar tripulante");
         //mostra Tripualnte.detalhesTripulante de cada objeto Tripulante
-        miVisualizarTripulante = new JMenuItem("Detalhes do tripulantes");
+        miVisualizarTripulante = new JMenuItem("Ver tripulantes");
         //Isso ajuda a testar as funcionalidades, mudando valores do sensor de cada tripulantes para aleatórios
-        miRandomizarSensores = new JMenuItem("Simulação de sensores");
+        miRandomizarSensores = new JMenuItem("Teste de sensores");
         //mostra Missao.detalhesMissao
-        miVisualizarMissao = new JMenuItem("Detalhes da missão");
+        miVisualizarMissao = new JMenuItem("Detalhes");
         //mostra moduloEstacao.detalhesModuloEstacao de cada objeto ModuloEstacao
-        miVisualizarModulos = new JMenuItem("Visualizar módulos");
+        miVisualizarModulos = new JMenuItem("Ver módulos");
         //Mostra os aleras concatenados no atribuo alertas do relatorio
-        miVisualizarAlertas = new JMenuItem("Visualizar alertas");
+        miVisualizarAlertas = new JMenuItem("Ver alertas");
         //mostra o relatório (Relatorio.detalhesRelatorio)
-        miVisualizarRelatorio = new JMenuItem("Visualizar relatório");
+        miVisualizarRelatorio = new JMenuItem("Ver relatório");
         //cria um alerta personalizado, usando o metodo gerarAlerta (sobrecarga)
         miAlertaPersonalizado = new JMenuItem("Alerta personalizado");
         //Instancia o relatório novamente, zerando os atributos e colocando a data atual como a data do relatório
