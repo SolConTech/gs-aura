@@ -33,7 +33,7 @@ public class GUIPrincipal extends JFrame{
     private Container contentPane;
     private JMenuBar mnBarra;
     private JMenu mnSistema, mnTripulante, mnMissao, mnRelatorio;
-    private JMenuItem miSair, miRecadastrarDados, miAjuda, miVisualizarTripulante, miVisualizarMissao, miVisualizarModulos, miAnalisarTripulante, miRandomizarSensores, miVisualizarAlertas, miVisualizarRelatorio, miAlertaPersonalizado, miReiniciarRelatorio;
+    private JMenuItem miSair, miRecadastrarDados, miAjuda, miVisualizarTripulante, miVisualizarMissao, miVisualizarModulos, miEditarModulos, miAnalisarTripulante, miRandomizarSensores, miVisualizarAlertas, miVisualizarRelatorio, miAlertaPersonalizado, miReiniciarRelatorio;
     private ImageIcon logoAura;
     private JLabel lbImagem;
 
@@ -76,6 +76,8 @@ public class GUIPrincipal extends JFrame{
         miVisualizarMissao = new JMenuItem("Detalhes");
         //mostra moduloEstacao.detalhesModuloEstacao de cada objeto ModuloEstacao
         miVisualizarModulos = new JMenuItem("Ver módulos");
+        //Permite alterar iluminação e temperatura de algum módulo
+        miEditarModulos = new JMenuItem("Editar módulos");
         //Mostra os aleras concatenados no atribuo alertas do relatorio
         miVisualizarAlertas = new JMenuItem("Ver alertas");
         //mostra o relatório (Relatorio.detalhesRelatorio)
@@ -98,6 +100,7 @@ public class GUIPrincipal extends JFrame{
         mnTripulante.add(miRandomizarSensores);
         mnMissao.add(miVisualizarMissao);
         mnMissao.add(miVisualizarModulos);
+        mnMissao.add(miEditarModulos);
         mnRelatorio.add(miVisualizarAlertas);
         mnRelatorio.add(miAlertaPersonalizado);
         mnRelatorio.add(miVisualizarRelatorio);
@@ -380,6 +383,55 @@ public class GUIPrincipal extends JFrame{
                 JOptionPane.showMessageDialog(null, String.format("MÓDULO A\n%s\n\nMÓDULO B\n%s\n\nMÓDULO C\n%s",
                         moduloA.detalhesModuloEstacao(), moduloB.detalhesModuloEstacao(), moduloC.detalhesModuloEstacao()),
                         "Todos os módulos", JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+        miEditarModulos.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int opcao = 10;
+                while (opcao != 0) {
+                    try {
+                        opcao = Integer.parseInt(JOptionPane.showInputDialog(String.format(
+                                "Qual módulo você quer editar?\n1. MODULO A: %s\nIluminação: %d%%\nTemperatura: %.1fºC\n\n2. MODULO B: %s\nIluminação: %d%%\nTemperatura: %.1fºC\n\n3. MODULO C: %s\nIluminação: %d%%\nTemperatura: %.1fºC\n\n0. Sair",
+                                moduloA.getNomeModulo(), moduloA.getNivelIluminacao(), moduloA.getGrausTemperatura(),
+                                moduloB.getNomeModulo(), moduloB.getNivelIluminacao(), moduloB.getGrausTemperatura(),
+                                moduloC.getNomeModulo(), moduloC.getNivelIluminacao(), moduloC.getGrausTemperatura())));
+                        switch (opcao) {
+                            case 1:
+                                moduloA.setNivelIluminacao(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova iluminação do/a %s? (0-100)\n Atual: %d%%",
+                                                moduloA.getNomeModulo(), moduloA.getNivelIluminacao()))));
+                                moduloA.setGrausTemperatura(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova temperatura do/a %s? (16-30)\n Atual: %.1fºC",
+                                                moduloA.getNomeModulo(), moduloA.getGrausTemperatura()))));
+                                break;
+                            case 2:
+                                moduloB.setNivelIluminacao(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova iluminação do/a %s? (0-100)\n Atual: %d%%",
+                                                moduloB.getNomeModulo(), moduloB.getNivelIluminacao()))));
+                                moduloB.setGrausTemperatura(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova temperatura do/a %s? (16-30)\n Atual: %.1fºC",
+                                                moduloB.getNomeModulo(), moduloB.getGrausTemperatura()))));
+                                break;
+                            case 3:
+                                moduloC.setNivelIluminacao(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova iluminação do/a %s? (0-100)\n Atual: %d%%",
+                                                moduloC.getNomeModulo(), moduloC.getNivelIluminacao()))));
+                                moduloC.setGrausTemperatura(Integer.parseInt(JOptionPane.showInputDialog(
+                                        String.format("Qual será a nova temperatura do/a %s? (16-30)\n Atual: %.1fºC",
+                                                moduloC.getNomeModulo(), moduloC.getGrausTemperatura()))));
+                                break;
+                            case 0:
+                                //nada
+                                break;
+                            default:
+                                throw new Exception("Digite uma opção válida, entre 0 e 3");
+                        }
+
+                    } catch (Exception ex) {
+                        JOptionPane.showMessageDialog(null, ex.getMessage(), "Opção inválida!", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
             }
         });
         miAnalisarTripulante.addActionListener(new ActionListener() {
