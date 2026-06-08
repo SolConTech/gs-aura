@@ -33,7 +33,7 @@ public class GUIPrincipal extends JFrame{
     private Container contentPane;
     private JMenuBar mnBarra;
     private JMenu mnSistema, mnTripulante, mnMissao, mnRelatorio;
-    private JMenuItem miSair, miRecadastrarDados, miVisualizarTripulante, miVisualizarMissao, miVisualizarModulos, miAnalisarTripulante, miRandomizarSensores, miVisualizarAlertas, miVisualizarRelatorio, miAlertaPersonalizado, miReiniciarRelatorio;
+    private JMenuItem miSair, miRecadastrarDados, miAjuda, miVisualizarTripulante, miVisualizarMissao, miVisualizarModulos, miAnalisarTripulante, miRandomizarSensores, miVisualizarAlertas, miVisualizarRelatorio, miAlertaPersonalizado, miReiniciarRelatorio;
     private ImageIcon logoAura;
     private JLabel lbImagem;
 
@@ -46,10 +46,12 @@ public class GUIPrincipal extends JFrame{
         setBounds(0,0,600,400);
         contentPane = getContentPane();
         contentPane.setBackground(Color.black);
+        //Configurações da logo
         logoAura = new ImageIcon(getClass().getResource("images/logo-aura.png"));
         lbImagem = new JLabel(logoAura);
         add(lbImagem);
         lbImagem.setBounds(0,0,600,400);
+        //menu
         mnBarra = new JMenuBar();
         mnSistema = new JMenu("Sistema");
         mnSistema.setMnemonic('S');
@@ -62,7 +64,9 @@ public class GUIPrincipal extends JFrame{
         miSair = new JMenuItem("Sair");
         //Permite o usuário mudar os dados que eu já declarei
         miRecadastrarDados = new JMenuItem("Editar dados");
-        //Executa a análise de
+        //Item com todas as funções da janela
+        miAjuda = new JMenuItem("Ajuda");
+        //Executa a análise de tripulantes
         miAnalisarTripulante = new JMenuItem("Analisar tripulante");
         //mostra Tripualnte.detalhesTripulante de cada objeto Tripulante
         miVisualizarTripulante = new JMenuItem("Ver tripulantes");
@@ -88,6 +92,7 @@ public class GUIPrincipal extends JFrame{
         mnBarra.add(mnRelatorio);
         mnSistema.add(miSair);
         mnSistema.add(miRecadastrarDados);
+        mnSistema.add(miAjuda);
         mnTripulante.add(miAnalisarTripulante);
         mnTripulante.add(miVisualizarTripulante);
         mnTripulante.add(miRandomizarSensores);
@@ -355,6 +360,12 @@ public class GUIPrincipal extends JFrame{
                         JOptionPane.showMessageDialog(null, ex.getMessage(), "Valor inválido!", JOptionPane.ERROR_MESSAGE);
                     }
                 }
+            }
+        });
+        miAjuda.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(null, "SISTEMA DE MONITORAMENTO AURA\nMenu Sistema\n-Editar dados | Permite editar dados de tripulantes e outros\n-Sair | Encerra o programa\n\nMenu Missão:\n-Detalhes | Mostra infromações da missão\n-Módulos | Mostra s módulos da nave\n\nMenu Tripulantes:\n-Analisar tripulante | Permite obter o estado de tripulantes\n-Ver tripulantes | Mostra infromações dos tripulantes\n-Teste de sensores | Simula novos valores para os sensores\n\nMenu Relatório:\n-Ver alertas | mostra os alertas do últim relatório\n-Alerta personalizado | Adiciona um alerta personalizado\n-Ver relatório | Mostra o último relatório\n-Resetar relatório | Limpa o relatório \"criando\" outro\n\nEstados possíveis do tripulante:\n-Estável | Normal\n-Alerta | Algo esá errado\n-Crítico | necessária ação urgentemente", "Manual de Instruções", JOptionPane.INFORMATION_MESSAGE);
             }
         });
         miVisualizarMissao.addActionListener(new ActionListener() {
