@@ -18,9 +18,10 @@
     color: var(--text-on-dark);
 }
 
-.contact-info h3 {
+.contact-info h2 {
     margin-top: 0;
     color: var(--color-white);
+    font-size: var(--font-size-xl);
 }
 
 .contact-info p {

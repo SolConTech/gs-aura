@@ -115,15 +115,15 @@ Os dados do dashboard ficam em `FrontEnd/assets/data/`:
 - playlist de vídeos do ambiente lunar;
 - assets próprios em `assets/media/` com logos, avatares, fotos do time e vídeos.
 
-### Melhorias recentes do Front-End
+### Arquitetura e Qualidade de Código
 
-- O Dashboard atual foi preservado e recebeu comportamento adicional sem recriar a tela.
-- O botão existente **Iniciar simulação** foi reaproveitado; não há botão duplicado nem "Modo Demonstração".
-- A simulação abre em janela/modal sobre o Dashboard, mantendo a tela visível ao fundo, com fechamento por botão, backdrop e tecla `Escape`.
-- O feed visual da simulação usa `simulacao1.mp4`, `simulacao2.mp4`, `simulacao3.mp4` e `simulacao4.mp4` para representar estado nominal, alerta, resposta/recuperação e encerramento AURA.
-- Os dados do Dashboard usam `mock-data.js` como fonte primária e os JSONs em `assets/data/` como apoio quando servido por HTTP, evitando aparência de API quebrada ao abrir localmente.
-- A página de integrantes foi conferida com a turma **TDSPH** para Carlos Henrique De Melo Franco, Murilo Almeida Rodrigues de Souza e Henrique Bonachela de Carvalho Carabante.
-- Metadados, `title`, `lang="pt-BR"`, `alt` da logo, foco visível e feedbacks com `aria-live` foram revisados.
+- **HTML semântico**: uso de `header`, `nav`, `main`, `section`, `article` e `footer`, com hierarquia de títulos `h1`–`h3` consistente em todas as páginas.
+- **CSS sem inline**: estilos 100% externos em `css/`, separados por página, seguindo metodologia **BEM** e abordagem **mobile-first** com `@media queries`.
+- **JavaScript sem inline**: scripts externos em `js/`, carregados no `<head>` com `defer`; sem manipuladores `onclick`/`onsubmit` no HTML.
+- **Sem frameworks ou bibliotecas externas**: apenas HTML, CSS e JavaScript puro — sem Bootstrap, jQuery, React ou `node_modules`.
+- **Acessibilidade**: `lang="pt-BR"`, `alt` nas imagens, `aria-label`/`aria-expanded` no menu, foco visível e feedbacks com `aria-live` nos formulários.
+- **Dados resilientes**: o Dashboard usa `mock-data.js` como fonte primária e os JSONs de `assets/data/` como apoio via HTTP, funcionando mesmo ao abrir o HTML direto (`file://`).
+- **Interação**: menu hambúrguer responsivo, modal "Simulação AURA" com fechamento por botão, *backdrop* e tecla `Escape`, acordeão de FAQ (`<details>`), validação de formulário e botão flutuante de voltar ao topo.
 
 ### Imagens, Ícones e Mídias
 
@@ -157,7 +157,6 @@ A pasta `Python/` contém a versão CLI do AURA para a disciplina de Computation
 | `test_logica.py` | Testes automatizados das regras de negócio com `unittest`. |
 | `test_persistencia.py` | Testes automatizados de leitura/gravação do estado JSON. |
 | `test_api.py` | Testes automatizados da integração com a API externa. |
-| `fluxograma-aura.drawio` | Fluxograma da solução AURA. |
 | `fluxograma-python.drawio` | Fluxograma detalhado da CLI Python. |
 
 ### Funcionalidades da CLI
@@ -339,7 +338,6 @@ gs-aura/
 │   ├── test_logica.py
 │   ├── test_persistencia.py
 │   ├── test_api.py
-│   ├── fluxograma-aura.drawio
 │   └── fluxograma-python.drawio
 ├── java/                      # estrutura do projeto Java (DDD)
 ├── docs/
@@ -416,14 +414,6 @@ Também é possível usar a extensão **Live Server** no VS Code.
 - Contato: tente enviar vazio, com e-mail inválido e com mensagem curta; depois envie uma mensagem com 20+ caracteres.
 - Mobile: em larguras pequenas, abra o menu hamburguer, navegue pelos links e confira o botão flutuante de voltar ao topo.
 - Responsividade: valide em desktop, tablet e celular; a modal do Dashboard deve permanecer legível e com rolagem interna quando necessário.
-
-Verificação local mais recente:
-
-- `node --check FrontEnd/js/main.js`
-- `node --check FrontEnd/js/dashboard/simulator.js`
-- `node --check FrontEnd/js/forms/contact.js`
-- `node --check FrontEnd/js/reports.js`
-- servidor estático local em `http://127.0.0.1:5177/` respondendo `200` para Home e Dashboard.
 
 ### Python CLI
 

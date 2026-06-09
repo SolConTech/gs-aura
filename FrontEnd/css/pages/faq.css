@@ -157,7 +157,7 @@
     -webkit-backdrop-filter: blur(6px);
 }
 
-.faq-cta h3 {
+.faq-cta h2 {
     color: var(--color-white);
     font-size: var(--font-size-xl);
     margin-bottom: var(--spacing-sm);
