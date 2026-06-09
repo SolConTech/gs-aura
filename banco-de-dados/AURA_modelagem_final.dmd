@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="AURA_modelagem_final" id="153A685C-0B91-F593-E8D5-4D82E3FDD7AF" version="3.5">
+<createdBy>win</createdBy>
+<createdTime>2026-06-08 17:53:54 UTC</createdTime>
+<ownerDesignName>AURA_modelagem_final</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>153A685C-0B91-F593-E8D5-4D82E3FDD7AF</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="525E1F46-7016-75EE-CB61-62221AD61CC4">
+<designStoragePath>D:\AURA_modelagem_final_oracle_datamodeler_mnemonicos_corrigidos</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>
