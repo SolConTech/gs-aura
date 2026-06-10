@@ -59,10 +59,10 @@ O AURA é um projeto integrado que atende às **seis disciplinas** do 1º semest
 | **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, 69 testes automatizados e fluxogramas. | `Python/` |
 | **Domain Driven Design Using Java** | Diagramas Draw.io de classes e regras de negócio e estrutura de projeto IntelliJ. Código Java em desenvolvimento. | `docs/diagrams/`, `java/` |
 | **Building Relational Database** | Modelagem Oracle completa: 13 tabelas, 2 entidades associativas (N:N), script DDL, MER lógico/relacional e documentação em PDF. | `banco-de-dados/` |
-| **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED (intenções, entidades, STT/TTS). Fluxo em desenvolvimento. | `ia_&_chatbot/` |
+| **Artificial Intelligence & Chatbot** | AURA Sentinel funcional com Watson Assistant, Telegram e Node-RED, incluindo 23 intenções, 16 entidades, contexto conversacional, STT e TTS. | `ia_&_chatbot/` |
 | **Software Engineering & Business Model** | Visão de produto, público-alvo, diferenciais, histórias de usuário e requisitos documentados. | `docs/pdfs/documentacao-sebm.pdf` |
 
-> Os itens ainda em desenvolvimento (Java e Chatbot) têm seus requisitos, convenções e regras de negócio formalizados em `docs/specs/`, servindo de base para a implementação seguindo o modelo de Spec-Driven Development do projeto.
+> Os itens ainda em desenvolvimento têm seus requisitos, convenções e regras de negócio formalizados em `docs/specs/`, servindo de base para a implementação seguindo o modelo de Spec-Driven Development do projeto.
 
 Repositório: https://github.com/SolConTech/gs-aura
 
@@ -289,21 +289,57 @@ O DDL cria somente a estrutura: não há dados de exemplo, `INSERT`, sequences, 
 
 ## <a id="chatbot"></a>IA & Chatbot
 
-A disciplina de **Artificial Intelligence & Chatbot** define o assistente operacional da estação AURA, capaz de responder perguntas como *"Qual o estado da equipe?"* ou *"Existe risco operacional?"*.
+O **AURA Sentinel** é o assistente conversacional da estação AURA. A implementação combina o **IBM Watson Assistant** como núcleo de interpretação com um fluxo do **Node-RED** responsável pela comunicação com Telegram, Speech to Text e Text to Speech.
 
-**Entregáveis previstos** (ver `docs/specs/REQUIREMENTS.md`):
+Todos os dados retornados são simulados para fins acadêmicos. O chatbot não realiza diagnóstico médico, não substitui profissionais de saúde e não controla sistemas reais do habitat.
 
-- 5 intenções com no mínimo 12 exemplos cada;
-- 5 entidades com sinônimos;
-- uso de variável de contexto/memória;
-- fluxo conversacional funcional com tratamento de erros;
-- integração via Webchat e via **Telegram**;
-- uso de **STT** (Speech-to-Text) e **TTS** (Text-to-Speech).
+### Capacidades do Assistente
 
-**Stack definida** (ver `docs/specs/CONSTITUTION.md`):
+- consultar o estado coletivo da tripulação e o status de um tripulante;
+- apresentar métricas biométricas e ambientais simuladas;
+- consultar e explicar alertas ativos;
+- recomendar intervenções e protocolos por nível de risco;
+- informar setores do habitat, camadas de resposta e integrações técnicas;
+- gerar relatórios simulados da missão;
+- explicar o AURA, o problema abordado, as ODS e as limitações do protótipo;
+- manter o tripulante em contexto para perguntas de acompanhamento;
+- tratar saudações, despedidas, agradecimentos, confirmações, fallback e pedidos de ajuda crítica.
 
-- chatbot construído no **IBM Watson Assistant** (IBM Cloud);
-- integração com o Telegram orquestrada por **Node-RED**.
+### Watson Assistant
+
+O export `ia_&_chatbot/AURA-Sentinel-watson_assistant.json` contém:
+
+| Item | Implementação |
+|---|---:|
+| Idioma | Português do Brasil (`pt-br`) |
+| Intenções | 23 |
+| Exemplos de treinamento | 443 |
+| Entidades | 16 |
+| Nós de diálogo | 181 |
+
+As entidades modelam tripulantes, missões, períodos, métricas biométricas e ambientais, níveis de risco, alertas, protocolos, intervenções, setores, relatórios e camadas de resposta. O diálogo usa contexto para trocar o foco entre tripulantes e responder perguntas subsequentes, como consultas sobre sono, fadiga ou cortisol.
+
+### Integração Node-RED e Telegram
+
+O arquivo `ia_&_chatbot/node-red-inteligencia_artificial_&_chatbot.json` exporta o fluxo completo de integração:
+
+```text
+Texto no Telegram -> Node-RED -> Watson Assistant -> resposta em texto
+Áudio no Telegram -> Speech to Text -> Watson Assistant -> Text to Speech -> resposta em texto e áudio
+```
+
+O fluxo diferencia mensagens de texto e voz, usa polling do Telegram, transcreve áudio em `pt-BR`, prepara a entrada do Watson, formata a resposta para o chat e sintetiza áudio com a voz `pt-BR_IsabelaV3Voice`.
+
+### Artefatos
+
+| Arquivo | Conteúdo |
+|---|---|
+| `ia_&_chatbot/README.md` | Documentação detalhada, roteiro de demonstração e checklist. |
+| `ia_&_chatbot/AURA-Sentinel-watson_assistant.json` | Export da skill de diálogo do Watson Assistant. |
+| `ia_&_chatbot/node-red-inteligencia_artificial_&_chatbot.json` | Fluxo importável do Node-RED. |
+| `ia_&_chatbot/AURA_Sentinel_Credenciais_Acesso.txt` | Credenciais locais dos serviços; conteúdo sensível que não deve ser compartilhado. |
+
+> **Segurança:** tokens e chaves reais devem permanecer fora de commits e apresentações. Caso alguma credencial tenha sido publicada ou compartilhada, ela deve ser revogada e recriada antes de utilizar o bot.
 
 ---
 
@@ -348,7 +384,7 @@ Os diagramas Draw.io ficam em `docs/diagrams/`:
 
 Os documentos específicos do banco ficam em `banco-de-dados/`, incluindo a documentação completa em PDF, os modelos lógico e relacional e o script DDL executável.
 
-Esses arquivos funcionam como guia de execução e revisão num modelo de **Spec-Driven Development**. Itens de disciplinas como Chatbot e Java estão documentados como requisitos, convenções e regras de negócio, servindo de base para a implementação.
+Esses arquivos funcionam como guia de execução e revisão num modelo de **Spec-Driven Development**. Os requisitos do chatbot também possuem implementação exportada em `ia_&_chatbot/`; os demais itens em desenvolvimento continuam apoiados pelas especificações e regras de negócio.
 
 ---
 
@@ -397,6 +433,11 @@ gs-aura/
 │   ├── Relational_final.png
 │   ├── Relational_AURA_gs.pdf
 │   └── documentacao_banco_de_dados_gs.pdf
+├── ia_&_chatbot/
+│   ├── README.md
+│   ├── AURA-Sentinel-watson_assistant.json
+│   ├── node-red-inteligencia_artificial_&_chatbot.json
+│   └── AURA_Sentinel_Credenciais_Acesso.txt
 ├── docs/
 │   ├── specs/
 │   │   ├── SPEC.md
@@ -519,6 +560,38 @@ python -m unittest -v test_logica
 ```
 
 Na última verificação local, a suíte Python passou com **69 testes**.
+
+### AURA Sentinel - IA & Chatbot
+
+Pré-requisitos:
+
+- instância do Node-RED;
+- nós do Telegram e dos serviços IBM instalados no Node-RED;
+- bot criado no Telegram;
+- serviços IBM Watson Assistant, Speech to Text e Text to Speech configurados;
+- credenciais válidas mantidas apenas no ambiente local.
+
+Execução:
+
+1. importe `ia_&_chatbot/AURA-Sentinel-watson_assistant.json` no IBM Watson Assistant;
+2. importe `ia_&_chatbot/node-red-inteligencia_artificial_&_chatbot.json` no Node-RED;
+3. configure localmente o token do Telegram e as credenciais dos serviços IBM;
+4. confira o Assistant ID e os nós de STT/TTS;
+5. clique em **Deploy** no Node-RED;
+6. abra o bot no Telegram e envie uma mensagem de texto ou voz.
+
+Perguntas para validação:
+
+```text
+O que é o AURA?
+Como está a tripulação?
+Como está a Sofia?
+Existem alertas ativos?
+Qual protocolo devo aplicar?
+Gere um relatório da missão.
+```
+
+Para validar o fluxo de voz, envie um áudio em português dizendo: `Como está a tripulação?`. O resultado esperado é uma resposta textual e outra sintetizada em áudio.
 
 ---
 
