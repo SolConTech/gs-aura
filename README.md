@@ -70,6 +70,9 @@ Repositório: https://github.com/SolConTech/gs-aura
 
 ## <a id="frontend"></a>Front-End
 
+Vídeo de apresentação: [Aura - Gestão e Monitoramento | Global Solution FIAP - Space Connect | Video Pitch - Frontend
+](https://youtu.be/vQAWAAlwFfM)
+
 O front-end é um site estático em **HTML, CSS e JavaScript puro**, sem frameworks, com foco em apresentação da solução e simulação visual de um centro operacional AURA.
 
 ### Páginas
