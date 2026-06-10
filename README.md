@@ -220,23 +220,67 @@ A disciplina de **Domain Driven Design Using Java** modela o domínio da missão
 
 ## <a id="database"></a>Database — Modelagem Relacional Oracle
 
-A disciplina de **Building Relational Database** cobre a modelagem dos dados que sustentam o AURA: tripulação, sensores, métricas, eventos, riscos e diagnósticos.
+A disciplina de **Building Relational Database** entrega a modelagem Oracle do núcleo operacional do AURA. O modelo persiste habitats, missões, tripulantes, leituras biométricas, condições ambientais, alertas, protocolos, intervenções e relatórios históricos.
 
-**Entregáveis previstos** (ver `docs/specs/REQUIREMENTS.md`):
+### Resumo Técnico
 
-- levantamento de requisitos, contexto do problema e principais entidades;
-- mínimo de 5 regras de negócio;
-- Modelo Conceitual (MER/DER) com 5+ entidades e relacionamentos com cardinalidade;
-- entidade associativa resolvendo um relacionamento N:N;
-- Modelo Lógico Relacional (tabelas, tipos, PK, FK);
-- Script SQL Oracle com `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL` e `UNIQUE`.
+| Item | Quantidade/definição |
+|---|---|
+| SGBD alvo | Oracle Database 21c |
+| Tabelas | 13 |
+| Chaves primárias | 13 |
+| Chaves estrangeiras | 16 |
+| Restrições `CHECK` | 38 |
+| Restrições `UNIQUE` | 5 |
+| Entidades associativas | 2 |
+| Script principal | `banco-de-dados/modelagem_aura_.ddl` |
 
-**Convenções de modelagem** (ver `docs/specs/CONSTITUTION.md`):
+Todas as tabelas usam o prefixo `T_AUR_`. Os atributos seguem mnemônicos como `id_`, `cd_`, `nm_`, `ds_`, `dt_`, `vl_`, `qt_`, `nr_`, `st_`, `tx_` e `ob_`.
 
-- modelagem no **Oracle Data Modeler** e scripts no **Oracle SQL Developer**;
-- entidades em MAIÚSCULAS, sem acentos, usando `_` como separador;
-- mnemônicos em português, `dt` para datas e PK no padrão `id_`;
-- notação Engenharia da Informação (Crow's Foot) e aplicação mínima da 1FN.
+### Entidades
+
+| Grupo | Tabelas | Responsabilidade |
+|---|---|---|
+| Estrutura da operação | `T_AUR_HABITAT`, `T_AUR_SETOR_HABITAT`, `T_AUR_MISSAO` | Representam o ambiente monitorado, seus setores e as missões realizadas. |
+| Tripulação | `T_AUR_TRIPULANTE`, `T_AUR_MISSAO_TRIPULANTE` | Cadastram tripulantes e resolvem a relação N:N entre tripulantes e missões. |
+| Monitoramento | `T_AUR_STATUS_EMOCIONAL`, `T_AUR_LEITURA_BIOMETRICA`, `T_AUR_METRICA_AMBIENTAL` | Registram status emocionais, biometria e condições ambientais por data e contexto operacional. |
+| Resposta adaptativa | `T_AUR_ALERTA`, `T_AUR_PROTOCOLO`, `T_AUR_INTERVENCAO`, `T_AUR_ALERTA_INTERVENCAO` | Organizam riscos, protocolos e a relação N:N entre alertas e intervenções. |
+| Consolidação | `T_AUR_RELATORIO_MISSAO` | Armazena snapshots históricos do estado geral da missão por período. |
+
+### Fluxo dos Dados
+
+1. Um habitat contém setores e recebe missões.
+2. Tripulantes são vinculados às missões por `T_AUR_MISSAO_TRIPULANTE`.
+3. Cada participação pode produzir várias leituras biométricas, classificadas como `STABLE`, `ALERT` ou `CRITICAL`.
+4. Métricas ambientais são registradas por missão e setor.
+5. Alertas podem ter origem biométrica, ambiental, operacional ou coletiva.
+6. Protocolos agrupam intervenções nas camadas `ESTIMULO`, `COGNITIVA`, `COMUNICACAO` e `RECUPERACAO`.
+7. `T_AUR_ALERTA_INTERVENCAO` registra recomendações, aplicações e resultados.
+8. Relatórios consolidam indicadores, alertas, intervenções e diagnóstico da missão.
+
+### Integridade e Regras Implementadas
+
+- códigos de tripulante, nomes de protocolo e nomes de status emocional são únicos;
+- o mesmo tripulante não pode ser associado duas vezes à mesma missão;
+- datas de término ou aplicação não podem anteceder as respectivas datas de início ou recomendação;
+- frequência cardíaca aceita valores de 30 a 220, enquanto cortisol, sono e índices ficam entre 0 e 100;
+- prioridade de alerta e nível de protocolo ficam entre 1 e 5;
+- um alerta biométrico exige uma leitura biométrica, um alerta ambiental exige uma métrica ambiental e alertas operacionais ou coletivos não aceitam essas referências;
+- estados e categorias são limitados por `CHECK`, evitando valores fora dos domínios definidos.
+
+### Artefatos do Banco
+
+| Arquivo | Conteúdo |
+|---|---|
+| `modelagem_aura_.ddl` | DDL Oracle 21c com tabelas, comentários e restrições de integridade. |
+| `Logical_AURA.png` / `Logical_AURA_gs.pdf` | Modelo lógico e cardinalidades. |
+| `Relational_final.png` / `Relational_AURA_gs.pdf` | Modelo relacional com colunas, tipos, PKs, FKs e UKs. |
+| `documentacao_banco_de_dados_gs.pdf` | Requisitos, regras de negócio, entidades, relacionamentos e decisões de modelagem. |
+| `AURA_modelagem_final.dmd` | Descritor do projeto do Oracle Data Modeler. |
+
+### Escopo Atual
+
+O DDL cria somente a estrutura: não há dados de exemplo, `INSERT`, sequences, triggers, views ou rotinas PL/SQL. Os identificadores `NUMBER(10)` devem ser informados pela aplicação ou manualmente. O arquivo `.dmd` referencia o diretório de trabalho original do Data Modeler; para consulta portátil no repositório, use os PDFs, imagens e o DDL.
 
 ---
 
@@ -299,7 +343,9 @@ Os diagramas Draw.io ficam em `docs/diagrams/`:
 | `classes-java.drawio` | Diagrama de classes do domínio Java. |
 | `regras-java.drawio` | Diagrama/regras de apoio para Java. |
 
-Esses arquivos funcionam como guia de execução e revisão num modelo de **Spec-Driven Development**. Itens de disciplinas como Database, Chatbot e Java estão documentados como requisitos, convenções e regras de negócio, servindo de base para a implementação.
+Os documentos específicos do banco ficam em `banco-de-dados/`, incluindo a documentação completa em PDF, os modelos lógico e relacional e o script DDL executável.
+
+Esses arquivos funcionam como guia de execução e revisão num modelo de **Spec-Driven Development**. Itens de disciplinas como Chatbot e Java estão documentados como requisitos, convenções e regras de negócio, servindo de base para a implementação.
 
 ---
 
@@ -340,6 +386,14 @@ gs-aura/
 │   ├── test_api.py
 │   └── fluxograma-python.drawio
 ├── java/                      # estrutura do projeto Java (DDD)
+├── banco-de-dados/
+│   ├── modelagem_aura_.ddl
+│   ├── AURA_modelagem_final.dmd
+│   ├── Logical_AURA.png
+│   ├── Logical_AURA_gs.pdf
+│   ├── Relational_final.png
+│   ├── Relational_AURA_gs.pdf
+│   └── documentacao_banco_de_dados_gs.pdf
 ├── docs/
 │   ├── specs/
 │   │   ├── SPEC.md
@@ -403,6 +457,38 @@ npx serve -p 8000
 ```
 
 Também é possível usar a extensão **Live Server** no VS Code.
+
+### Banco de Dados Oracle
+
+Pré-requisitos:
+
+- Oracle Database 21c ou ambiente Oracle compatível;
+- Oracle SQL Developer, SQLcl ou SQL*Plus;
+- usuário com permissão para criar tabelas e restrições.
+
+No Oracle SQL Developer:
+
+1. conecte-se ao schema que receberá o modelo;
+2. abra `banco-de-dados/modelagem_aura_.ddl`;
+3. execute o arquivo como script com `F5`;
+4. confirme no relatório final: 13 tabelas e nenhum erro ou aviso.
+
+Com SQLcl ou SQL*Plus:
+
+```sql
+@banco-de-dados/modelagem_aura_.ddl
+```
+
+Para validar a criação das tabelas:
+
+```sql
+SELECT table_name
+FROM user_tables
+WHERE table_name LIKE 'T_AUR_%'
+ORDER BY table_name;
+```
+
+O script não é idempotente: execute-o em um schema sem essas tabelas. Como não existem seeds nem geração automática de chaves, a carga inicial deve respeitar as dependências de FK, começando por cadastros independentes como habitat, tripulante, status emocional e protocolo.
 
 ### Como testar o Front-End
 
