@@ -1,0 +1,263 @@
+NOME DA EQUIPE: SoulCon
+PROJETO: AURA
+CHATBOT: AURA Sentinel
+
+INTEGRANTES:
+INTEGRANTES:
+Nome: Henrique Bonachela de Carvalho Carabante| RM:573620
+Nome: Murilo Almeida Rodrigues de Souza       | RM:573977
+Nome: Carlos Henrique de Melo Franco          | RM:569869
+=====================================================================
+PROJETO
+=====================================================================
+
+AURA Sentinel - Chatbot do projeto AURA
+
+Descrição:
+O AURA Sentinel é o assistente conversacional do projeto AURA, desenvolvido para apoiar consultas simuladas sobre tripulação, status emocional, métricas biométricas, métricas ambientais, alertas, protocolos, intervenções e relatórios de missão em ambientes extremos.
+
+Observação:
+Todos os dados utilizados no protótipo são simulados para fins acadêmicos. O AURA Sentinel não realiza diagnóstico médico, não substitui profissionais de saúde e não controla sistemas reais de habitat.
+
+=====================================================================
+SERVIÇOS UTILIZADOS
+=====================================================================
+
+1. IBM Watson Assistant
+Finalidade:
+Criação do chatbot com intenções, entidades, diálogos, variáveis de contexto, tratamento de fallback(tratamento de erros) e respostas simuladas do projeto AURA.
+
+Nome do Assistant:
+AURA Sentinel
+
+Nome da Skill/Habilidade: AURA Sentinel - Watson Assistant
+AURA Sentinel - Dialog Skill
+
+Região:
+us-south
+
+Assistant ID:
+48aad0a5-a9c3-4315-8bdf-612b10849ec4
+
+Assistant URL:
+https://api.us-south.assistant.watson.cloud.ibm.com/v2/assistants/48aad0a5-a9c3-4315-8bdf-612b10849ec4/sessions
+
+API Key:
+XCIU4Rb89TQQSrf0CKQsUUA6_w_3VJrine4Ue7ZrjaQ9
+
+URL:
+https://api.us-south.assistant.watson.cloud.ibm.com/instances/d7967282-8d3a-4b1d-b60a-42928b0d6eb6
+
+WEBCHAT:
+https://web-chat.global.assistant.watson.appdomain.cloud/preview.html?region=https://integrations.us-south.assistant.watson.appdomain.cloud&integrationID=043abb1d-0b17-46ec-b20d-2a4c192689fa&serviceInstanceID=d7967282-8d3a-4b1d-b60a-42928b0d6eb6
+
+2. IBM Speech to Text
+Finalidade:
+Converter áudio enviado pelo Telegram ou por outro canal em texto, permitindo que o usuário interaja com o AURA Sentinel por voz.
+
+Nome do serviço:
+Speech to Text-qg
+
+Região:
+Dallas (us-south)
+
+URL do serviço:
+https://api.au-syd.speech-to-text.watson.cloud.ibm.com/instances/216c5954-e3a0-48ad-a56c-cafced2448b9
+
+API Key:
+N20ClYCdUkocf9mTMOIg5r0yi7r2mI5m-T8AKw9q6L0Z
+
+Modelo utilizado:
+pt-BR_BroadbandModel
+
+Idioma:
+Português do Brasil - pt-BR
+
+3. IBM Text to Speech
+Finalidade:
+Converter a resposta textual do AURA Sentinel em áudio, permitindo que o chatbot responda também por voz.
+
+Nome do serviço:
+Text to Speech-g8
+
+Região:
+Dallas (us-south)
+
+URL do serviço:
+https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/15710039-473d-486e-8049-75bb8a026f12
+
+API Key:
+1JKQpvBSn4DO4nNGUTSLogz4DKx-XUyVBcEDovv1Hzz8
+
+Voz utilizada:
+pt-BR_IsabelaV3Voice
+
+4. Telegram Bot
+Finalidade:
+Canal de comunicação do chatbot por texto e áudio, permitindo interação com o AURA Sentinel pelo Telegram.
+
+Nome do bot:
+BotFather
+
+Username do bot:
+@AURASentinelSoulCon_bot
+Token do BotFather:
+8857283195:AAFos7MM4IOzuDA9kmRikAtRwWHbcIHHBiU
+
+5. Node-RED
+Finalidade:
+Integração entre Telegram, Watson Assistant, Speech to Text e Text to Speech.
+
+URL local:
+http://localhost:1880
+
+Arquivo do fluxo:
+AURA_Sentinel_NodeRED_Telegram_Watson_STT_TTS.json
+
+Principais funções do fluxo:
+- Receber mensagens do Telegram.
+- Identificar se a entrada é texto ou áudio.
+- Enviar texto diretamente ao Watson Assistant.
+- Baixar áudio do Telegram.
+- Enviar áudio ao IBM Speech to Text.
+- Enviar transcrição ao Watson Assistant.
+- Receber resposta do Watson Assistant.
+- Enviar resposta textual ao Telegram.
+- Converter resposta em áudio com IBM Text to Speech.
+- Enviar áudio ao Telegram.
+
+6. WebChat Watson Assistant
+Finalidade:
+Integração do AURA Sentinel como chat web no site do projeto AURA.
+
+Nome da integração:
+AURA Sentinel WebChat
+
+Integration ID:
+ef4a13e9-73b9-4113-9329-c37443de8ab2
+
+Region:
+https://integrations.us-south.assistant.watson.appdomain.cloud
+
+Service Instance ID:
+d7967282-8d3a-4b1d-b60a-42928b0d6eb6
+
+URL base da integração:
+______________________________________________
+
+Greeting Message:
+Olá! Sou o AURA Sentinel! Quer consultar a missão?
+
+Conversation Starters:
+1. O que é o AURA?
+2. Como está a tripulação?
+3. Como está a Sofia?
+4. Existem alertas ativos?
+5. Gere um relatório da missão
+
+
+=====================================================================
+EMBED WEBCHAT
+=====================================================================
+
+Cole abaixo o código gerado pelo IBM Watson Assistant em:
+Assistant > Integrations > Web Chat > Embed
+
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "ef4a13e9-73b9-4113-9329-c37443de8ab2", // The ID of this integration.
+    region: "https://integrations.us-south.assistant.watson.appdomain.cloud", // The region your integration is hosted in.
+    serviceInstanceID: "d7967282-8d3a-4b1d-b60a-42928b0d6eb6", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+=====================================================================
+VARIÁVEIS DE AMBIENTE PARA NODE-RED / .ENV
+=====================================================================
+
+=====================================================================
+ARQUIVOS ENTREGUES
+=====================================================================
+
+- Dialog Skill JSON do Watson Assistant:
+______________________________________________
+
+- Fluxo JSON do Node-RED:
+______________________________________________
+
+- Arquivo TXT com integrantes, serviços usados e link do vídeo:
+______________________________________________
+
+- README explicando a configuração:
+______________________________________________
+
+
+=====================================================================
+CHECKLIST DE TESTES
+=====================================================================
+
+Watson Assistant:
+[ ] O chatbot responde saudações.
+[ ] O chatbot explica o que é o AURA.
+[ ] O chatbot consulta status da tripulação.
+[ ] O chatbot consulta status da Sofia.
+[ ] O chatbot responde perguntas de contexto, como "E o sono dela?".
+[ ] O chatbot consulta alertas ativos.
+[ ] O chatbot recomenda protocolos.
+[ ] O chatbot gera relatório simulado.
+[ ] O fallback funciona quando a pergunta não é compreendida.
+[ ] O chatbot informa que os dados são simulados.
+
+WebChat:
+[ ] O WebChat aparece no site.
+[ ] O nome aparece como AURA Sentinel.
+[ ] A mensagem inicial está em português.
+[ ] As sugestões de perguntas aparecem.
+[ ] O WebChat responde corretamente.
+
+Telegram:
+[ ] O bot recebe mensagens de texto.
+[ ] O bot responde mensagens de texto.
+[ ] O bot recebe áudio.
+[ ] O áudio é enviado para o Speech to Text.
+[ ] O texto transcrito é enviado ao Watson Assistant.
+[ ] A resposta do Watson retorna ao Telegram.
+[ ] A resposta em áudio é gerada pelo Text to Speech.
+
+Speech to Text:
+[ ] O áudio "Como está a tripulação?" é transcrito corretamente.
+[ ] O idioma está configurado como pt-BR.
+[ ] A URL e a API Key estão corretas.
+
+Text to Speech:
+[ ] A resposta textual é convertida em áudio.
+[ ] A voz escolhida está em pt-BR.
+[ ] O áudio é enviado ao Telegram.
+
+Node-RED:
+[ ] O fluxo foi importado corretamente.
+[ ] O fluxo foi salvo e exportado em JSON.
+[ ] O Deploy foi realizado sem erro.
+[ ] Nenhuma API Key real ficou exposta no fluxo exportado.
+
+
+=====================================================================
+TESTES DE PERGUNTAS PARA DEMONSTRAÇÃO
+=====================================================================
+
+1. O que é o AURA?
+2. Como está a tripulação?
+3. Como está a Sofia?
+4. E o sono dela?
+5. Existem alertas ativos?
+6. Qual protocolo devo aplicar?
+7. Gere um relatório da missão.
+8. AURA, situação crítica.
+9. O AURA faz diagnóstico médico?
+10. banana orbital azul

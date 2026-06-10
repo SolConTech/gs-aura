@@ -1,0 +1,387 @@
+[
+    {
+        "id": "4b8186393503a4e3",
+        "type": "tab",
+        "label": "AURA Sentinel - Telegram Watson STT TTS",
+        "disabled": false,
+        "info": "Projeto AURA - AURA Sentinel\n\nFluxo ajustado a partir do modelo funcional enviado pelo usuário.\nIntegra Telegram, IBM Watson Assistant, IBM Speech to Text e IBM Text to Speech.\n\nEquipe: SoulCon\nIntegrantes:\n- Henrique Bonachela de Carvalho Carabante | RM:573620\n- Murilo Almeida Rodrigues de Souza | RM:573977\n- Carlos Henrique de Melo Franco | RM:569869\n\nUso acadêmico. Dados simulados. Não publicar este fluxo com credenciais em repositórios públicos.",
+        "env": []
+    },
+    {
+        "id": "f8e9500ec727c632",
+        "type": "telegram bot",
+        "botname": "@AURASentinelSoulCon_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "42e8bd8f9e5588a1",
+        "type": "comment",
+        "z": "4b8186393503a4e3",
+        "name": "INSTRUÇÕES - AURA Sentinel",
+        "info": "1. Importar este JSON no Node-RED.\n2. Manter apenas um fluxo ativo usando o token do Telegram AURA Sentinel.\n3. Conferir se os nós Watson Assistant, Speech to Text, Text to Speech e Telegram ficaram com credenciais preenchidas.\n4. Clicar em Deploy/Implementar.\n5. Testar no Telegram: O que é o AURA? Como está a tripulação? Como está a Sofia? Existem alertas ativos?\n\nObservação: não publicar este arquivo, pois contém credenciais.",
+        "x": 330,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "513ca019584247be",
+        "type": "function",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - preparar texto/opção",
+        "func": "msg.params = {\n    \"session_id\": 123\n};\nmsg.chatId = msg.payload.chatId;\nmsg.payload = msg.payload.content;\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 580,
+        "wires": [
+            [
+                "aefce23e4d6d8a4e"
+            ]
+        ]
+    },
+    {
+        "id": "491db5c70d4f3f00",
+        "type": "function",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - preparar resposta Telegram",
+        "func": "const generic = msg.payload.output.generic || [];\nlet buttons = [];\nlet textParts = [];\n\ngeneric.forEach(item => {\n    if (item.response_type === \"text\" && item.text) {\n        textParts.push(item.text);\n    }\n\n    if (item.response_type === \"option\" && item.options) {\n        if (item.title) {\n            textParts.push(item.title);\n        }\n\n        buttons = item.options.map(opt => [{\n            text: opt.label,\n            callback_data: (opt.value && opt.value.input && opt.value.input.text)\n                ? opt.value.input.text\n                : opt.label\n        }]);\n    }\n});\n\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"message\",\n    content: textParts.join(\"\\n\") || msg.payload.content,\n    options: {}\n};\n\nif (buttons.length > 0) {\n    msg.payload.options.reply_markup = JSON.stringify({\n        inline_keyboard: buttons\n    });\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 500,
+        "wires": [
+            [
+                "fa7d03338030bce9",
+                "fe1270e95d1c7dc4"
+            ]
+        ]
+    },
+    {
+        "id": "9d143b8815beaecf",
+        "type": "comment",
+        "z": "4b8186393503a4e3",
+        "name": "Entrada tratada antes do AURA Sentinel",
+        "info": "",
+        "x": 710,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "491a76289900a115",
+        "type": "comment",
+        "z": "4b8186393503a4e3",
+        "name": "Saída tratada depois do AURA Sentinel",
+        "info": "",
+        "x": 1250,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "cfaefbe9c4eeeb9a",
+        "type": "watson-speech-to-text",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - IBM Speech to Text",
+        "alternatives": 1,
+        "speakerlabels": true,
+        "smartformatting": false,
+        "lang": "pt-BR",
+        "langhidden": "pt-BR",
+        "langcustom": "NoCustomisationSetting",
+        "langcustomhidden": "",
+        "custom-weight": "0.5",
+        "band": "BroadbandModel",
+        "bandhidden": "",
+        "keywords": "",
+        "keywords-threshold": "0.5",
+        "word-confidence": false,
+        "password": "",
+        "apikey": "N20ClYCdUkocf9mTMOIg5r0yi7r2mI5m-T8AKw9q6L0Z",
+        "payload-response": true,
+        "streaming-mode": false,
+        "streaming-mute": true,
+        "auto-connect": false,
+        "discard-listening": false,
+        "disable-precheck": false,
+        "service-endpoint": "https://api.au-syd.speech-to-text.watson.cloud.ibm.com/instances/216c5954-e3a0-48ad-a56c-cafced2448b9",
+        "x": 860,
+        "y": 260,
+        "wires": [
+            [
+                "aefce23e4d6d8a4e"
+            ]
+        ]
+    },
+    {
+        "id": "390ee37c4e20f585",
+        "type": "function",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - preparar áudio",
+        "func": "msg.params = {\n    \"session_id\": 123\n};\nmsg.chatId = msg.payload.chatId;\nmsg.payload = msg.payload.weblink;\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 300,
+        "wires": [
+            [
+                "cfaefbe9c4eeeb9a"
+            ]
+        ]
+    },
+    {
+        "id": "8de8b5fddc2073d4",
+        "type": "switch",
+        "z": "4b8186393503a4e3",
+        "name": "",
+        "property": "payload.type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "voice",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "message",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [
+                "390ee37c4e20f585"
+            ],
+            [
+                "513ca019584247be"
+            ]
+        ]
+    },
+    {
+        "id": "ced06a744ed1e170",
+        "type": "debug",
+        "z": "4b8186393503a4e3",
+        "name": "AURA debug - saída",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1880,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "aefce23e4d6d8a4e",
+        "type": "watson-assistant-v2",
+        "z": "4b8186393503a4e3",
+        "name": "AURA Sentinel - Watson Assistant",
+        "service-endpoint": "",
+        "assistant_id": "48aad0a5-a9c3-4315-8bdf-612b10849ec4",
+        "debug": false,
+        "restart": false,
+        "return_context": true,
+        "alternate_intents": false,
+        "multisession": true,
+        "timeout": "",
+        "optout-learning": false,
+        "persist-session-id": false,
+        "x": 890,
+        "y": 480,
+        "wires": [
+            [
+                "491db5c70d4f3f00"
+            ]
+        ]
+    },
+    {
+        "id": "b87916f36959f39b",
+        "type": "watson-text-to-speech",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - IBM Text to Speech",
+        "lang": "pt-BR",
+        "langhidden": "pt-BR",
+        "langcustom": "NoCustomisationSetting",
+        "langcustomhidden": "",
+        "voice": "pt-BR_IsabelaV3Voice",
+        "voicehidden": "pt-BR_IsabelaV3Voice",
+        "format": "audio/wav",
+        "password": "",
+        "apikey": "1JKQpvBSn4DO4nNGUTSLogz4DKx-XUyVBcEDovv1Hzz8",
+        "payload-response": true,
+        "service-endpoint": "https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/15710039-473d-486e-8049-75bb8a026f12",
+        "x": 1300,
+        "y": 300,
+        "wires": [
+            [
+                "59b2466a83b7b8ac"
+            ]
+        ]
+    },
+    {
+        "id": "fa7d03338030bce9",
+        "type": "function",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - preparar TTS",
+        "func": "// Envia a resposta textual para o IBM Text to Speech.\nmsg.text = msg.payload.content;\nmsg.chatId = msg.payload.chatId;\nmsg.payload = msg.payload.content;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 380,
+        "wires": [
+            [
+                "b87916f36959f39b",
+                "60de8a35eaef1174"
+            ]
+        ]
+    },
+    {
+        "id": "60de8a35eaef1174",
+        "type": "debug",
+        "z": "4b8186393503a4e3",
+        "name": "AURA debug - texto para TTS",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1260,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "59b2466a83b7b8ac",
+        "type": "function",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - enviar áudio Telegram",
+        "func": "// Envia o áudio gerado pelo IBM Text to Speech ao Telegram.\nmsg.payload = {\n    chatId: msg.chatId,\n    type: \"voice\",\n    content: msg.payload\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 320,
+        "wires": [
+            [
+                "ced06a744ed1e170",
+                "fe1270e95d1c7dc4"
+            ]
+        ]
+    },
+    {
+        "id": "23aa47f729dcbb2e",
+        "type": "comment",
+        "z": "4b8186393503a4e3",
+        "name": "Projeto AURA - SoulCon",
+        "info": "PROJETO: AURA\nCHATBOT: AURA Sentinel\nEQUIPE: SoulCon\n\nIntegrantes:\n- Henrique Bonachela de Carvalho Carabante | RM:573620\n- Murilo Almeida Rodrigues de Souza | RM:573977\n- Carlos Henrique de Melo Franco | RM:569869\n\nFinalidade:\nFluxo acadêmico para interação por Telegram com Watson Assistant, Speech to Text e Text to Speech.\nOs dados do AURA são simulados e não representam diagnóstico médico ou controle real de habitat.",
+        "x": 240,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "304af85976cf0a50",
+        "type": "telegram receiver",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - receber Telegram",
+        "bot": "f8e9500ec727c632",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 210,
+        "y": 360,
+        "wires": [
+            [
+                "8de8b5fddc2073d4"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "fe1270e95d1c7dc4",
+        "type": "telegram sender",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - enviar Telegram",
+        "bot": "f8e9500ec727c632",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1530,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "135f604ad19d0f63",
+        "type": "telegram event",
+        "z": "4b8186393503a4e3",
+        "name": "AURA - botões Telegram",
+        "bot": "f8e9500ec727c632",
+        "event": "callback_query",
+        "autoanswer": false,
+        "x": 360,
+        "y": 540,
+        "wires": [
+            [
+                "513ca019584247be"
+            ]
+        ]
+    },
+    {
+        "id": "88e3f082fbc1d69b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot": "17.4.12",
+            "node-red-node-watson": "0.10.3"
+        }
+    }
+]
