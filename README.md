@@ -58,11 +58,11 @@ O AURA é um projeto integrado que atende às **seis disciplinas** do 1º semest
 | **Front-End Design Engineering** | Protótipo web navegável e responsivo, com 9 páginas, dashboard interativo e dados JSON locais. | `FrontEnd/` |
 | **Computational Thinking Using Python** | CLI modular com menu, API pública, persistência JSON, relatórios, alertas, 69 testes automatizados e fluxogramas. | `Python/` |
 | **Domain Driven Design Using Java** | Diagramas Draw.io de classes e regras de negócio e estrutura de projeto IntelliJ. Código Java em desenvolvimento. | `docs/diagrams/`, `java/` |
-| **Building Relational Database** | Requisitos, entidades e convenções de modelagem Oracle documentados. Script SQL e MER em desenvolvimento. | `docs/specs/REQUIREMENTS.md`, `docs/specs/CONSTITUTION.md` |
+| **Building Relational Database** | Modelagem Oracle completa: 13 tabelas, 2 entidades associativas (N:N), script DDL, MER lógico/relacional e documentação em PDF. | `banco-de-dados/` |
 | **Artificial Intelligence & Chatbot** | Requisitos documentados para Watson Assistant, Telegram e Node-RED (intenções, entidades, STT/TTS). Fluxo em desenvolvimento. | `docs/specs/REQUIREMENTS.md` |
 | **Software Engineering & Business Model** | Visão de produto, público-alvo, diferenciais, histórias de usuário e requisitos documentados. | `docs/specs/SPEC.md`, `docs/specs/PLAN.md` |
 
-> Os itens em desenvolvimento (Java, Database, Chatbot) têm seus requisitos, convenções e regras de negócio formalizados nos arquivos de `docs/specs/`, servindo de base para a implementação seguindo o modelo de Spec-Driven Development do projeto.
+> Os itens ainda em desenvolvimento (Java e Chatbot) têm seus requisitos, convenções e regras de negócio formalizados em `docs/specs/`, servindo de base para a implementação seguindo o modelo de Spec-Driven Development do projeto.
 
 Repositório: https://github.com/SolConTech/gs-aura
 
